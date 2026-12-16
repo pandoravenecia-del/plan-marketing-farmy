@@ -1208,23 +1208,23 @@
         if (row.motor === 'farmy') motorBadgeClass = 'bg-[#EAF5F8] text-[#127688] border-[#B8CCD6]';
         if (row.motor === 'locales') motorBadgeClass = 'bg-[#FFF6CC] text-[#103B49] border-[#E5B400]';
         return `
-          <tr class="${isDone ? 'bg-[#EAF5F8]/60' : 'hover:bg-[#F5F8FA]'} transition-colors">
-            <td class="py-3.5 px-4 text-center no-print align-top">
-              <input type="checkbox" data-week="${row.week}" ${isDone ? 'checked' : ''} aria-label="Marcar ${row.week} completada" class="week-check mt-1 rounded border-slate-300 accent-[#127688] cursor-pointer" />
+          <tr class="${isDone ? 'bg-[#0F4C5C] text-white shadow-inner' : 'hover:bg-[#F5F8FA]'} transition-colors">
+            <td class="py-3.5 px-4 text-center no-print align-top ${isDone ? 'border-l-4 border-[#F6C401]' : ''}">
+              <input type="checkbox" data-week="${row.week}" ${isDone ? 'checked' : ''} aria-label="Marcar ${row.week} completada" class="week-check mt-1 rounded border-slate-300 ${isDone ? 'accent-[#F6C401]' : 'accent-[#127688]'} cursor-pointer" />
             </td>
             <td class="py-3.5 px-4 align-top">
-              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-md text-xs font-bold ${isDone ? 'bg-[#127688] text-white' : 'bg-[#EEF3F6] text-[#103B49]'}">${row.week}</span>
+              <span class="inline-flex items-center justify-center px-2.5 py-1 rounded-md text-xs font-bold ${isDone ? 'bg-[#F6C401] text-[#103B49]' : 'bg-[#EEF3F6] text-[#103B49]'}">${row.week}</span>
             </td>
             <td class="py-3.5 px-4 align-top">
               <span class="inline-block px-2 py-0.5 rounded border text-[11px] font-bold whitespace-nowrap ${motorBadgeClass}">${row.motorLabel}</span>
             </td>
             <td class="py-3.5 px-4 align-top">
-              <div class="font-bold text-farmy-ink ${isDone ? 'line-through text-slate-400' : ''}">${row.focus}</div>
-              <p class="text-xs text-farmy-secondary mt-1 leading-relaxed">${row.actions}</p>
+              <div class="font-bold ${isDone ? 'line-through text-white/95' : 'text-farmy-ink'}">${row.focus}</div>
+              <p class="text-xs mt-1 leading-relaxed ${isDone ? 'text-[#D5EAF0]' : 'text-farmy-secondary'}">${row.actions}</p>
             </td>
-            <td class="py-3.5 px-4 align-top text-xs font-medium text-farmy-teal">${row.channel}</td>
-            <td class="py-3.5 px-4 align-top text-xs text-farmy-secondary">${row.ownerLabel}</td>
-            <td class="py-3.5 px-4 align-top text-xs font-bold text-farmy-ink">${row.kpi}</td>
+            <td class="py-3.5 px-4 align-top text-xs font-medium ${isDone ? 'text-[#8CE0EE]' : 'text-farmy-teal'}">${row.channel}</td>
+            <td class="py-3.5 px-4 align-top text-xs ${isDone ? 'text-[#D5EAF0]' : 'text-farmy-secondary'}">${row.ownerLabel}</td>
+            <td class="py-3.5 px-4 align-top text-xs font-bold ${isDone ? 'text-[#F6C401]' : 'text-farmy-ink'}">${row.kpi}</td>
           </tr>
         `;
       }).join('');
@@ -1235,6 +1235,7 @@
           try { localStorage.setItem('farmy_v2_weeks_done', JSON.stringify(weekDoneMap)); } catch (e) {}
           updateRoadmapProgress();
           renderRoadmap();
+          showToast(cb.checked ? `${cb.dataset.week} marcada como completada` : `${cb.dataset.week} desmarcada`);
         });
       });
     }
