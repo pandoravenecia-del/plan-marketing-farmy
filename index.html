@@ -571,126 +571,248 @@
     <!-- Section 7: Simulator & KPI Dashboard -->
     <section id="simulador" class="bg-white border-t border-farmy-subtle py-14 print-break">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="mb-8">
-          <p class="text-xs font-bold uppercase tracking-widest text-farmy-aqua">Proyección Financiera a 90 Días</p>
-          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-farmy-ink mt-1">Simulador de Adopción Farmy (Código + WhatsApp → API) y KPIs</h2>
-          <p class="text-sm text-farmy-secondary mt-1">Estima tu base de pacientes en control anticipado, cuentas activas en Botiquín API y facturación recurrente de las 9 sedes.</p>
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-farmy-aqua">Proyección Financiera a 90 Días</p>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-farmy-ink mt-1">Simulador de Inversión, Desempeño y ROI por Estrategia</h2>
+            <p class="text-sm text-farmy-secondary mt-1 max-w-2xl">Modela exactamente <strong>en qué se invierte cada dólar</strong> (Meta Ads, POP/Ruleta y Bonos al personal) y el <strong>retorno en ventas y utilidad bruta</strong> que genera cada palanca del plan en las 9 sedes.</p>
+          </div>
+          <!-- Scenario Presets -->
+          <div class="no-print flex flex-wrap items-center gap-1.5" id="scenario-presets">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-farmy-muted mr-1">Escenario:</span>
+            <button type="button" data-preset="conservador" class="preset-btn filter-inactive px-3 py-1.5 rounded-full border text-xs font-semibold cursor-pointer">Conservador</button>
+            <button type="button" data-preset="base" class="preset-btn filter-active px-3 py-1.5 rounded-full border text-xs font-semibold cursor-pointer">Base Recomendado</button>
+            <button type="button" data-preset="acelerado" class="preset-btn filter-inactive px-3 py-1.5 rounded-full border text-xs font-semibold cursor-pointer">Acelerado</button>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <!-- Controls -->
-          <div class="lg:col-span-5 bg-farmy-canvas rounded-2xl border border-farmy-subtle p-6 space-y-5">
-            <h3 class="text-sm font-bold text-farmy-ink border-b border-farmy-subtle pb-3">Supuestos Mensuales (9 Sucursales)</h3>
-
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-1.5">
-                <label for="sim-wa-store" class="text-farmy-ink">Altas nuevas / mes por sede (Código + WA)</label>
-                <span id="val-wa-store" class="text-farmy-teal font-bold tabular-nums">150 / sede</span>
+          <!-- Controls Column -->
+          <div class="lg:col-span-5 bg-farmy-canvas rounded-2xl border border-farmy-subtle p-5 sm:p-6 space-y-5">
+            <!-- Block A: Budget Allocation -->
+            <div class="space-y-4">
+              <div class="flex items-center justify-between border-b border-farmy-subtle pb-2.5">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-farmy-teal">1. Uso del Presupuesto (US$)</h3>
+                <span id="val-total-inv-mini" class="text-xs font-bold text-farmy-ink tabular-nums">Q1: US$ 5,250</span>
               </div>
-              <input id="sim-wa-store" type="range" min="40" max="320" step="10" value="150" class="w-full range-teal cursor-pointer" />
-              <div class="flex justify-between text-[11px] text-farmy-muted mt-1">
-                <span>40 (~1.3/día)</span>
-                <span id="val-wa-day" class="text-farmy-ink font-semibold">~5.0 clientes/día/tienda</span>
-                <span>320 (~10/día)</span>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <label for="sim-budget" class="text-farmy-ink">Meta Ads mensual (5 clústeres / 9 sedes)</label>
+                  <span id="val-budget" class="text-farmy-teal font-bold tabular-nums">US$ 900/mes</span>
+                </div>
+                <input id="sim-budget" type="range" min="300" max="3000" step="50" value="900" class="w-full range-teal cursor-pointer" />
+                <div class="flex justify-between text-[11px] text-farmy-muted mt-0.5">
+                  <span>US$ 300</span>
+                  <span id="val-per-store" class="text-farmy-ink font-medium">US$ 100 / sede / mes</span>
+                  <span>US$ 3,000</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <label for="sim-pop" class="text-farmy-ink">POP, Folletos QR, Uniformes y Ruleta (Q1)</label>
+                  <span id="val-pop" class="text-farmy-teal font-bold tabular-nums">US$ 1,200</span>
+                </div>
+                <input id="sim-pop" type="range" min="300" max="3000" step="100" value="1200" class="w-full range-dark cursor-pointer" />
+                <div class="flex justify-between text-[11px] text-farmy-muted mt-0.5">
+                  <span>US$ 300</span>
+                  <span>Inversión única S2 (POP) + S5 (Ruleta)</span>
+                  <span>US$ 3,000</span>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <label for="sim-bonus" class="text-farmy-ink">Bonos monetarios personal / mes (9 sedes)</label>
+                  <span id="val-bonus" class="text-farmy-teal font-bold tabular-nums">US$ 450/mes</span>
+                </div>
+                <input id="sim-bonus" type="range" min="0" max="1500" step="50" value="450" class="w-full range-teal cursor-pointer" />
+                <div class="flex justify-between text-[11px] text-farmy-muted mt-0.5">
+                  <span>US$ 0</span>
+                  <span id="val-bonus-store" class="text-farmy-ink font-medium">US$ 50 / sede / mes</span>
+                  <span>US$ 1,500</span>
+                </div>
               </div>
             </div>
 
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-1.5">
-                <label for="sim-app-rate" class="text-farmy-ink">% que activa Botiquín API (farmyapp.com)</label>
-                <span id="val-app-rate" class="text-farmy-teal font-bold tabular-nums">50%</span>
-              </div>
-              <input id="sim-app-rate" type="range" min="20" max="80" step="5" value="50" class="w-full range-dark cursor-pointer" />
-              <div class="flex justify-between text-[11px] text-farmy-muted mt-1">
-                <span>20%</span>
-                <span>API sin tienda: 45%–55%</span>
-                <span>80%</span>
-              </div>
-            </div>
+            <!-- Block B: Operational Performance -->
+            <div class="space-y-4 pt-3 border-t border-farmy-subtle">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-farmy-ink pb-1">2. Desempeño Operativo del Plan</h3>
 
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-1.5">
-                <label for="sim-recompra" class="text-farmy-ink">Tasa de renovación mensual (Aviso -4 días)</label>
-                <span id="val-recompra" class="text-farmy-teal font-bold tabular-nums">42%</span>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <label for="sim-wa-store" class="text-farmy-ink">Altas nuevas / mes por sede (WA + Código)</label>
+                  <span id="val-wa-store" class="text-farmy-teal font-bold tabular-nums">150 / sede</span>
+                </div>
+                <input id="sim-wa-store" type="range" min="40" max="300" step="10" value="150" class="w-full range-teal cursor-pointer" />
+                <div class="flex justify-between text-[11px] text-farmy-muted mt-0.5">
+                  <span>40 (~1.3/día)</span>
+                  <span id="val-wa-day" class="text-farmy-ink font-medium">~5.0 clientes/día/tienda</span>
+                  <span>300 (~10/día)</span>
+                </div>
               </div>
-              <input id="sim-recompra" type="range" min="20" max="65" step="1" value="42" class="w-full range-teal cursor-pointer" />
-              <div class="flex justify-between text-[11px] text-farmy-muted mt-1">
-                <span>20%</span>
-                <span>Con -20% planificado: &gt;40%</span>
-                <span>65%</span>
-              </div>
-            </div>
 
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-1.5">
-                <label for="sim-ticket" class="text-farmy-ink">Ticket promedio neto por renovación (US$)</label>
-                <span id="val-ticket" class="text-farmy-teal font-bold tabular-nums">US$ 18</span>
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <label for="sim-recompra" class="text-farmy-ink">Tasa de renovación mensual (Aviso -4d / -20%)</label>
+                  <span id="val-recompra" class="text-farmy-teal font-bold tabular-nums">42%</span>
+                </div>
+                <input id="sim-recompra" type="range" min="20" max="65" step="1" value="42" class="w-full range-dark cursor-pointer" />
+                <div class="flex justify-between text-[11px] text-farmy-muted mt-0.5">
+                  <span>20%</span>
+                  <span>Meta Botiquín + WhatsApp: &gt;40%</span>
+                  <span>65%</span>
+                </div>
               </div>
-              <input id="sim-ticket" type="range" min="10" max="45" step="1" value="18" class="w-full range-dark cursor-pointer" />
-              <div class="flex justify-between text-[11px] text-farmy-muted mt-1">
-                <span>US$ 10</span>
-                <span>Con cross-sell / familia: US$ 18–25</span>
-                <span>US$ 45</span>
-              </div>
-            </div>
 
-            <div>
-              <div class="flex justify-between text-xs font-semibold mb-1.5">
-                <label for="sim-budget" class="text-farmy-ink">Presupuesto mensual Meta Ads (5 clústeres)</label>
-                <span id="val-budget" class="text-farmy-teal font-bold tabular-nums">US$ 900</span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <label for="sim-ticket" class="text-farmy-ink">Ticket neto</label>
+                    <span id="val-ticket" class="text-farmy-teal font-bold tabular-nums">US$ 18</span>
+                  </div>
+                  <input id="sim-ticket" type="range" min="10" max="45" step="1" value="18" class="w-full range-teal cursor-pointer" />
+                  <div class="flex justify-between text-[10px] text-farmy-muted mt-0.5"><span>US$ 10</span><span>US$ 45</span></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs font-semibold mb-1">
+                    <label for="sim-margin" class="text-farmy-ink">Margen bruto</label>
+                    <span id="val-margin" class="text-farmy-teal font-bold tabular-nums">26%</span>
+                  </div>
+                  <input id="sim-margin" type="range" min="18" max="38" step="1" value="26" class="w-full range-dark cursor-pointer" />
+                  <div class="flex justify-between text-[10px] text-farmy-muted mt-0.5"><span>18%</span><span>38%</span></div>
+                </div>
               </div>
-              <input id="sim-budget" type="range" min="300" max="3000" step="50" value="900" class="w-full range-teal cursor-pointer" />
-              <div class="flex justify-between text-[11px] text-farmy-muted mt-1">
-                <span>US$ 300</span>
-                <span id="val-per-store" class="text-farmy-ink font-semibold">US$ 100 / sucursal</span>
-                <span>US$ 3,000</span>
+
+              <div>
+                <div class="flex justify-between text-xs font-semibold mb-1">
+                  <label for="sim-app-rate" class="text-farmy-ink">% que activa API Botiquín (farmyapp.com)</label>
+                  <span id="val-app-rate" class="text-farmy-teal font-bold tabular-nums">50%</span>
+                </div>
+                <input id="sim-app-rate" type="range" min="20" max="80" step="5" value="50" class="w-full range-teal cursor-pointer" />
               </div>
             </div>
           </div>
 
-          <!-- Output Projection -->
-          <div class="lg:col-span-7 bg-white rounded-2xl border border-farmy-subtle p-6 shadow-sm space-y-6">
-            <div class="border-b border-farmy-subtle pb-3">
-              <h3 class="text-sm font-bold text-farmy-ink">Impacto Proyectado al Día 90 (Red de 9 Sucursales)</h3>
-              <p class="text-xs text-farmy-muted">Combina captación orgánica en mostrador (Código Farmy en 6 Forum + 3 Independientes) y pauta local.</p>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          <!-- Financial Output Column -->
+          <div class="lg:col-span-7 space-y-5">
+            <!-- Top 4 CFO Summary Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div class="p-3.5 rounded-xl bg-farmy-canvas border border-farmy-subtle">
-                <div class="text-xs text-farmy-muted">Base en Control (90d)</div>
-                <div id="out-wa-90" class="text-xl font-extrabold text-farmy-ink tabular-nums mt-1">4,050</div>
-                <div class="text-[11px] text-farmy-muted mt-0.5">pacientes en 9 sedes</div>
+                <div class="text-[11px] font-semibold text-farmy-muted">Inversión Total Q1</div>
+                <div id="out-inv-total" class="text-xl font-extrabold text-farmy-ink tabular-nums mt-1">US$ 5,250</div>
+                <div id="out-inv-store" class="text-[11px] text-farmy-muted mt-0.5">US$ 194 / sede / mes</div>
               </div>
               <div class="p-3.5 rounded-xl bg-farmy-tint border border-farmy-subtle">
-                <div class="text-xs text-farmy-teal font-semibold">Activos API Botiquín</div>
-                <div id="out-app-90" class="text-xl font-extrabold text-farmy-teal tabular-nums mt-1">2,025</div>
-                <div id="out-app-store" class="text-[11px] text-farmy-secondary mt-0.5">~225 / sede</div>
+                <div class="text-[11px] font-semibold text-farmy-teal">Ventas Plan Q1 (90d)</div>
+                <div id="out-sales-total" class="text-xl font-extrabold text-farmy-teal tabular-nums mt-1">US$ 65,088</div>
+                <div id="out-roas" class="text-[11px] text-farmy-secondary mt-0.5">ROAS global: 12.4x</div>
               </div>
-              <div class="p-3.5 rounded-xl bg-farmy-yellow-soft/70 border border-farmy-yellow">
-                <div class="text-xs text-farmy-ink font-semibold">Renovaciones Mes 3</div>
-                <div id="out-renewals" class="text-xl font-extrabold text-farmy-ink tabular-nums mt-1">1,701</div>
-                <div class="text-[11px] text-farmy-secondary mt-0.5">pedidos recurrentes</div>
+              <div class="p-3.5 rounded-xl bg-farmy-yellow-soft/80 border border-farmy-yellow">
+                <div class="text-[11px] font-semibold text-farmy-ink">Utilidad Bruta Q1</div>
+                <div id="out-gross-profit" class="text-xl font-extrabold text-farmy-ink tabular-nums mt-1">US$ 16,923</div>
+                <div id="out-net-gain" class="text-[11px] text-farmy-secondary mt-0.5">Neto: +US$ 11,673</div>
               </div>
-              <div class="p-3.5 rounded-xl bg-farmy-tint border border-farmy-teal">
-                <div class="text-xs text-farmy-ink font-semibold">Venta Recurrente Mes 3</div>
-                <div id="out-rev-m3" class="text-xl font-extrabold text-farmy-teal tabular-nums mt-1">US$ 30,618</div>
-                <div id="out-roas" class="text-[11px] text-farmy-secondary mt-0.5">34.0x sobre pauta/mes</div>
+              <div class="p-3.5 rounded-xl bg-farmy-dark text-white">
+                <div class="text-[11px] font-semibold text-[#8CE0EE]">ROI Neto (Utilidad)</div>
+                <div id="out-roi-pct" class="text-xl font-extrabold text-[#F6C401] tabular-nums mt-1">+222%</div>
+                <div id="out-payback" class="text-[11px] text-slate-200 mt-0.5">Retorno en ~5.5 sem.</div>
               </div>
             </div>
 
-            <!-- Budget Split Visual Bar -->
-            <div class="space-y-3 pt-1">
-              <div class="text-xs font-bold text-farmy-ink">Distribución mensual sugerida de Meta Ads (<span id="out-budget-total">US$ 900</span>/mes)</div>
-              <div class="flex flex-wrap justify-between gap-2 text-xs font-semibold text-farmy-secondary">
-                <span id="bar-label-conv">70% Conversión (WhatsApp / Compra Planificada -20%): US$ 630</span>
-                <span id="bar-label-reach">30% Alcance Local + Branding Farmy: US$ 270</span>
+            <!-- Explicit Money Usage Bar -->
+            <div class="bg-farmy-canvas rounded-2xl border border-farmy-subtle p-4 sm:p-5 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-farmy-ink">Destino Exacto del Presupuesto Q1 (90 Días)</h3>
+                <span id="out-cac" class="text-[11px] font-bold text-farmy-teal bg-white px-2.5 py-0.5 rounded-full border border-farmy-subtle tabular-nums">CAC promedio: US$ 1.30 / paciente</span>
               </div>
-              <div class="w-full h-3 rounded-full overflow-hidden flex bg-farmy-subtle">
-                <div class="bg-farmy-teal h-full" style="width: 70%"></div>
-                <div class="bg-farmy-yellow h-full" style="width: 30%"></div>
+              <div class="w-full h-3.5 rounded-full overflow-hidden flex bg-farmy-subtle">
+                <div id="bar-meta" class="bg-[#127688] h-full transition-all duration-200" style="width: 51%"></div>
+                <div id="bar-pop" class="bg-[#F6C401] h-full transition-all duration-200" style="width: 23%"></div>
+                <div id="bar-bonus" class="bg-[#0F4C5C] h-full transition-all duration-200" style="width: 26%"></div>
               </div>
-              <div class="p-3.5 rounded-xl bg-farmy-canvas border border-farmy-subtle text-xs text-farmy-secondary leading-relaxed">
-                <strong class="text-farmy-ink">Palanca financiera real:</strong> al entregar el <strong>Código Farmy</strong> en el mostrador de los 6 Forum y las 3 Independientes, el costo de adquisición inicial tiende a US$0. Y cuando un cliente activa <strong>Círculo Familiar</strong>, una sola cuenta multiplica el valor de vida (LTV) por 2x–3x.
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-[11px] pt-0.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-[#127688] shrink-0"></span>
+                  <span id="lbl-alloc-meta" class="text-farmy-secondary font-medium">Meta Ads (3m): US$ 2,700 (51%)</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-[#F6C401] shrink-0"></span>
+                  <span id="lbl-alloc-pop" class="text-farmy-secondary font-medium">POP/Ruleta: US$ 1,200 (23%)</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="w-2.5 h-2.5 rounded-sm bg-[#0F4C5C] shrink-0"></span>
+                  <span id="lbl-alloc-bonus" class="text-farmy-secondary font-medium">Bonos (3m): US$ 1,350 (26%)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Explicit Strategy-by-Strategy ROI Breakdown Table -->
+            <div class="bg-white rounded-2xl border border-farmy-subtle overflow-hidden shadow-sm">
+              <div class="px-4 py-3 bg-farmy-canvas border-b border-farmy-subtle flex items-center justify-between gap-2">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-farmy-ink">ROI Explícito por Estrategia del Plan (90 Días)</h3>
+                <span class="text-[11px] text-farmy-muted">Ventas × Margen Bruto vs. Inversión</span>
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                  <thead class="bg-white border-b border-farmy-subtle text-[11px] text-farmy-muted font-bold">
+                    <tr>
+                      <th class="py-2.5 px-3.5">Estrategia Presentada</th>
+                      <th class="py-2.5 px-2.5 text-right">Inversión</th>
+                      <th class="py-2.5 px-2.5 text-right">Pedidos</th>
+                      <th class="py-2.5 px-2.5 text-right">Ventas Q1</th>
+                      <th class="py-2.5 px-2.5 text-right">Utilidad</th>
+                      <th class="py-2.5 px-3.5 text-right">ROI</th>
+                    </tr>
+                  </thead>
+                  <tbody id="strategy-roi-tbody" class="divide-y divide-[#EEF3F6] tabular-nums"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Month 1 -> Month 2 -> Month 3 Ramp -->
+            <div class="bg-white rounded-2xl border border-farmy-subtle p-4 sm:p-5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-farmy-ink">Evolución del Flujo de Caja: Mes 1 → Mes 2 → Mes 3</h3>
+                <span class="text-[11px] text-farmy-muted">Efecto compuesto de recompra + orgánico</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs" id="monthly-ramp-grid">
+                <div class="p-3 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1">
+                  <div class="flex justify-between font-bold text-farmy-ink"><span>Mes 1 · Arranque</span><span id="m1-net" class="text-amber-700">-US$ 559</span></div>
+                  <div class="flex justify-between text-[11px] text-farmy-muted"><span>Inversión (incl. POP):</span><span id="m1-inv" class="tabular-nums">US$ 2,150</span></div>
+                  <div class="flex justify-between text-[11px] text-farmy-secondary"><span>Ventas / Utilidad:</span><span id="m1-rev" class="font-semibold tabular-nums">US$ 6,120 / US$ 1,591</span></div>
+                </div>
+                <div class="p-3 rounded-xl bg-farmy-yellow-soft/60 border border-farmy-yellow space-y-1">
+                  <div class="flex justify-between font-bold text-farmy-ink"><span>Mes 2 · Ruleta + Ren.</span><span id="m2-net" class="text-farmy-teal">+US$ 3,665</span></div>
+                  <div class="flex justify-between text-[11px] text-farmy-muted"><span>Inversión (Ads+Bonos+S5):</span><span id="m2-inv" class="tabular-nums">US$ 1,750</span></div>
+                  <div class="flex justify-between text-[11px] text-farmy-secondary"><span>Ventas / Utilidad:</span><span id="m2-rev" class="font-semibold tabular-nums">US$ 20,826 / US$ 5,415</span></div>
+                </div>
+                <div class="p-3 rounded-xl bg-farmy-tint border border-farmy-teal space-y-1">
+                  <div class="flex justify-between font-bold text-farmy-ink"><span>Mes 3 · Bola de Nieve</span><span id="m3-net" class="text-farmy-teal">+US$ 8,567</span></div>
+                  <div class="flex justify-between text-[11px] text-farmy-muted"><span>Inversión (Ads+Bonos):</span><span id="m3-inv" class="tabular-nums">US$ 1,350</span></div>
+                  <div class="flex justify-between text-[11px] text-farmy-secondary"><span>Ventas / Utilidad:</span><span id="m3-rev" class="font-semibold tabular-nums">US$ 38,142 / US$ 9,917</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Compact Operational KPI Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+              <div class="p-3 rounded-xl bg-farmy-canvas border border-farmy-subtle">
+                <div class="text-[11px] text-farmy-muted">Base en Control (90d)</div>
+                <div id="out-wa-90" class="text-base font-extrabold text-farmy-ink tabular-nums mt-0.5">4,050</div>
+              </div>
+              <div class="p-3 rounded-xl bg-farmy-canvas border border-farmy-subtle">
+                <div class="text-[11px] text-farmy-muted">Activos API Botiquín</div>
+                <div id="out-app-90" class="text-base font-extrabold text-farmy-teal tabular-nums mt-0.5">2,025</div>
+              </div>
+              <div class="p-3 rounded-xl bg-farmy-canvas border border-farmy-subtle">
+                <div class="text-[11px] text-farmy-muted">Renovaciones Q1</div>
+                <div id="out-renewals" class="text-base font-extrabold text-farmy-ink tabular-nums mt-0.5">1,616</div>
+              </div>
+              <div class="p-3 rounded-xl bg-farmy-canvas border border-farmy-subtle">
+                <div class="text-[11px] text-farmy-muted">Reseñas Maps (Meta)</div>
+                <div id="out-reviews" class="text-base font-extrabold text-farmy-teal tabular-nums mt-0.5">+225</div>
               </div>
             </div>
           </div>
@@ -1258,51 +1380,283 @@
     updateRoadmapProgress();
     renderRoadmap();
 
-    // ---------- SIMULATOR ----------
+    // ---------- SIMULATOR (EXPLICIT BUDGET & STRATEGY ROI ENGINE) ----------
+    const simBudget = document.getElementById('sim-budget');
+    const simPop = document.getElementById('sim-pop');
+    const simBonus = document.getElementById('sim-bonus');
     const simWaStore = document.getElementById('sim-wa-store');
-    const simAppRate = document.getElementById('sim-app-rate');
     const simRecompra = document.getElementById('sim-recompra');
     const simTicket = document.getElementById('sim-ticket');
-    const simBudget = document.getElementById('sim-budget');
+    const simMargin = document.getElementById('sim-margin');
+    const simAppRate = document.getElementById('sim-app-rate');
+    const presetBtns = document.querySelectorAll('.preset-btn');
+    const strategyRoiTbody = document.getElementById('strategy-roi-tbody');
+
+    const SCENARIOS = {
+      conservador: { budget: 550, pop: 800, bonus: 250, waStore: 90, recompra: 32, ticket: 15, margin: 24, appRate: 35 },
+      base:        { budget: 900, pop: 1200, bonus: 450, waStore: 150, recompra: 42, ticket: 18, margin: 26, appRate: 50 },
+      acelerado:   { budget: 1600, pop: 1800, bonus: 900, waStore: 230, recompra: 52, ticket: 22, margin: 28, appRate: 60 }
+    };
 
     function formatUSD(n) {
-      return 'US$ ' + Math.round(n).toLocaleString('en-US');
+      const sign = n < 0 ? '-' : '';
+      return sign + 'US$ ' + Math.round(Math.abs(n)).toLocaleString('en-US');
+    }
+    function formatSignedUSD(n) {
+      return (n >= 0 ? '+' : '-') + 'US$ ' + Math.round(Math.abs(n)).toLocaleString('en-US');
     }
 
     function updateSimulator() {
+      const metaMonth = parseInt(simBudget.value, 10);
+      const popQ1 = parseInt(simPop.value, 10);
+      const bonusMonth = parseInt(simBonus.value, 10);
       const waPerStore = parseInt(simWaStore.value, 10);
-      const appRate = parseInt(simAppRate.value, 10) / 100;
       const recompraRate = parseInt(simRecompra.value, 10) / 100;
       const ticket = parseInt(simTicket.value, 10);
-      const budget = parseInt(simBudget.value, 10);
+      const margin = parseInt(simMargin.value, 10) / 100;
+      const appRate = parseInt(simAppRate.value, 10) / 100;
 
-      const wa90 = waPerStore * 9 * 3;
+      // 1. Explicit 90-day Investment Breakdown
+      const metaQ1 = metaMonth * 3;
+      const bonusQ1 = bonusMonth * 3;
+      const totalInvQ1 = metaQ1 + popQ1 + bonusQ1;
+
+      const invM1 = metaMonth + bonusMonth + Math.round(popQ1 * 0.67); // POP + folletos + uniformes in S2
+      const invM2 = metaMonth + bonusMonth + Math.round(popQ1 * 0.33); // Ruleta promotores S5
+      const invM3 = metaMonth + bonusMonth;                            // Zero POP overhead in M3
+
+      // 2. Operational Volume (9 branches)
+      const cohortMonth = waPerStore * 9;
+      const wa90 = cohortMonth * 3;
       const app90 = Math.round(wa90 * appRate);
-      const renewalsM3 = Math.round(wa90 * recompraRate);
-      const revM3 = renewalsM3 * ticket;
-      const roas = budget > 0 ? revM3 / budget : 0;
+      const reviewsQ1 = Math.round(9 * (15 + (bonusMonth / 45))); // Bonus-driven Google Maps reviews
 
+      // 3. Strategy-by-Strategy Explicit Sales & Profit Model (Reconciled across M1, M2, M3)
+      // Strategy 1: Meta Ads Hiperlocal (70% conversion @ ~US$1.10 CPL, 35% close rate)
+      const metaOrdersMo = Math.round(((metaMonth * 0.70) / 1.10) * 0.35);
+      const s1OrdersM1 = metaOrdersMo, s1OrdersM2 = metaOrdersMo, s1OrdersM3 = metaOrdersMo;
+      const s1Orders = s1OrdersM1 + s1OrdersM2 + s1OrdersM3;
+      const s1Sales = s1Orders * ticket;
+      const s1Profit = s1Sales * margin;
+      const s1Inv = metaQ1;
+
+      // Strategy 2: Mostrador + Código Farmy + Folleto QR + Bonos (Renovaciones Aviso -4d / Compra Planificada -20%)
+      const renM1 = 0; // M1 builds the initial cohort
+      const renM2 = Math.round(cohortMonth * recompraRate);
+      const renM3 = Math.round(cohortMonth * recompraRate) + Math.round(cohortMonth * recompraRate * 0.85);
+      const s2Orders = renM1 + renM2 + renM3;
+      const s2Sales = s2Orders * ticket;
+      const s2Profit = s2Sales * margin;
+      const s2Inv = bonusQ1 + Math.round(popQ1 * 0.50);
+
+      // Strategy 3: Ruleta Promotores (S5) + Jornadas Botiquín (S9/S11) + Venta Cruzada Ética en Caja
+      const activityFactor = Math.max(0.6, Math.min(1.6, popQ1 / 1200));
+      const ruletaOrdersM2 = Math.round(9 * 35 * activityFactor);    // 9 stores S5 Ruleta
+      const jornadaOrdersM3 = Math.round(6 * 35 * activityFactor);   // 6 stores S9 + S11 Jornadas
+      const crossSellM1 = Math.round(cohortMonth * 0.04);            // Incremental equivalent orders from cross-sell uplift
+      const crossSellM2 = Math.round((cohortMonth + renM2) * 0.04);
+      const crossSellM3 = Math.round((cohortMonth + renM3) * 0.04);
+      const s3OrdersM1 = crossSellM1;
+      const s3OrdersM2 = ruletaOrdersM2 + crossSellM2;
+      const s3OrdersM3 = jornadaOrdersM3 + crossSellM3;
+      const s3Orders = s3OrdersM1 + s3OrdersM2 + s3OrdersM3;
+      const s3Sales = s3Orders * ticket;
+      const s3Profit = s3Sales * margin;
+      const s3Inv = popQ1 - Math.round(popQ1 * 0.50);
+
+      // Strategy 4: Google Maps (Reseñas del personal) + 90 Alianzas Médicas y Oficinas
+      const scaleLoc = waPerStore / 150;
+      const s4OrdersM1 = Math.round(90 * scaleLoc);   // Initial Maps optimization
+      const s4OrdersM2 = Math.round(225 * scaleLoc);  // 45 allies + rising reviews
+      const s4OrdersM3 = Math.round(360 * scaleLoc);  // 90 allies + top Maps ranking
+      const s4Orders = s4OrdersM1 + s4OrdersM2 + s4OrdersM3;
+      const s4Sales = s4Orders * ticket;
+      const s4Profit = s4Sales * margin;
+      const s4Inv = 0; // Funded via store execution & staff bonus pool
+
+      // 4. Totals & Monthly Ramp
+      const salesM1 = (s1OrdersM1 + renM1 + s3OrdersM1 + s4OrdersM1) * ticket;
+      const salesM2 = (s1OrdersM2 + renM2 + s3OrdersM2 + s4OrdersM2) * ticket;
+      const salesM3 = (s1OrdersM3 + renM3 + s3OrdersM3 + s4OrdersM3) * ticket;
+
+      const profM1 = salesM1 * margin;
+      const profM2 = salesM2 * margin;
+      const profM3 = salesM3 * margin;
+
+      const netM1 = profM1 - invM1;
+      const netM2 = profM2 - invM2;
+      const netM3 = profM3 - invM3;
+
+      const totalSalesQ1 = s1Sales + s2Sales + s3Sales + s4Sales;
+      const totalProfitQ1 = totalSalesQ1 * margin;
+      const netGainQ1 = totalProfitQ1 - totalInvQ1;
+      const roasGlobal = totalInvQ1 > 0 ? totalSalesQ1 / totalInvQ1 : 0;
+      const roiNetPct = totalInvQ1 > 0 ? (netGainQ1 / totalInvQ1) * 100 : 0;
+      const cacAvg = wa90 > 0 ? totalInvQ1 / wa90 : 0;
+
+      // Estimate Payback in weeks (linear interpolation across M1, M2, M3 cumulative profit vs cumulative investment)
+      let paybackText = '> 12 sem.';
+      const cum1 = profM1 - invM1;
+      const cum2 = cum1 + (profM2 - invM2);
+      const cum3 = cum2 + (profM3 - invM3);
+      if (cum1 >= 0) {
+        const wks = Math.max(1.5, (invM1 / Math.max(1, profM1)) * 4.3);
+        paybackText = `Retorno en ~${wks.toFixed(1)} sem.`;
+      } else if (cum2 >= 0) {
+        const fracM2 = Math.abs(cum1) / Math.max(1, (profM2 - invM2));
+        const wks = 4.3 + fracM2 * 4.3;
+        paybackText = `Retorno en ~${wks.toFixed(1)} sem.`;
+      } else if (cum3 >= 0) {
+        const fracM3 = Math.abs(cum2) / Math.max(1, (profM3 - invM3));
+        const wks = 8.6 + fracM3 * 4.3;
+        paybackText = `Retorno en ~${wks.toFixed(1)} sem.`;
+      }
+
+      // 5. Update Control Labels
+      document.getElementById('val-total-inv-mini').textContent = `Q1: ${formatUSD(totalInvQ1)}`;
+      document.getElementById('val-budget').textContent = `${formatUSD(metaMonth)}/mes`;
+      document.getElementById('val-per-store').textContent = `${formatUSD(metaMonth / 9)} / sede / mes`;
+      document.getElementById('val-pop').textContent = formatUSD(popQ1);
+      document.getElementById('val-bonus').textContent = `${formatUSD(bonusMonth)}/mes`;
+      document.getElementById('val-bonus-store').textContent = `${formatUSD(bonusMonth / 9)} / sede / mes`;
       document.getElementById('val-wa-store').textContent = `${waPerStore} / sede`;
       document.getElementById('val-wa-day').textContent = `~${(waPerStore / 30).toFixed(1)} clientes/día/tienda`;
-      document.getElementById('val-app-rate').textContent = `${Math.round(appRate * 100)}%`;
       document.getElementById('val-recompra').textContent = `${Math.round(recompraRate * 100)}%`;
       document.getElementById('val-ticket').textContent = formatUSD(ticket);
-      document.getElementById('val-budget').textContent = formatUSD(budget);
-      document.getElementById('val-per-store').textContent = `${formatUSD(budget / 9)} / sucursal`;
+      document.getElementById('val-margin').textContent = `${Math.round(margin * 100)}%`;
+      document.getElementById('val-app-rate').textContent = `${Math.round(appRate * 100)}%`;
 
+      // 6. Update Top 4 CFO Cards
+      document.getElementById('out-inv-total').textContent = formatUSD(totalInvQ1);
+      document.getElementById('out-inv-store').textContent = `${formatUSD(totalInvQ1 / 27)} / sede / mes`;
+      document.getElementById('out-sales-total').textContent = formatUSD(totalSalesQ1);
+      document.getElementById('out-roas').textContent = `ROAS global: ${roasGlobal.toFixed(1)}x`;
+      document.getElementById('out-gross-profit').textContent = formatUSD(totalProfitQ1);
+      document.getElementById('out-net-gain').textContent = `Neto: ${formatSignedUSD(netGainQ1)}`;
+      document.getElementById('out-roi-pct').textContent = `${roiNetPct >= 0 ? '+' : ''}${Math.round(roiNetPct)}%`;
+      document.getElementById('out-payback').textContent = paybackText;
+
+      // 7. Update Budget Allocation Bar
+      const pctMeta = totalInvQ1 > 0 ? Math.round((metaQ1 / totalInvQ1) * 100) : 0;
+      const pctPop = totalInvQ1 > 0 ? Math.round((popQ1 / totalInvQ1) * 100) : 0;
+      const pctBonus = Math.max(0, 100 - pctMeta - pctPop);
+
+      document.getElementById('bar-meta').style.width = `${pctMeta}%`;
+      document.getElementById('bar-pop').style.width = `${pctPop}%`;
+      document.getElementById('bar-bonus').style.width = `${pctBonus}%`;
+      document.getElementById('lbl-alloc-meta').textContent = `Meta Ads (3m): ${formatUSD(metaQ1)} (${pctMeta}%)`;
+      document.getElementById('lbl-alloc-pop').textContent = `POP/Ruleta: ${formatUSD(popQ1)} (${pctPop}%)`;
+      document.getElementById('lbl-alloc-bonus').textContent = `Bonos (3m): ${formatUSD(bonusQ1)} (${pctBonus}%)`;
+      document.getElementById('out-cac').textContent = `CAC promedio: US$ ${cacAvg.toFixed(2)} / paciente`;
+
+      // 8. Render Strategy-by-Strategy ROI Table
+      const strategies = [
+        {
+          name: '1. Meta Ads Hiperlocal (5 Clústeres)',
+          sub: '70% Conv. WhatsApp/API · 30% Alcance 9 sedes',
+          inv: s1Inv, orders: s1Orders, sales: s1Sales, profit: s1Profit
+        },
+        {
+          name: '2. Puente WhatsApp + Código + Bonos',
+          sub: 'Renovaciones Aviso -4d y Compra Planificada (-20%)',
+          inv: s2Inv, orders: s2Orders, sales: s2Sales, profit: s2Profit
+        },
+        {
+          name: '3. Ruleta Promotores (S5), Jornadas & Cross-sell',
+          sub: 'Tráfico incremental en tienda + matriz venta cruzada',
+          inv: s3Inv, orders: s3Orders, sales: s3Sales, profit: s3Profit
+        },
+        {
+          name: '4. Google Maps (Reseñas) & 90 Alianzas',
+          sub: 'Tráfico orgánico local + referidos médicos/oficinas',
+          inv: s4Inv, orders: s4Orders, sales: s4Sales, profit: s4Profit
+        }
+      ];
+
+      strategyRoiTbody.innerHTML = strategies.map(s => {
+        let roiBadge = '<span class="text-farmy-teal font-extrabold">Orgánico</span>';
+        if (s.inv > 0) {
+          const r = ((s.profit - s.inv) / s.inv) * 100;
+          const color = r >= 0 ? 'text-farmy-teal' : 'text-amber-700';
+          roiBadge = `<span class="${color} font-extrabold">${r >= 0 ? '+' : ''}${Math.round(r)}%</span>`;
+        }
+        return `
+          <tr class="hover:bg-[#F5F8FA]">
+            <td class="py-2.5 px-3.5">
+              <div class="font-bold text-farmy-ink">${s.name}</div>
+              <div class="text-[11px] text-farmy-muted">${s.sub}</div>
+            </td>
+            <td class="py-2.5 px-2.5 text-right text-farmy-secondary">${s.inv > 0 ? formatUSD(s.inv) : 'US$ 0*'}</td>
+            <td class="py-2.5 px-2.5 text-right text-farmy-ink font-semibold">${s.orders.toLocaleString('en-US')}</td>
+            <td class="py-2.5 px-2.5 text-right text-farmy-ink font-semibold">${formatUSD(s.sales)}</td>
+            <td class="py-2.5 px-2.5 text-right text-farmy-teal font-bold">${formatUSD(s.profit)}</td>
+            <td class="py-2.5 px-3.5 text-right">${roiBadge}</td>
+          </tr>
+        `;
+      }).join('') + `
+        <tr class="bg-farmy-canvas font-bold border-t border-farmy-strong">
+          <td class="py-2.5 px-3.5 text-farmy-ink">TOTAL CONSOLIDADO Q1 (90 DÍAS)</td>
+          <td class="py-2.5 px-2.5 text-right text-farmy-ink">${formatUSD(totalInvQ1)}</td>
+          <td class="py-2.5 px-2.5 text-right text-farmy-ink">${(s1Orders + s2Orders + s3Orders + s4Orders).toLocaleString('en-US')}</td>
+          <td class="py-2.5 px-2.5 text-right text-farmy-teal">${formatUSD(totalSalesQ1)}</td>
+          <td class="py-2.5 px-2.5 text-right text-farmy-teal">${formatUSD(totalProfitQ1)}</td>
+          <td class="py-2.5 px-3.5 text-right text-farmy-ink">${roiNetPct >= 0 ? '+' : ''}${Math.round(roiNetPct)}%</td>
+        </tr>
+      `;
+
+      // 9. Update Month 1 -> Month 2 -> Month 3 Ramp
+      const setNet = (id, val) => {
+        const el = document.getElementById(id);
+        el.textContent = formatSignedUSD(val);
+        el.className = val >= 0 ? 'text-farmy-teal font-extrabold tabular-nums' : 'text-amber-700 font-extrabold tabular-nums';
+      };
+      setNet('m1-net', netM1);
+      document.getElementById('m1-inv').textContent = formatUSD(invM1);
+      document.getElementById('m1-rev').textContent = `${formatUSD(salesM1)} / ${formatUSD(profM1)}`;
+
+      setNet('m2-net', netM2);
+      document.getElementById('m2-inv').textContent = formatUSD(invM2);
+      document.getElementById('m2-rev').textContent = `${formatUSD(salesM2)} / ${formatUSD(profM2)}`;
+
+      setNet('m3-net', netM3);
+      document.getElementById('m3-inv').textContent = formatUSD(invM3);
+      document.getElementById('m3-rev').textContent = `${formatUSD(salesM3)} / ${formatUSD(profM3)}`;
+
+      // 10. Operational KPI Strip
       document.getElementById('out-wa-90').textContent = wa90.toLocaleString('en-US');
       document.getElementById('out-app-90').textContent = app90.toLocaleString('en-US');
-      document.getElementById('out-app-store').textContent = `~${Math.round(app90 / 9)} / sede`;
-      document.getElementById('out-renewals').textContent = renewalsM3.toLocaleString('en-US');
-      document.getElementById('out-rev-m3').textContent = formatUSD(revM3);
-      document.getElementById('out-roas').textContent = `${roas.toFixed(1)}x sobre pauta/mes`;
-
-      document.getElementById('out-budget-total').textContent = formatUSD(budget);
-      document.getElementById('bar-label-conv').textContent = `70% Conversión (WhatsApp / Compra Planificada -20%): ${formatUSD(budget * 0.7)}`;
-      document.getElementById('bar-label-reach').textContent = `30% Alcance Local + Branding Farmy: ${formatUSD(budget * 0.3)}`;
+      document.getElementById('out-renewals').textContent = s2Orders.toLocaleString('en-US');
+      document.getElementById('out-reviews').textContent = `+${reviewsQ1}`;
     }
 
-    [simWaStore, simAppRate, simRecompra, simTicket, simBudget].forEach(el => el.addEventListener('input', updateSimulator));
+    function applyScenario(key) {
+      const s = SCENARIOS[key];
+      if (!s) return;
+      simBudget.value = s.budget;
+      simPop.value = s.pop;
+      simBonus.value = s.bonus;
+      simWaStore.value = s.waStore;
+      simRecompra.value = s.recompra;
+      simTicket.value = s.ticket;
+      simMargin.value = s.margin;
+      simAppRate.value = s.appRate;
+      presetBtns.forEach(b => {
+        const active = b.dataset.preset === key;
+        b.classList.toggle('filter-active', active);
+        b.classList.toggle('filter-inactive', !active);
+      });
+      updateSimulator();
+    }
+
+    presetBtns.forEach(btn => btn.addEventListener('click', () => applyScenario(btn.dataset.preset)));
+
+    [simBudget, simPop, simBonus, simWaStore, simRecompra, simTicket, simMargin, simAppRate].forEach(el => {
+      el.addEventListener('input', () => {
+        presetBtns.forEach(b => { b.classList.remove('filter-active'); b.classList.add('filter-inactive'); });
+        updateSimulator();
+      });
+    });
+
     updateSimulator();
 
     // ---------- RESET PROGRESS ----------
