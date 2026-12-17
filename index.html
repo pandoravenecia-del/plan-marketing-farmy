@@ -432,6 +432,9 @@
                 Abrir Plan de Acción (90 Días · Q1)
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </a>
+              <a href="#/marketing/pendientes" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-farmy-yellow text-farmy-ink text-sm font-bold hover:brightness-95 transition-all shadow-sm whitespace-nowrap">
+                Pendientes (15)
+              </a>
               <a href="#/marketing/campanas" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-farmy-strong bg-white text-farmy-ink text-sm font-semibold hover:bg-[#EAF5F8] transition-colors whitespace-nowrap">
                 Campañas &amp; Medios
               </a>
@@ -495,7 +498,7 @@
       <!-- Marketing Modules -->
       <div>
         <h2 class="text-xl font-bold text-farmy-ink mb-4">Módulos y Responsabilidades de Marketing</h2>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
           <a href="#/marketing/plan-de-accion" class="group bg-white rounded-2xl border-2 border-[#127688] p-5 shadow-sm hover:bg-[#EAF5F8]/40 transition-colors flex flex-col justify-between gap-3">
             <div>
               <div class="flex items-center justify-between mb-2">
@@ -503,7 +506,18 @@
                 <span class="text-xs font-bold text-farmy-teal group-hover:translate-x-0.5 transition-transform">Abrir →</span>
               </div>
               <h3 class="text-base font-bold text-farmy-ink">Plan de Acción (90 Días · Q1)</h3>
-              <p class="text-xs text-farmy-secondary mt-1.5 leading-relaxed">Dos motores, El Puente (3 caminos + bonos), fichas individuales de las 9 sucursales, biblioteca de copys, cronograma 12 semanas y simulador financiero ROI.</p>
+              <p class="text-xs text-farmy-secondary mt-1.5 leading-relaxed">Dos motores, El Puente, 9 sucursales, copys, cronograma 12 semanas y simulador financiero ROI.</p>
+            </div>
+          </a>
+
+          <a href="#/marketing/pendientes" class="group bg-white rounded-2xl border-2 border-[#E5B400] p-5 shadow-sm hover:bg-[#FFF6CC]/40 transition-colors flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-farmy-yellow text-farmy-ink">Checklist Activo</span>
+                <span class="text-xs font-bold text-[#9A7400] group-hover:translate-x-0.5 transition-transform">Abrir →</span>
+              </div>
+              <h3 class="text-base font-bold text-farmy-ink">Pendientes (15 Tareas)</h3>
+              <p class="text-xs text-farmy-secondary mt-1.5 leading-relaxed">Lista de seguimiento operativo: presupuestos POP/uniformes, visitas a sedes, convenios, contratos y gestiones clave.</p>
             </div>
           </a>
 
@@ -514,7 +528,7 @@
                 <span class="text-xs font-bold text-farmy-muted group-hover:text-farmy-teal">Ver módulo →</span>
               </div>
               <h3 class="text-base font-bold text-farmy-ink">Campañas, Meta Ads &amp; RR. SS.</h3>
-              <p class="text-xs text-farmy-secondary mt-1.5 leading-relaxed">Gestión de pauta en los 5 clústeres geográficos, calendario de Reels educativos/Escanear caja y control semanal de CPL/CPA.</p>
+              <p class="text-xs text-farmy-secondary mt-1.5 leading-relaxed">Gestión de pauta en los 5 clústeres geográficos, calendario de Reels educativos/Escanear caja y control de CPL/CPA.</p>
             </div>
           </a>
 
@@ -524,8 +538,8 @@
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">En desarrollo</span>
                 <span class="text-xs font-bold text-farmy-muted group-hover:text-farmy-teal">Ver módulo →</span>
               </div>
-              <h3 class="text-base font-bold text-farmy-ink">Material POP, Folletos QR &amp; Activaciones</h3>
-              <p class="text-xs text-farmy-secondary mt-1.5 leading-relaxed">Estándar visual de habladores (-20%), folletos QR de primeras compras, uniformes Farmy, ruleta dinámica (S5) y control de despliegue por tienda.</p>
+              <h3 class="text-base font-bold text-farmy-ink">Material POP, Folletos QR &amp; Sedes</h3>
+              <p class="text-xs text-farmy-secondary mt-1.5 leading-relaxed">Estándar visual de habladores (-20%), folletos QR de primeras compras, uniformes Farmy y ruleta dinámica (S5).</p>
             </div>
           </a>
         </div>
@@ -1378,6 +1392,78 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- VIEW: MARKETING -> PENDIENTES (#/marketing/pendientes)                -->
+  <!-- ===================================================================== -->
+  <div id="view-marketing-pendientes" class="portal-view hidden">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+      <!-- Header & Live Progress -->
+      <div class="bg-white rounded-2xl border border-farmy-subtle p-6 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-farmy-teal">Departamento de Marketing · Control Diario</p>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-farmy-ink mt-1">Tareas Pendientes (Checklist Operativo)</h1>
+            <p class="text-sm text-farmy-secondary mt-1">Marca cada tarea al completarla para llevar el control del departamento (se guarda automáticamente en tu navegador).</p>
+          </div>
+          <div class="text-left md:text-right shrink-0">
+            <div class="text-xs text-farmy-muted">Avance de Pendientes</div>
+            <div id="pendientes-progress-text" class="text-base font-extrabold text-farmy-teal tabular-nums">0 / 15 completadas (0%)</div>
+          </div>
+        </div>
+
+        <div class="w-full h-2.5 bg-farmy-subtle rounded-full overflow-hidden">
+          <div id="pendientes-progress-bar" class="h-full bg-farmy-teal transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Filter & Search Controls -->
+        <div class="no-print flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between pt-1">
+          <div class="flex flex-wrap gap-1.5" id="pendientes-status-filters">
+            <button type="button" data-status="all" class="pend-status-btn filter-active px-3 py-1.5 rounded-full border text-xs font-semibold cursor-pointer">Todas</button>
+            <button type="button" data-status="open" class="pend-status-btn filter-inactive px-3 py-1.5 rounded-full border text-xs font-semibold cursor-pointer">Pendientes</button>
+            <button type="button" data-status="done" class="pend-status-btn filter-inactive px-3 py-1.5 rounded-full border text-xs font-semibold cursor-pointer">Completadas</button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-2">
+            <select id="pendientes-cat-filter" aria-label="Filtrar por categoría" class="px-3 py-1.5 rounded-lg border border-farmy-strong bg-white text-xs font-medium text-farmy-ink focus:outline-none focus:border-[#127688]">
+              <option value="all">Todas las categorías</option>
+              <option value="Salud & Convenios">Salud &amp; Convenios</option>
+              <option value="POP & Lanzamiento">POP &amp; Lanzamiento</option>
+              <option value="Operación Sedes">Operación Sedes</option>
+              <option value="RR. HH. & Legal">RR. HH. &amp; Legal</option>
+              <option value="Admin & Proveedores">Admin &amp; Proveedores</option>
+            </select>
+            <input id="pendientes-search" type="search" placeholder="Buscar tarea..." class="px-3 py-1.5 rounded-lg border border-farmy-strong bg-white text-xs text-farmy-ink placeholder:text-slate-400 focus:outline-none focus:border-[#127688]" />
+          </div>
+        </div>
+
+        <!-- Quick Add Task Form -->
+        <form id="pendientes-add-form" class="no-print flex flex-col sm:flex-row gap-2 pt-3 border-t border-farmy-subtle">
+          <input id="pendientes-new-text" type="text" placeholder="Agregar una nueva tarea pendiente..." class="flex-1 px-3.5 py-2 rounded-lg border border-farmy-strong bg-farmy-canvas text-xs sm:text-sm text-farmy-ink placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#127688]" />
+          <select id="pendientes-new-cat" aria-label="Categoría nueva tarea" class="px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs font-medium text-farmy-ink focus:outline-none focus:border-[#127688]">
+            <option value="POP & Lanzamiento">POP &amp; Lanzamiento</option>
+            <option value="Operación Sedes">Operación Sedes</option>
+            <option value="Salud & Convenios">Salud &amp; Convenios</option>
+            <option value="RR. HH. & Legal">RR. HH. &amp; Legal</option>
+            <option value="Admin & Proveedores">Admin &amp; Proveedores</option>
+          </select>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-farmy-teal text-white text-xs font-bold hover:brightness-95 transition-all cursor-pointer whitespace-nowrap">+ Agregar tarea</button>
+        </form>
+      </div>
+
+      <!-- Checklist Items Container -->
+      <div class="bg-white rounded-2xl border border-farmy-subtle shadow-sm overflow-hidden">
+        <div id="pendientes-list" class="divide-y divide-[#EEF3F6]"></div>
+        <div id="pendientes-empty" class="hidden p-8 text-center text-sm text-farmy-muted">
+          No hay tareas que coincidan con este filtro.
+        </div>
+      </div>
+
+      <div class="no-print flex justify-end">
+        <button id="btn-reset-pendientes" type="button" class="text-xs font-semibold text-farmy-muted hover:text-farmy-ink underline cursor-pointer">Reiniciar checklist de pendientes</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================================================================== -->
   <!-- VIEW: TECNOLOGÍA INDEX (#/tecnologia)                                 -->
   <!-- ===================================================================== -->
   <div id="view-tecnologia-home" class="portal-view hidden">
@@ -1667,6 +1753,7 @@
         links: [
           { route: '#/marketing', label: 'Visión Marketing' },
           { route: '#/marketing/plan-de-accion', label: 'Plan de Acción' },
+          { route: '#/marketing/pendientes', label: 'Pendientes' },
           { route: '#/marketing/campanas', label: 'Campañas & Medios' },
           { route: '#/marketing/pop-sedes', label: 'POP & Sedes' }
         ]
@@ -1697,6 +1784,7 @@
       '#/': { view: 'view-home', dept: 'home' },
       '#/marketing': { view: 'view-marketing-home', dept: 'marketing' },
       '#/marketing/plan-de-accion': { view: 'view-marketing-plan', dept: 'marketing' },
+      '#/marketing/pendientes': { view: 'view-marketing-pendientes', dept: 'marketing' },
       '#/marketing/campanas': { view: 'view-marketing-campanas', dept: 'marketing' },
       '#/marketing/pop-sedes': { view: 'view-marketing-pop', dept: 'marketing' },
       '#/tecnologia': { view: 'view-tecnologia-home', dept: 'tecnologia' },
@@ -2559,6 +2647,168 @@
       renderRoadmap();
       showToast('Seguimiento reiniciado');
     });
+
+    // ---------- MARKETING PENDIENTES CHECKLIST (15 TASKS + CUSTOM) ----------
+    const DEFAULT_PENDIENTES = [
+      { id: 't1',  num: 1,  cat: 'Salud & Convenios',   text: 'Llamar e informar cómo funciona 911 y su inscripción.' },
+      { id: 't2',  num: 2,  cat: 'Salud & Convenios',   text: 'Investigar cómo funciona Emergencia Baruta.' },
+      { id: 't3',  num: 3,  cat: 'Salud & Convenios',   text: 'Investigar seguros médicos (para la familia).' },
+      { id: 't4',  num: 4,  cat: 'Operación Sedes',     text: 'Visitas a las farmacias (requerimientos del personal).' },
+      { id: 't5',  num: 5,  cat: 'POP & Lanzamiento',   text: 'Presupuesto de las publicidades para el despliegue y POP de Farmy (folletos, pendones, bolsas personalizadas, QR, encartes, habladores).' },
+      { id: 't6',  num: 6,  cat: 'POP & Lanzamiento',   text: 'Presupuesto de carnet y lanyard.' },
+      { id: 't7',  num: 7,  cat: 'Admin & Proveedores', text: 'Carpeta para Digitel de Pharma Creativa para líneas corporativas (5 líneas).' },
+      { id: 't8',  num: 8,  cat: 'RR. HH. & Legal',     text: 'Buscar presupuesto de cestas navideñas para personal (40 und.).' },
+      { id: 't9',  num: 9,  cat: 'POP & Lanzamiento',   text: 'Presupuestos para uniformes.' },
+      { id: 't10', num: 10, cat: 'Admin & Proveedores', text: 'Carta de Inter de cese de servicio.' },
+      { id: 't11', num: 11, cat: 'Admin & Proveedores', text: 'Investigar sobre la facturación digital.' },
+      { id: 't12', num: 12, cat: 'POP & Lanzamiento',   text: 'Buscar en app para regalos de Farmy para lanzamiento.' },
+      { id: 't13', num: 13, cat: 'RR. HH. & Legal',     text: 'Terminar descripción de cargos y elaborar contratos de trabajo (consultar con la abogada).' },
+      { id: 't14', num: 14, cat: 'Operación Sedes',     text: 'Llamar a farmacias para cierres de caja y eliminar grupo de cierre de las farmacias.' },
+      { id: 't15', num: 15, cat: 'RR. HH. & Legal',     text: 'Mensaje navideño para los trabajadores.' }
+    ];
+
+    const pendListEl = document.getElementById('pendientes-list');
+    const pendEmptyEl = document.getElementById('pendientes-empty');
+    const pendProgText = document.getElementById('pendientes-progress-text');
+    const pendProgBar = document.getElementById('pendientes-progress-bar');
+    const pendStatusBtns = document.querySelectorAll('.pend-status-btn');
+    const pendCatSelect = document.getElementById('pendientes-cat-filter');
+    const pendSearchInput = document.getElementById('pendientes-search');
+    const pendAddForm = document.getElementById('pendientes-add-form');
+    const pendNewText = document.getElementById('pendientes-new-text');
+    const pendNewCat = document.getElementById('pendientes-new-cat');
+    const btnResetPend = document.getElementById('btn-reset-pendientes');
+
+    let pendStatusFilter = 'all';
+    let pendDoneMap = {};
+    let pendCustomList = [];
+    try {
+      const savedDone = localStorage.getItem('farmy_mkt_pendientes_done');
+      if (savedDone) pendDoneMap = JSON.parse(savedDone);
+      const savedCustom = localStorage.getItem('farmy_mkt_pendientes_custom');
+      if (savedCustom) pendCustomList = JSON.parse(savedCustom);
+    } catch (e) {}
+
+    function getAllPendientes() {
+      return [...DEFAULT_PENDIENTES, ...pendCustomList];
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function renderPendientes() {
+      const all = getAllPendientes();
+      const total = all.length;
+      const doneCount = all.filter(t => !!pendDoneMap[t.id]).length;
+      const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+      pendProgText.textContent = `${doneCount} / ${total} completadas (${pct}%)`;
+      pendProgBar.style.width = `${pct}%`;
+
+      const catVal = pendCatSelect.value;
+      const query = pendSearchInput.value.trim().toLowerCase();
+
+      const filtered = all.filter(t => {
+        const isDone = !!pendDoneMap[t.id];
+        const matchStatus = pendStatusFilter === 'all' || (pendStatusFilter === 'done' ? isDone : !isDone);
+        const matchCat = catVal === 'all' || t.cat === catVal;
+        const matchQuery = !query || (t.text + ' ' + t.cat + ' ' + t.num).toLowerCase().includes(query);
+        return matchStatus && matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        pendListEl.innerHTML = '';
+        pendEmptyEl.classList.remove('hidden');
+        return;
+      }
+      pendEmptyEl.classList.add('hidden');
+
+      pendListEl.innerHTML = filtered.map(t => {
+        const isDone = !!pendDoneMap[t.id];
+        const isCustom = String(t.id).startsWith('custom_');
+        return `
+          <label class="flex items-start gap-3.5 px-4 sm:px-5 py-4 cursor-pointer transition-colors ${isDone ? 'bg-[#0F4C5C] text-white border-l-4 border-[#F6C401]' : 'hover:bg-[#F5F8FA]'}">
+            <input type="checkbox" data-task-id="${t.id}" ${isDone ? 'checked' : ''} class="pend-check mt-1 rounded border-slate-300 ${isDone ? 'accent-[#F6C401]' : 'accent-[#127688]'} cursor-pointer shrink-0" />
+            <span class="inline-flex items-center justify-center w-7 h-6 rounded-md text-xs font-extrabold tabular-nums shrink-0 mt-0.5 ${isDone ? 'bg-[#F6C401] text-[#103B49]' : 'bg-[#EEF3F6] text-[#103B49]'}">${t.num}</span>
+            <div class="flex-1 min-w-0">
+              <div class="text-sm leading-relaxed ${isDone ? 'line-through text-white/95 font-medium' : 'text-farmy-ink font-semibold'}">${escapeHtml(t.text)}</div>
+              <div class="mt-1.5 flex flex-wrap items-center gap-2">
+                <span class="inline-block px-2 py-0.5 rounded text-[11px] font-bold ${isDone ? 'bg-white/15 text-[#8CE0EE] border border-white/20' : 'bg-[#EAF5F8] text-[#127688] border border-[#D8E4EA]'}">${escapeHtml(t.cat)}</span>
+                ${isDone ? '<span class="text-[11px] font-bold text-[#F6C401]">✓ Completada</span>' : ''}
+              </div>
+            </div>
+            ${isCustom ? `<button type="button" data-del-task="${t.id}" title="Eliminar tarea agregada" class="pend-del no-print text-xs px-2 py-1 rounded ${isDone ? 'text-white/70 hover:text-white' : 'text-slate-400 hover:text-red-600'} cursor-pointer shrink-0">✕</button>` : ''}
+          </label>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.pend-check').forEach(cb => {
+        cb.addEventListener('change', () => {
+          pendDoneMap[cb.dataset.taskId] = cb.checked;
+          try { localStorage.setItem('farmy_mkt_pendientes_done', JSON.stringify(pendDoneMap)); } catch (e) {}
+          renderPendientes();
+          showToast(cb.checked ? 'Tarea marcada como completada' : 'Tarea marcada como pendiente');
+        });
+      });
+
+      document.querySelectorAll('.pend-del').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const delId = btn.dataset.delTask;
+          pendCustomList = pendCustomList.filter(item => item.id !== delId);
+          delete pendDoneMap[delId];
+          try {
+            localStorage.setItem('farmy_mkt_pendientes_custom', JSON.stringify(pendCustomList));
+            localStorage.setItem('farmy_mkt_pendientes_done', JSON.stringify(pendDoneMap));
+          } catch (err) {}
+          renderPendientes();
+          showToast('Tarea eliminada');
+        });
+      });
+    }
+
+    pendStatusBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        pendStatusFilter = btn.dataset.status;
+        pendStatusBtns.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('filter-active', active);
+          b.classList.toggle('filter-inactive', !active);
+        });
+        renderPendientes();
+      });
+    });
+
+    pendCatSelect.addEventListener('change', renderPendientes);
+    pendSearchInput.addEventListener('input', renderPendientes);
+
+    pendAddForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const txt = pendNewText.value.trim();
+      if (!txt) return;
+      const nextNum = getAllPendientes().length + 1;
+      pendCustomList.push({
+        id: 'custom_' + Date.now(),
+        num: nextNum,
+        cat: pendNewCat.value,
+        text: txt
+      });
+      try { localStorage.setItem('farmy_mkt_pendientes_custom', JSON.stringify(pendCustomList)); } catch (err) {}
+      pendNewText.value = '';
+      renderPendientes();
+      showToast('Nueva tarea agregada a Pendientes');
+    });
+
+    btnResetPend.addEventListener('click', () => {
+      pendDoneMap = {};
+      try { localStorage.removeItem('farmy_mkt_pendientes_done'); } catch (e) {}
+      renderPendientes();
+      showToast('Checklist de pendientes reiniciado');
+    });
+
+    renderPendientes();
 
     // Initialize router after all data & widgets are rendered
     renderRoute();
