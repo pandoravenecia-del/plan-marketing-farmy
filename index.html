@@ -179,7 +179,7 @@
     <!-- Corporate Hero -->
     <section class="bg-white border-b border-farmy-subtle">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 space-y-5">
             <p class="text-xs font-bold uppercase tracking-widest text-farmy-aqua">
               Portal Corporativo · Ecosistema Farmy &amp; 9 Sucursales
@@ -203,49 +203,39 @@
                 Arquitectura BD &amp; Roles
               </a>
             </div>
+            <div class="pt-1 no-print">
+              <a href="assets/farmy.mp4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-semibold text-farmy-teal hover:underline">
+                Abrir video institucional en pantalla completa ↗
+              </a>
+            </div>
           </div>
 
-          <!-- Corporate Vision Card -->
-          <aside class="lg:col-span-5 bg-farmy-canvas rounded-2xl border border-farmy-subtle p-6 shadow-sm space-y-4">
-            <div class="flex items-center justify-between border-b border-farmy-subtle pb-3">
-              <div>
-                <h2 class="text-sm font-bold text-farmy-ink">Visión Corporativa de Farmy</h2>
-                <p class="text-xs text-farmy-muted">El norte que alinea a todos los departamentos</p>
-              </div>
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">Horizonte 2026–2027</span>
+          <!-- Vertical 9:16 Video Player (Swapped into Hero) -->
+          <div id="video-farmy" class="lg:col-span-5 flex flex-col items-center">
+            <div class="w-full max-w-[290px] sm:max-w-[310px] bg-farmy-dark rounded-[26px] p-2.5 shadow-xl border border-farmy-strong">
+              <video id="farmy-brand-video" class="w-full aspect-[9/16] rounded-[18px] bg-black object-cover block" controls playsinline preload="metadata">
+                <source src="assets/farmy.mp4" type="video/mp4" />
+                Tu navegador no soporta la reproducción de video HTML5.
+              </video>
             </div>
-
-            <div class="space-y-3 text-xs sm:text-sm leading-relaxed">
-              <div class="p-3.5 rounded-xl bg-white border border-farmy-subtle">
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-farmy-teal mb-1">Visión</div>
-                <p class="text-farmy-secondary">Ser la plataforma farmacéutica de referencia en Venezuela para el <strong class="text-farmy-ink">control anticipado de tratamientos y ahorro planificado</strong>, convirtiendo cada visita de mostrador en una relación de cuidado continuo.</p>
-              </div>
-              <div class="p-3.5 rounded-xl bg-white border border-farmy-subtle">
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-farmy-teal mb-1">Misión Operativa</div>
-                <p class="text-farmy-secondary">Unir la cercanía física de nuestras <strong class="text-farmy-ink">6 sedes Gmaxpharma (Forum)</strong> y <strong class="text-farmy-ink">3 farmacias independientes</strong> con herramientas simples (<strong class="text-farmy-ink">Botiquín, Círculo Familiar, WhatsApp -4 días, Código Farmy y Compra Planificada -20%</strong>).</p>
-              </div>
-              <div class="p-3.5 rounded-xl bg-farmy-tint/80 border border-farmy-subtle">
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-farmy-ink mb-1">Evolución del Portal</div>
-                <p class="text-farmy-secondary">Este portal centraliza hoy los planes por departamento y está diseñado para conectarse a una <strong class="text-farmy-ink">base de datos con usuarios, roles y privilegios</strong> por departamento y por sucursal.</p>
-              </div>
-            </div>
-          </aside>
+            <p class="text-[11px] text-farmy-muted mt-2.5 text-center">Video oficial Farmy · Formato vertical (9:16) · Toca Play para reproducir con audio</p>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Brand Video Showcase (Vertical 9:16 farmy.mp4) -->
-    <section id="video-farmy" class="bg-farmy-tint/60 border-b border-farmy-subtle py-12 sm:py-14">
+    <!-- Corporate Vision & Essence Section (Swapped below Hero) -->
+    <section id="vision-farmy" class="bg-farmy-tint/60 border-b border-farmy-subtle py-12 sm:py-14">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           <!-- Editorial Narrative -->
           <div class="lg:col-span-7 space-y-5">
-            <p class="text-xs font-bold uppercase tracking-widest text-farmy-teal">Video Institucional · Esencia Farmy</p>
+            <p class="text-xs font-bold uppercase tracking-widest text-farmy-teal">Esencia y Propósito · Farmy</p>
             <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-farmy-ink leading-tight">
               Así recuperamos la verdadera esencia de la farmacia
             </h2>
             <p class="text-sm sm:text-base text-farmy-secondary leading-relaxed max-w-2xl">
-              Mira en acción cómo <strong class="text-farmy-ink">Farmy</strong> conecta la cercanía humana del mostrador con la simplicidad digital para cuidar el bolsillo y la salud de cada familia en nuestras <strong class="text-farmy-ink">9 sucursales</strong>.
+              <strong class="text-farmy-ink">Farmy</strong> conecta la cercanía humana del mostrador con la simplicidad digital para cuidar el bolsillo y la salud de cada familia en nuestras <strong class="text-farmy-ink">9 sucursales</strong>.
             </p>
 
             <div class="space-y-2.5 text-xs sm:text-sm">
@@ -276,22 +266,34 @@
               <a href="#/marketing/plan-de-accion" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-farmy-teal text-white text-xs sm:text-sm font-semibold shadow-sm whitespace-nowrap">
                 Ver cómo lo ejecutamos (Plan de Acción) →
               </a>
-              <a href="assets/farmy.mp4" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-farmy-strong bg-white text-farmy-ink text-xs sm:text-sm font-semibold hover:bg-[#EAF5F8] transition-colors whitespace-nowrap">
-                Abrir video en pantalla completa ↗
-              </a>
             </div>
           </div>
 
-          <!-- Vertical 9:16 Video Player -->
-          <div class="lg:col-span-5 flex flex-col items-center">
-            <div class="w-full max-w-[300px] sm:max-w-[320px] bg-farmy-dark rounded-[26px] p-2.5 shadow-xl border border-farmy-strong">
-              <video id="farmy-brand-video" class="w-full aspect-[9/16] rounded-[18px] bg-black object-cover block" controls playsinline preload="metadata">
-                <source src="assets/farmy.mp4" type="video/mp4" />
-                Tu navegador no soporta la reproducción de video HTML5.
-              </video>
+          <!-- Corporate Vision Card (Swapped into Section 2) -->
+          <aside class="lg:col-span-5 bg-white rounded-2xl border border-farmy-subtle p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-farmy-subtle pb-3">
+              <div>
+                <h2 class="text-sm font-bold text-farmy-ink">Visión Corporativa de Farmy</h2>
+                <p class="text-xs text-farmy-muted">El norte que alinea a todos los departamentos</p>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">Horizonte 2026–2027</span>
             </div>
-            <p class="text-[11px] text-farmy-muted mt-2.5 text-center">Video oficial Farmy · Formato vertical (9:16) · Toca Play para reproducir con audio</p>
-          </div>
+
+            <div class="space-y-3 text-xs sm:text-sm leading-relaxed">
+              <div class="p-3.5 rounded-xl bg-farmy-canvas border border-farmy-subtle">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-farmy-teal mb-1">Visión</div>
+                <p class="text-farmy-secondary">Ser la plataforma farmacéutica de referencia en Venezuela para el <strong class="text-farmy-ink">control anticipado de tratamientos y ahorro planificado</strong>, convirtiendo cada visita de mostrador en una relación de cuidado continuo.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-farmy-canvas border border-farmy-subtle">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-farmy-teal mb-1">Misión Operativa</div>
+                <p class="text-farmy-secondary">Unir la cercanía física de nuestras <strong class="text-farmy-ink">6 sedes Gmaxpharma (Forum)</strong> y <strong class="text-farmy-ink">3 farmacias independientes</strong> con herramientas simples (<strong class="text-farmy-ink">Botiquín, Círculo Familiar, WhatsApp -4 días, Código Farmy y Compra Planificada -20%</strong>).</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-farmy-tint/80 border border-farmy-subtle">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-farmy-ink mb-1">Evolución del Portal</div>
+                <p class="text-farmy-secondary">Este portal centraliza hoy los planes por departamento y está diseñado para conectarse a una <strong class="text-farmy-ink">base de datos con usuarios, roles y privilegios</strong> por departamento y por sucursal.</p>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
