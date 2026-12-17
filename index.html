@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Farmy · Plan de Acción de Marketing a 90 Días (9 Sucursales)</title>
-  <meta name="description" content="Plan estratégico de marketing a 90 días para impulsar Farmy (farmyapp.com) y subir las ventas en las 9 sucursales (6 sedes Gmaxpharma en Forum y 3 farmacias independientes) con Código Farmy, Botiquín, Compra Planificada -20% y Aviso por WhatsApp." />
+  <title>Farmy · Portal Corporativo por Departamentos (Marketing, Tecnología y Administración)</title>
+  <meta name="description" content="Portal corporativo de Farmy (farmyapp.com) y su red de 9 sucursales: visión estratégica y gestión segmentada por departamentos — Marketing (Plan de Acción 90 Días), Tecnología y Administración." />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     body {
@@ -17,7 +17,7 @@
     }
     .tabular-nums { font-variant-numeric: tabular-nums; }
 
-    /* Farmy Brand Tokens (aligned to aldia_public.css & manifest.webmanifest) */
+    /* Farmy Brand Tokens */
     .bg-farmy-canvas { background-color: #F5F8FA; }
     .bg-farmy-subtle { background-color: #EEF3F6; }
     .bg-farmy-tint { background-color: #EAF5F8; }
@@ -37,6 +37,36 @@
     .border-farmy-strong { border-color: #B8CCD6; }
     .border-farmy-teal { border-color: #127688; }
     .border-farmy-yellow { border-color: #E5B400; }
+
+    .dept-btn-active {
+      background-color: #127688;
+      color: #FFFFFF;
+      box-shadow: 0 1px 2px rgba(15, 76, 92, 0.18);
+    }
+    .dept-btn-inactive {
+      color: #3B5C69;
+      background-color: transparent;
+    }
+    .dept-btn-inactive:hover {
+      color: #127688;
+      background-color: #FFFFFF;
+    }
+
+    .subnav-active {
+      background-color: #0F4C5C;
+      color: #FFFFFF;
+      border-color: #0F4C5C;
+    }
+    .subnav-inactive {
+      background-color: #FFFFFF;
+      color: #3B5C69;
+      border-color: #D8E4EA;
+    }
+    .subnav-inactive:hover {
+      border-color: #127688;
+      color: #127688;
+      background-color: #EAF5F8;
+    }
 
     .tab-active {
       background-color: #127688;
@@ -74,42 +104,39 @@
     .range-dark { accent-color: #0F4C5C; }
 
     @media print {
-      header, .no-print { display: none !important; }
+      header, #dept-subnav-bar, #plan-quicknav, .no-print { display: none !important; }
       body { background: #FFFFFF !important; }
       .print-break { page-break-before: always; }
-      .pillar-panel { display: block !important; margin-bottom: 24px; }
     }
   </style>
 </head>
 <body class="bg-farmy-canvas text-farmy-ink antialiased">
 
-  <!-- Sticky Executive Header -->
+  <!-- Global Corporate Header (Main Department Navigation) -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-farmy-subtle">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <a href="#inicio" class="flex items-center gap-3 min-w-0">
-        <!-- Custom Farmy Wordmark SVG (Teal #1B95A8 + Solar Yellow #F6C401 crossbar on f) -->
+      <!-- Brand Logo -> Home Index -->
+      <a href="#/" class="flex items-center gap-3 min-w-0">
         <svg class="h-7 w-auto shrink-0" viewBox="0 0 112 32" fill="none" aria-label="Farmy">
-          <!-- letter f stem & hook -->
           <path d="M13 28V11.5C13 7.3 15.6 5 19.6 5C21.1 5 22.3 5.3 23 5.7V9.4C22.4 9.1 21.6 8.9 20.6 8.9C18.6 8.9 17.6 10 17.6 12V28H13Z" fill="#1B95A8"/>
-          <!-- iconic solar yellow pill crossbar on f -->
           <rect x="8.5" y="13.2" width="13.8" height="4.2" rx="2.1" fill="#F6C401"/>
-          <!-- letters army -->
           <text x="25" y="25" fill="#1B95A8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="25" font-weight="800" letter-spacing="-0.8">army</text>
         </svg>
         <div class="hidden lg:block border-l border-farmy-subtle pl-3 shrink-0">
-          <div class="text-xs font-bold text-farmy-ink leading-tight whitespace-nowrap">Plan 90 Días (Q1) · 9 Sedes</div>
+          <div class="text-xs font-bold text-farmy-ink leading-tight whitespace-nowrap">Portal Corporativo · 9 Sedes</div>
           <div class="text-[11px] text-farmy-muted whitespace-nowrap">6 Gmaxpharma + 3 Independientes</div>
         </div>
       </a>
 
-      <nav class="hidden lg:flex items-center gap-1 bg-farmy-canvas border border-farmy-subtle p-1 rounded-full shrink-0" aria-label="Navegación principal">
-        <a href="#motores" class="px-3 py-1.5 rounded-full text-xs font-semibold text-farmy-secondary hover:text-[#127688] hover:bg-white transition-all whitespace-nowrap">Estrategia</a>
-        <a href="#sedes" class="px-3 py-1.5 rounded-full text-xs font-semibold text-farmy-secondary hover:text-[#127688] hover:bg-white transition-all whitespace-nowrap">9 Sedes</a>
-        <a href="#copys" class="px-3 py-1.5 rounded-full text-xs font-semibold text-farmy-secondary hover:text-[#127688] hover:bg-white transition-all whitespace-nowrap">Copys</a>
-        <a href="#cronograma" class="px-3 py-1.5 rounded-full text-xs font-semibold text-farmy-secondary hover:text-[#127688] hover:bg-white transition-all whitespace-nowrap">12 Semanas</a>
-        <a href="#simulador" class="px-3 py-1.5 rounded-full text-xs font-semibold text-farmy-secondary hover:text-[#127688] hover:bg-white transition-all whitespace-nowrap">Simulador</a>
+      <!-- Main Department Buttons -->
+      <nav class="hidden md:flex items-center gap-1 bg-farmy-canvas border border-farmy-subtle p-1 rounded-full shrink-0" aria-label="Departamentos de Farmy">
+        <a href="#/" data-dept="home" class="dept-nav-link dept-btn-active px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap">Inicio</a>
+        <a href="#/marketing" data-dept="marketing" class="dept-nav-link dept-btn-inactive px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap">Marketing</a>
+        <a href="#/tecnologia" data-dept="tecnologia" class="dept-nav-link dept-btn-inactive px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap">Tecnología</a>
+        <a href="#/administracion" data-dept="administracion" class="dept-nav-link dept-btn-inactive px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap">Administración</a>
       </nav>
 
+      <!-- Right Utility Controls -->
       <div class="flex items-center gap-2 shrink-0">
         <a href="https://farmyapp.com/" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-farmy-yellow-soft border border-farmy-yellow text-xs font-bold text-farmy-ink hover:bg-[#F6C401] transition-colors whitespace-nowrap">
           farmyapp.com ↗
@@ -122,9 +149,345 @@
         </button>
       </div>
     </div>
+
+    <!-- Mobile Department Bar -->
+    <div class="md:hidden border-t border-farmy-subtle bg-farmy-canvas px-4 py-2 overflow-x-auto">
+      <div class="flex items-center gap-1.5 whitespace-nowrap">
+        <a href="#/" data-dept="home" class="dept-nav-link dept-btn-active px-3 py-1 rounded-full text-xs font-semibold">Inicio</a>
+        <a href="#/marketing" data-dept="marketing" class="dept-nav-link dept-btn-inactive px-3 py-1 rounded-full text-xs font-semibold">Marketing</a>
+        <a href="#/tecnologia" data-dept="tecnologia" class="dept-nav-link dept-btn-inactive px-3 py-1 rounded-full text-xs font-semibold">Tecnología</a>
+        <a href="#/administracion" data-dept="administracion" class="dept-nav-link dept-btn-inactive px-3 py-1 rounded-full text-xs font-semibold">Administración</a>
+      </div>
+    </div>
   </header>
 
-  <main id="inicio">
+  <!-- Contextual Department Sub-Navigation Bar (Dynamic per Department) -->
+  <div id="dept-subnav-bar" class="hidden sticky top-16 z-30 bg-[#EAF5F8]/95 backdrop-blur border-b border-farmy-strong no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="dept-subnav-badge" class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-farmy-teal text-white whitespace-nowrap">Departamento</span>
+        <span id="dept-subnav-subtitle" class="text-xs font-semibold text-farmy-ink truncate hidden sm:inline">Gestión Operativa</span>
+      </div>
+      <div id="dept-subnav-links" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW: HOME / INDEX CORPORATIVO DE FARMY (#/)                          -->
+  <!-- ===================================================================== -->
+  <div id="view-home" class="portal-view">
+    <!-- Corporate Hero -->
+    <section class="bg-white border-b border-farmy-subtle">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-7 space-y-5">
+            <p class="text-xs font-bold uppercase tracking-widest text-farmy-aqua">
+              Portal Corporativo · Ecosistema Farmy &amp; 9 Sucursales
+            </p>
+            <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-farmy-ink leading-[1.12]">
+              Más que una farmacia, cuidamos tu bolsillo y tu salud
+              <span class="block mt-2 text-2xl sm:text-3xl lg:text-[34px] font-black tracking-wide text-farmy-teal">PLANIFICAR = AHORRAR</span>
+            </h1>
+            <p class="text-base sm:text-lg text-farmy-secondary leading-relaxed max-w-2xl">
+              <strong class="text-farmy-teal font-semibold">Farmy (farmyapp.com)</strong> es nuestro ecosistema digital y operativo diseñado para recuperar la antigua esencia de lo que debe ser una farmacia: <strong class="text-farmy-ink font-semibold">un trato cálido, preocupación genuina y acompañamiento profesional</strong>, conectado a nuestra red de <strong class="text-farmy-ink font-semibold">9 sucursales</strong> en Caracas, Miranda y Guárico.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5 pt-2 no-print">
+              <a href="#/marketing" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-farmy-teal text-white text-sm font-semibold transition-all shadow-sm whitespace-nowrap">
+                Ir a Marketing
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a href="#/marketing/plan-de-accion" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-farmy-yellow text-farmy-ink text-sm font-bold hover:brightness-95 transition-all shadow-sm whitespace-nowrap">
+                Abrir Plan de Acción Q1
+              </a>
+              <a href="#/tecnologia/base-datos" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-farmy-strong bg-white text-farmy-ink text-sm font-semibold hover:bg-[#EAF5F8] transition-colors whitespace-nowrap">
+                Arquitectura BD &amp; Roles
+              </a>
+            </div>
+          </div>
+
+          <!-- Corporate Vision Card -->
+          <aside class="lg:col-span-5 bg-farmy-canvas rounded-2xl border border-farmy-subtle p-6 shadow-sm space-y-4">
+            <div class="flex items-center justify-between border-b border-farmy-subtle pb-3">
+              <div>
+                <h2 class="text-sm font-bold text-farmy-ink">Visión Corporativa de Farmy</h2>
+                <p class="text-xs text-farmy-muted">El norte que alinea a todos los departamentos</p>
+              </div>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">Horizonte 2026–2027</span>
+            </div>
+
+            <div class="space-y-3 text-xs sm:text-sm leading-relaxed">
+              <div class="p-3.5 rounded-xl bg-white border border-farmy-subtle">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-farmy-teal mb-1">Visión</div>
+                <p class="text-farmy-secondary">Ser la plataforma farmacéutica de referencia en Venezuela para el <strong class="text-farmy-ink">control anticipado de tratamientos y ahorro planificado</strong>, convirtiendo cada visita de mostrador en una relación de cuidado continuo.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-white border border-farmy-subtle">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-farmy-teal mb-1">Misión Operativa</div>
+                <p class="text-farmy-secondary">Unir la cercanía física de nuestras <strong class="text-farmy-ink">6 sedes Gmaxpharma (Forum)</strong> y <strong class="text-farmy-ink">3 farmacias independientes</strong> con herramientas simples (<strong class="text-farmy-ink">Botiquín, Círculo Familiar, WhatsApp -4 días, Código Farmy y Compra Planificada -20%</strong>).</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-farmy-tint/80 border border-farmy-subtle">
+                <div class="text-[11px] font-extrabold uppercase tracking-wider text-farmy-ink mb-1">Evolución del Portal</div>
+                <p class="text-farmy-secondary">Este portal centraliza hoy los planes por departamento y está diseñado para conectarse a una <strong class="text-farmy-ink">base de datos con usuarios, roles y privilegios</strong> por departamento y por sucursal.</p>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Departments Directory -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="mb-8">
+        <p class="text-xs font-bold uppercase tracking-widest text-farmy-teal">Estructura Organizacional</p>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-farmy-ink mt-1">Departamentos de Farmy</h2>
+        <p class="text-sm text-farmy-secondary mt-1 max-w-2xl">
+          Selecciona un departamento para acceder a su visión propia, sub-módulos de responsabilidades y herramientas operativas.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Dept 1: Marketing -->
+        <article class="bg-white rounded-2xl border-2 border-[#127688] p-6 shadow-sm flex flex-col justify-between gap-5">
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-teal text-white">01 · Marketing</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#EAF5F8] text-farmy-teal border border-farmy-subtle">Plan Q1 Activo</span>
+            </div>
+            <h3 class="text-xl font-bold text-farmy-ink">Departamento de Marketing</h3>
+            <p class="text-sm text-farmy-secondary leading-relaxed">
+              Impulsa el crecimiento comercial de las 9 sedes (tráfico físico, Google Maps, Meta Ads, exterior y bonos) y posiciona a <strong>Farmy</strong> como el motor de fidelización digital.
+            </p>
+            <div class="bg-farmy-canvas rounded-xl border border-farmy-subtle p-3.5 space-y-1.5 text-xs text-farmy-secondary">
+              <div class="font-bold text-farmy-ink">Sub-secciones del departamento:</div>
+              <div>• <strong>Visión Marketing</strong> (qué buscamos y objetivos)</div>
+              <div>• <strong>Plan de Acción (90 Días · Q1)</strong> — <span class="text-farmy-teal font-semibold">Completo</span></div>
+              <div>• <strong>Campañas &amp; Medios</strong> (Meta Ads y RR. SS.)</div>
+              <div>• <strong>POP &amp; Sedes</strong> (Folletos QR, uniformes, ruleta)</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 pt-2 border-t border-farmy-subtle">
+            <a href="#/marketing" class="flex-1 text-center px-4 py-2.5 rounded-full bg-farmy-teal text-white text-xs font-bold transition-colors">Entrar a Marketing</a>
+            <a href="#/marketing/plan-de-accion" class="px-4 py-2.5 rounded-full bg-farmy-yellow text-farmy-ink text-xs font-bold hover:brightness-95 transition-all">Plan de Acción →</a>
+          </div>
+        </article>
+
+        <!-- Dept 2: Tecnología -->
+        <article class="bg-white rounded-2xl border border-farmy-subtle hover:border-[#127688] p-6 shadow-sm flex flex-col justify-between gap-5 transition-colors">
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-dark text-white">02 · Tecnología</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">En Estructuración</span>
+            </div>
+            <h3 class="text-xl font-bold text-farmy-ink">Departamento de Tecnología</h3>
+            <p class="text-sm text-farmy-secondary leading-relaxed">
+              Lidera la evolución de <strong>farmyapp.com</strong>, integraciones con WhatsApp Business y la futura <strong>base de datos corporativa con control de acceso por privilegios</strong>.
+            </p>
+            <div class="bg-farmy-canvas rounded-xl border border-farmy-subtle p-3.5 space-y-1.5 text-xs text-farmy-secondary">
+              <div class="font-bold text-farmy-ink">Sub-secciones del departamento:</div>
+              <div>• <strong>Visión Tecnología</strong> (arquitectura y prioridades)</div>
+              <div>• <strong>Plataforma Farmy</strong> (Fix SEO, Botiquín, Código)</div>
+              <div>• <strong>Base de Datos &amp; Roles</strong> (Matriz de privilegios)</div>
+              <div>• <strong>Integraciones</strong> (WhatsApp Business, POS, KPIs)</div>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-farmy-subtle">
+            <a href="#/tecnologia" class="block w-full text-center px-4 py-2.5 rounded-full border border-farmy-strong bg-white text-farmy-ink text-xs font-bold hover:bg-[#EAF5F8] hover:border-[#127688] hover:text-[#127688] transition-colors">Entrar a Tecnología →</a>
+          </div>
+        </article>
+
+        <!-- Dept 3: Administración -->
+        <article class="bg-white rounded-2xl border border-farmy-subtle hover:border-[#127688] p-6 shadow-sm flex flex-col justify-between gap-5 transition-colors">
+          <div class="space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-yellow text-farmy-ink">03 · Administración</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">En Estructuración</span>
+            </div>
+            <h3 class="text-xl font-bold text-farmy-ink">Departamento de Administración</h3>
+            <p class="text-sm text-farmy-secondary leading-relaxed">
+              Asegura el control presupuestario, la rentabilidad de cada sucursal, la liquidación de <strong>bonos monetarios al personal</strong> y acuerdos comerciales con laboratorios.
+            </p>
+            <div class="bg-farmy-canvas rounded-xl border border-farmy-subtle p-3.5 space-y-1.5 text-xs text-farmy-secondary">
+              <div class="font-bold text-farmy-ink">Sub-secciones del departamento:</div>
+              <div>• <strong>Visión Administración</strong> (control y caja)</div>
+              <div>• <strong>Presupuesto &amp; ROI</strong> (Inversión Q1 y retorno)</div>
+              <div>• <strong>Bonos &amp; Metas Sedes</strong> (Incentivos 9 tiendas)</div>
+              <div>• <strong>Rentabilidad &amp; Márgenes</strong> (-20% y Trade Mkt)</div>
+            </div>
+          </div>
+          <div class="pt-2 border-t border-farmy-subtle">
+            <a href="#/administracion" class="block w-full text-center px-4 py-2.5 rounded-full border border-farmy-strong bg-white text-farmy-ink text-xs font-bold hover:bg-[#EAF5F8] hover:border-[#127688] hover:text-[#127688] transition-colors">Entrar a Administración →</a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Corporate Footprint & Future DB Architecture Strip -->
+      <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-farmy-subtle p-6 shadow-sm space-y-3">
+          <h3 class="text-sm font-bold text-farmy-ink">Nuestra Red Operativa (9 Sucursales en 3 Estados)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-farmy-tint/70 border border-farmy-subtle">
+              <div class="font-bold text-farmy-teal mb-1">6 Sedes Gmaxpharma (Forum SuperMayorista)</div>
+              <p class="text-farmy-secondary leading-relaxed">Plaza Venezuela · Los Próceres (IPSFA) · El Paraíso · Charallave · Guatire · La Cascada.</p>
+            </div>
+            <div class="p-3.5 rounded-xl bg-farmy-yellow-soft/60 border border-farmy-yellow">
+              <div class="font-bold text-farmy-ink mb-1">3 Farmacias Independientes</div>
+              <p class="text-farmy-secondary leading-relaxed">Farma CVS (CCCT) · Farmacia Muñoz (Capitolio) · Farmacia Cotidiana (San Juan de los Morros).</p>
+            </div>
+          </div>
+        </div>
+        <div class="lg:col-span-5 bg-farmy-dark text-white rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#F6C401]">Próxima Fase · Escalabilidad</div>
+            <h3 class="text-base font-bold text-white mt-1">Base de Datos y Privilegios por Usuario</h3>
+            <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">
+              El portal está estructurado de forma modular para conectar autenticación y permisos diferenciados (Dirección, Marketing, Tecnología, Administración y Encargados de cada una de las 9 sedes).
+            </p>
+          </div>
+          <a href="#/tecnologia/base-datos" class="self-start text-xs font-bold text-[#F6C401] hover:underline">Ver matriz de roles y permisos →</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW: MARKETING INDEX (#/marketing)                                   -->
+  <!-- ===================================================================== -->
+  <div id="view-marketing-home" class="portal-view hidden">
+    <section class="bg-white border-b border-farmy-subtle">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7 space-y-4">
+            <p class="text-xs font-bold uppercase tracking-widest text-farmy-teal">Departamento de Marketing · Visión y Propósito</p>
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-farmy-ink leading-tight">
+              Construir una marca farmacéutica humana mientras multiplicamos las ventas en las 9 sedes
+            </h1>
+            <p class="text-base text-farmy-secondary leading-relaxed">
+              El Departamento de Marketing de <strong>Farmy</strong> tiene una misión doble y clara: <strong>posicionar a Farmy como sinónimo de trato cálido, planificación y ahorro</strong>, y al mismo tiempo ejecutar tácticas hiperlocales medibles que llenen el mostrador de cada una de nuestras 9 farmacias y fidelicen a cada cliente hacia la plataforma.
+            </p>
+            <div class="flex flex-wrap gap-2.5 pt-2">
+              <a href="#/marketing/plan-de-accion" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-farmy-teal text-white text-sm font-semibold shadow-sm whitespace-nowrap">
+                Abrir Plan de Acción (90 Días · Q1)
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a href="#/marketing/campanas" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-farmy-strong bg-white text-farmy-ink text-sm font-semibold hover:bg-[#EAF5F8] transition-colors whitespace-nowrap">
+                Campañas &amp; Medios
+              </a>
+              <a href="#/marketing/pop-sedes" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-farmy-strong bg-white text-farmy-ink text-sm font-semibold hover:bg-[#EAF5F8] transition-colors whitespace-nowrap">
+                POP &amp; Sedes
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 bg-farmy-canvas rounded-2xl border border-farmy-subtle p-6 space-y-3.5">
+            <h2 class="text-sm font-bold text-farmy-ink border-b border-farmy-subtle pb-2.5">KPIs Rectores del Departamento</h2>
+            <div class="grid grid-cols-2 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-white border border-farmy-subtle">
+                <div class="text-farmy-muted">Ventas por Sede</div>
+                <div class="text-lg font-extrabold text-farmy-teal mt-0.5">+15% – 25%</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-farmy-subtle">
+                <div class="text-farmy-muted">Captación WA / Código</div>
+                <div class="text-lg font-extrabold text-farmy-ink mt-0.5">1,350+ / 45d</div>
+              </div>
+              <div class="p-3 rounded-xl bg-white border border-farmy-subtle">
+                <div class="text-farmy-muted">Migración a API</div>
+                <div class="text-lg font-extrabold text-farmy-teal mt-0.5">45% – 55%</div>
+              </div>
+              <div class="p-3 rounded-xl bg-farmy-yellow-soft/70 border border-farmy-yellow">
+                <div class="text-farmy-ink">Recompra 30 días</div>
+                <div class="text-lg font-extrabold text-farmy-ink mt-0.5">&gt; 40%</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What we seek & what we want to achieve -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <div class="bg-white rounded-2xl border border-farmy-subtle p-6 shadow-sm space-y-2.5">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-farmy-tint text-farmy-teal">Qué buscamos</span>
+          <h3 class="text-lg font-bold text-farmy-ink">Recuperar la esencia real de la farmacia</h3>
+          <p class="text-xs sm:text-sm text-farmy-secondary leading-relaxed">
+            Dejar de competir solo por ser un punto de despacho frío. Buscamos que cada paciente perciba <strong>cercanía, preocupación genuina y orden</strong>: alguien que le avisa 4 días antes de quedarse sin tratamiento y le ayuda a ahorrar hasta 20% planificando.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl border border-farmy-subtle p-6 shadow-sm space-y-2.5">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">Qué queremos lograr (Locales)</span>
+          <h3 class="text-lg font-bold text-farmy-ink">Tráfico físico, Google Maps y caja por sede</h3>
+          <p class="text-xs sm:text-sm text-farmy-secondary leading-relaxed">
+            Explotar los pros y atacar los contras de cada localidad (<strong>6 Gmaxpharma en Forum + 3 Independientes</strong>) mediante publicidad exterior, reseñas en Google Maps, Meta Ads por radio geográfico, ruleta de promotores y bonos monetarios al personal.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl border border-farmy-subtle p-6 shadow-sm space-y-2.5">
+          <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded bg-farmy-tint text-farmy-teal">Qué queremos lograr (Farmy)</span>
+          <h3 class="text-lg font-bold text-farmy-ink">Fidelización predecible y ROI demostrable</h3>
+          <p class="text-xs sm:text-sm text-farmy-secondary leading-relaxed">
+            Escalar la adopción de <strong>farmyapp.com</strong> (Botiquín, Círculo Familiar y Compra Planificada -20%) arrancando sin fricción por <strong>WhatsApp y Código Farmy en caja</strong>, midiendo cada dólar invertido contra utilidad bruta real.
+          </p>
+        </div>
+      </div>
+
+      <!-- Marketing Modules -->
+      <div>
+        <h2 class="text-xl font-bold text-farmy-ink mb-4">Módulos y Responsabilidades de Marketing</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <a href="#/marketing/plan-de-accion" class="group bg-white rounded-2xl border-2 border-[#127688] p-5 shadow-sm hover:bg-[#EAF5F8]/40 transition-colors flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-farmy-teal text-white">Activo</span>
+                <span class="text-xs font-bold text-farmy-teal group-hover:translate-x-0.5 transition-transform">Abrir →</span>
+              </div>
+              <h3 class="text-base font-bold text-farmy-ink">Plan de Acción (90 Días · Q1)</h3>
+              <p class="text-xs text-farmy-secondary mt-1.5 leading-relaxed">Dos motores, El Puente (3 caminos + bonos), fichas individuales de las 9 sucursales, biblioteca de copys, cronograma 12 semanas y simulador financiero ROI.</p>
+            </div>
+          </a>
+
+          <a href="#/marketing/campanas" class="group bg-white rounded-2xl border border-farmy-subtle p-5 shadow-sm hover:border-[#127688] transition-colors flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">En desarrollo</span>
+                <span class="text-xs font-bold text-farmy-muted group-hover:text-farmy-teal">Ver módulo →</span>
+              </div>
+              <h3 class="text-base font-bold text-farmy-ink">Campañas, Meta Ads &amp; RR. SS.</h3>
+              <p class="text-xs text-farmy-secondary mt-1.5 leading-relaxed">Gestión de pauta en los 5 clústeres geográficos, calendario de Reels educativos/Escanear caja y control semanal de CPL/CPA.</p>
+            </div>
+          </a>
+
+          <a href="#/marketing/pop-sedes" class="group bg-white rounded-2xl border border-farmy-subtle p-5 shadow-sm hover:border-[#127688] transition-colors flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">En desarrollo</span>
+                <span class="text-xs font-bold text-farmy-muted group-hover:text-farmy-teal">Ver módulo →</span>
+              </div>
+              <h3 class="text-base font-bold text-farmy-ink">Material POP, Folletos QR &amp; Activaciones</h3>
+              <p class="text-xs text-farmy-secondary mt-1.5 leading-relaxed">Estándar visual de habladores (-20%), folletos QR de primeras compras, uniformes Farmy, ruleta dinámica (S5) y control de despliegue por tienda.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW: MARKETING -> PLAN DE ACCIÓN (#/marketing/plan-de-accion)        -->
+  <!-- ===================================================================== -->
+  <div id="view-marketing-plan" class="portal-view hidden">
+    <!-- Quick internal section jump strip for Plan de Acción -->
+    <div id="plan-quicknav" class="bg-white border-b border-farmy-subtle no-print">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex items-center gap-2 overflow-x-auto text-xs whitespace-nowrap">
+        <span class="font-bold text-farmy-muted uppercase tracking-wider text-[10px] mr-1">Secciones del Plan:</span>
+        <button type="button" data-scroll="motores" class="px-2.5 py-1 rounded-full bg-farmy-canvas border border-farmy-subtle text-farmy-ink font-semibold hover:border-[#127688] hover:text-[#127688] cursor-pointer">2 Motores</button>
+        <button type="button" data-scroll="puente" class="px-2.5 py-1 rounded-full bg-farmy-canvas border border-farmy-subtle text-farmy-ink font-semibold hover:border-[#127688] hover:text-[#127688] cursor-pointer">El Puente</button>
+        <button type="button" data-scroll="sedes" class="px-2.5 py-1 rounded-full bg-farmy-canvas border border-farmy-subtle text-farmy-ink font-semibold hover:border-[#127688] hover:text-[#127688] cursor-pointer">9 Sedes</button>
+        <button type="button" data-scroll="copys" class="px-2.5 py-1 rounded-full bg-farmy-canvas border border-farmy-subtle text-farmy-ink font-semibold hover:border-[#127688] hover:text-[#127688] cursor-pointer">Copys</button>
+        <button type="button" data-scroll="cronograma" class="px-2.5 py-1 rounded-full bg-farmy-canvas border border-farmy-subtle text-farmy-ink font-semibold hover:border-[#127688] hover:text-[#127688] cursor-pointer">12 Semanas</button>
+        <button type="button" data-scroll="simulador" class="px-2.5 py-1 rounded-full bg-farmy-yellow-soft border border-farmy-yellow text-farmy-ink font-bold hover:bg-[#F6C401] cursor-pointer">Simulador ROI</button>
+      </div>
+    </div>
+
+    <main id="inicio">
+
     <!-- Hero Section -->
     <section class="bg-white border-b border-farmy-subtle">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
@@ -148,14 +511,14 @@
             </div>
 
             <div class="flex flex-wrap items-center gap-2.5 pt-2 no-print">
-              <a href="#sedes" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-farmy-teal text-white text-sm font-semibold transition-all shadow-sm whitespace-nowrap">
+              <a href="#/marketing/plan-de-accion" data-scroll="sedes" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-farmy-teal text-white text-sm font-semibold transition-all shadow-sm whitespace-nowrap">
                 Ver las 9 sedes
                 <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </a>
-              <a href="#puente" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-farmy-yellow text-farmy-ink text-sm font-bold hover:brightness-95 transition-all shadow-sm whitespace-nowrap">
+              <a href="#/marketing/plan-de-accion" data-scroll="puente" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-farmy-yellow text-farmy-ink text-sm font-bold hover:brightness-95 transition-all shadow-sm whitespace-nowrap">
                 Estrategia Farmy
               </a>
-              <a href="#cronograma" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-farmy-strong bg-white text-farmy-ink text-sm font-semibold hover:bg-[#EAF5F8] transition-colors whitespace-nowrap">
+              <a href="#/marketing/plan-de-accion" data-scroll="cronograma" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-farmy-strong bg-white text-farmy-ink text-sm font-semibold hover:bg-[#EAF5F8] transition-colors whitespace-nowrap">
                 Cronograma 12S
               </a>
             </div>
@@ -332,7 +695,7 @@
               <strong class="text-white">Las 9 Farmacias alimentan a Farmy</strong> captando su tráfico físico en mostrador con el <strong class="text-[#F6C401]">Código Farmy</strong> y WhatsApp → y <strong class="text-white">Farmy devuelve flujo de caja recurrente a cada sede</strong> mediante pedidos de Compra Planificada (-20%), Retiro Gratis y renovaciones mensuales a costo de adquisición cero.
             </p>
           </div>
-          <a href="#sedes" class="no-print shrink-0 px-4 py-2 rounded-full bg-farmy-yellow text-farmy-ink text-xs font-bold hover:brightness-95 transition-all whitespace-nowrap">
+          <a href="#/marketing/plan-de-accion" data-scroll="sedes" class="no-print shrink-0 px-4 py-2 rounded-full bg-farmy-yellow text-farmy-ink text-xs font-bold hover:brightness-95 transition-all whitespace-nowrap">
             Ver Pros, Contras y Plan por Sede ↓
           </a>
         </div>
@@ -880,13 +1243,343 @@
         </div>
       </div>
     </section>
-  </main>
+  
+    </main>
+  </div>
 
-  <!-- Footer -->
+  <!-- ===================================================================== -->
+  <!-- VIEW: MARKETING -> CAMPAÑAS & MEDIOS (#/marketing/campanas)           -->
+  <!-- ===================================================================== -->
+  <div id="view-marketing-campanas" class="portal-view hidden">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+      <div class="bg-white rounded-2xl border border-farmy-subtle p-6 sm:p-8 shadow-sm space-y-4">
+        <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">Marketing · Módulo en Estructuración</span>
+        <h1 class="text-2xl sm:text-3xl font-bold text-farmy-ink">Campañas, Meta Ads &amp; Redes Sociales</h1>
+        <p class="text-sm text-farmy-secondary max-w-3xl leading-relaxed">
+          Espacio dedicado a la gestión operativa de los <strong>5 clústeres geográficos en Meta Ads</strong>, la parrilla semanal de contenidos (Reels de <em>Escanear caja</em>, farmacéuticos reales, <em>Compra Planificada -20%</em> y <em>Círculo Familiar</em>) y el seguimiento semanal de CPL/ROAS.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-xs">
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-teal">Pauta Meta Ads (5 Clústeres)</div>
+            <p class="text-farmy-secondary">70% Conversión a WhatsApp/API y 30% Alcance Hiperlocal por radio geográfico en Caracas, Miranda y Guárico.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-teal">Parrilla Editorial &amp; Reels</div>
+            <p class="text-farmy-secondary">Calendario de producción audiovisual con foco en ahorro transparente BCV, adherencia y cercanía real de las 9 sedes.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-teal">Biblioteca de Copys Activa</div>
+            <p class="text-farmy-secondary">Los primeros 6 copys y scripts ya están listos para copiar dentro del Plan de Acción.</p>
+          </div>
+        </div>
+        <div class="pt-3 flex flex-wrap gap-2.5">
+          <a href="#/marketing/plan-de-accion" data-scroll="copys" class="px-4 py-2 rounded-full bg-farmy-teal text-white text-xs font-bold">Ver Biblioteca de Copys →</a>
+          <a href="#/marketing/plan-de-accion" data-scroll="simulador" class="px-4 py-2 rounded-full border border-farmy-strong bg-white text-farmy-ink text-xs font-semibold hover:bg-[#EAF5F8]">Ir al Simulador Meta Ads</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW: MARKETING -> POP & SEDES (#/marketing/pop-sedes)                -->
+  <!-- ===================================================================== -->
+  <div id="view-marketing-pop" class="portal-view hidden">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+      <div class="bg-white rounded-2xl border border-farmy-subtle p-6 sm:p-8 shadow-sm space-y-4">
+        <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">Marketing · Módulo en Estructuración</span>
+        <h1 class="text-2xl sm:text-3xl font-bold text-farmy-ink">Material POP, Folletos QR, Uniformes &amp; Activaciones</h1>
+        <p class="text-sm text-farmy-secondary max-w-3xl leading-relaxed">
+          Centro de control para el despliegue físico en las <strong>6 sedes Gmaxpharma (Forum)</strong> y las <strong>3 Farmacias Independientes</strong>: habladores de caja, folletos QR con descuento en primeras compras, uniformes Farmy, matriz de venta cruzada y la ruleta dinámica de promotores (S5).
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-xs">
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-ink">Kit de Caja (9 Sedes)</div>
+            <p class="text-farmy-secondary">Hablador Código Farmy (-20%), acrílico QR Google Maps + QR WhatsApp y folletos de bienvenida en bolsa.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-ink">Identidad &amp; Exterior</div>
+            <p class="text-farmy-secondary">Uniformes Farmy para personal, pendones de captura en pasillos Forum y pizarras de 3 segundos en CCCT, Muñoz y Cotidiana.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-ink">Ruleta Dinámica &amp; Jornadas</div>
+            <p class="text-farmy-secondary">Logística de promotores Farmy (regalos, 2x1, descuentos) en S5 y jornadas gratuitas de tensión/glicemia en S9 y S11.</p>
+          </div>
+        </div>
+        <div class="pt-3 flex flex-wrap gap-2.5">
+          <a href="#/marketing/plan-de-accion" data-scroll="sedes" class="px-4 py-2 rounded-full bg-farmy-teal text-white text-xs font-bold">Ver Estrategia de las 9 Sedes →</a>
+          <a href="#/marketing/plan-de-accion" data-scroll="puente" class="px-4 py-2 rounded-full border border-farmy-strong bg-white text-farmy-ink text-xs font-semibold hover:bg-[#EAF5F8]">Ver Protocolo de Mostrador</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW: TECNOLOGÍA INDEX (#/tecnologia)                                 -->
+  <!-- ===================================================================== -->
+  <div id="view-tecnologia-home" class="portal-view hidden">
+    <section class="bg-white border-b border-farmy-subtle">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="max-w-3xl space-y-4">
+          <p class="text-xs font-bold uppercase tracking-widest text-farmy-teal">Departamento de Tecnología · Visión e Infraestructura</p>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-farmy-ink leading-tight">
+            Soporte técnico, evolución de farmyapp.com y futura plataforma de datos con privilegios
+          </h1>
+          <p class="text-base text-farmy-secondary leading-relaxed">
+            Garantizar que la experiencia digital de <strong>Farmy</strong> sea rápida, segura y medible en las 9 sedes, mientras construimos la base de datos interna que dará acceso segmentado por departamento y sucursal.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8">
+          <a href="#/tecnologia/plataforma" class="p-5 rounded-2xl bg-farmy-canvas border border-farmy-subtle hover:border-[#127688] transition-colors space-y-2">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-farmy-tint text-farmy-teal">Prioridad S1</span>
+            <h3 class="text-base font-bold text-farmy-ink">Plataforma Farmy (farmyapp.com)</h3>
+            <p class="text-xs text-farmy-secondary leading-relaxed">Retiro de <code class="bg-white px-1 rounded">noindex, nofollow</code>, estabilidad de Código Farmy de caja, Botiquín, Círculo Familiar y Escáner.</p>
+          </a>
+          <a href="#/tecnologia/base-datos" class="p-5 rounded-2xl bg-farmy-canvas border border-farmy-subtle hover:border-[#127688] transition-colors space-y-2">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">Hoja de Ruta</span>
+            <h3 class="text-base font-bold text-farmy-ink">Base de Datos &amp; Roles</h3>
+            <p class="text-xs text-farmy-secondary leading-relaxed">Diseño de usuarios, autenticación y matriz de privilegios para Dirección, Departamentos y Encargados de las 9 tiendas.</p>
+          </a>
+          <a href="#/tecnologia/integraciones" class="p-5 rounded-2xl bg-farmy-canvas border border-farmy-subtle hover:border-[#127688] transition-colors space-y-2">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-farmy-tint text-farmy-teal">Conectividad</span>
+            <h3 class="text-base font-bold text-farmy-ink">Integraciones &amp; WhatsApp</h3>
+            <p class="text-xs text-farmy-secondary leading-relaxed">WhatsApp Business (+58 412-970.8002), trazabilidad por sede de folletos QR, alertas -4 días y reportes en vivo.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VIEW: TECNOLOGÍA -> PLATAFORMA (#/tecnologia/plataforma) -->
+  <div id="view-tecnologia-plataforma" class="portal-view hidden">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="bg-white rounded-2xl border border-farmy-subtle p-6 sm:p-8 shadow-sm space-y-5">
+        <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-tint text-farmy-teal">Tecnología · Plataforma Farmy</span>
+        <h1 class="text-2xl sm:text-3xl font-bold text-farmy-ink">Hoja de Ruta Técnica de farmyapp.com</h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-farmy-yellow-soft/70 border border-farmy-yellow space-y-1.5">
+            <div class="font-bold text-farmy-ink">1. Fix SEO Inmediato (Semana 1)</div>
+            <p class="text-farmy-secondary">Retirar <code class="bg-white px-1 rounded">robots="noindex, nofollow"</code> de las rutas públicas de <strong>farmyapp.com</strong> para habilitar indexación orgánica en Google junto con las 9 fichas de Google Maps.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-ink">2. Trazabilidad de Código Farmy &amp; Folletos QR</div>
+            <p class="text-farmy-secondary">Asociar cada <strong>Código Farmy</strong> y QR impreso a su sucursal exacta (1 a 9) para automatizar el conteo de captaciones y el cálculo mensual de bonos al personal.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-ink">3. Optimización Botiquín &amp; Círculo Familiar</div>
+            <p class="text-farmy-secondary">Garantizar carga ultrarrápida en redes móviles venezolanas, privacidad de alertas en pantalla bloqueada y flujo sin fricción para Compra Planificada (-20%).</p>
+          </div>
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-ink">4. Analítica &amp; Eventos (Meta Pixel / GA4)</div>
+            <p class="text-farmy-secondary">Medir eventos de escaneo de caja, registros completados y pedidos programados para optimizar el ROAS de los 5 clústeres de Meta Ads.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VIEW: TECNOLOGÍA -> BASE DE DATOS & ROLES (#/tecnologia/base-datos) -->
+  <div id="view-tecnologia-bd" class="portal-view hidden">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="bg-white rounded-2xl border border-farmy-subtle p-6 sm:p-8 shadow-sm space-y-6">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-dark text-white">Tecnología · Arquitectura Futura</span>
+          <h1 class="text-2xl sm:text-3xl font-bold text-farmy-ink mt-2">Base de Datos y Matriz de Privilegios de Usuarios</h1>
+          <p class="text-sm text-farmy-secondary mt-1.5 max-w-3xl">
+            Base de diseño para la próxima fase del portal: conectar una base de datos real (ej. Supabase / PostgreSQL con autenticación y Row-Level Security) para que cada miembro del equipo vea y edite solo lo que corresponde a su rol y sucursal.
+          </p>
+        </div>
+
+        <div class="overflow-x-auto border border-farmy-subtle rounded-xl">
+          <table class="w-full text-left text-xs sm:text-sm border-collapse">
+            <thead class="bg-farmy-canvas border-b border-farmy-subtle text-xs font-bold uppercase tracking-wider text-farmy-muted">
+              <tr>
+                <th class="py-3 px-4">Rol de Usuario</th>
+                <th class="py-3 px-4">Alcance de Acceso</th>
+                <th class="py-3 px-4">Privilegios Previstos</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#EEF3F6] text-farmy-secondary">
+              <tr>
+                <td class="py-3 px-4 font-bold text-farmy-ink">Dirección General / Super Admin</td>
+                <td class="py-3 px-4">Todos los departamentos + 9 sedes</td>
+                <td class="py-3 px-4">Lectura total, aprobación de presupuestos, gestión de usuarios/roles y auditoría global de ROI.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-farmy-teal">Dpto. de Marketing</td>
+                <td class="py-3 px-4">Módulo Marketing + métricas por sede</td>
+                <td class="py-3 px-4">Edición de Plan de Acción, copys, cronograma 12S, seguimiento de campañas Meta Ads y avance POP.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-farmy-ink">Dpto. de Tecnología</td>
+                <td class="py-3 px-4">Módulo Tecnología + integraciones</td>
+                <td class="py-3 px-4">Gestión de plataforma, logs de API/WhatsApp, roles de base de datos y métricas técnicas.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-[#9A7400]">Dpto. de Administración</td>
+                <td class="py-3 px-4">Módulo Administración + reportes ventas</td>
+                <td class="py-3 px-4">Control presupuestario, liquidación mensual de bonos por sede, márgenes y rebates de laboratorios.</td>
+              </tr>
+              <tr>
+                <td class="py-3 px-4 font-bold text-farmy-ink">Encargado de Sucursal (1–9)</td>
+                <td class="py-3 px-4">Solo vista de su propia sucursal</td>
+                <td class="py-3 px-4">Cargar avances diarios de captación WhatsApp/Código, reseñas Google Maps, POP y seguimiento de su meta de bono.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VIEW: TECNOLOGÍA -> INTEGRACIONES (#/tecnologia/integraciones) -->
+  <div id="view-tecnologia-integraciones" class="portal-view hidden">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="bg-white rounded-2xl border border-farmy-subtle p-6 sm:p-8 shadow-sm space-y-5">
+        <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-tint text-farmy-teal">Tecnología · Conectividad</span>
+        <h1 class="text-2xl sm:text-3xl font-bold text-farmy-ink">Integraciones Clave del Ecosistema</h1>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-teal">WhatsApp Business</div>
+            <p class="text-farmy-secondary">Integración de etiquetas por sede, respuestas rápidas, alertas preventivas 4 días antes y flujo sin fricción hacia la API de Farmy.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-teal">POS / Inventario de las 9 Sedes</div>
+            <p class="text-farmy-secondary">Sincronización de disponibilidad y precios BCV en vivo entre las 6 sedes Gmaxpharma (Forum) y las 3 farmacias independientes.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-teal">Dashboard Vivo de KPIs</div>
+            <p class="text-farmy-secondary">Alimentación automática del tablero de captaciones, reseñas Google Maps y ventas recurrentes cuando se active la base de datos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW: ADMINISTRACIÓN INDEX (#/administracion)                         -->
+  <!-- ===================================================================== -->
+  <div id="view-admin-home" class="portal-view hidden">
+    <section class="bg-white border-b border-farmy-subtle">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="max-w-3xl space-y-4">
+          <p class="text-xs font-bold uppercase tracking-widest text-[#9A7400]">Departamento de Administración · Control &amp; Rentabilidad</p>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-farmy-ink leading-tight">
+            Disciplina financiera, presupuesto Q1 y liquidación transparente de bonos en las 9 sedes
+          </h1>
+          <p class="text-base text-farmy-secondary leading-relaxed">
+            Asegurar que cada inversión en marketing, material POP y bonos al personal genere un <strong>retorno positivo en utilidad bruta real</strong> y flujo de caja sostenible en las 6 Gmaxpharma y las 3 farmacias independientes.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8">
+          <a href="#/administracion/presupuesto" class="p-5 rounded-2xl bg-farmy-canvas border border-farmy-subtle hover:border-[#127688] transition-colors space-y-2">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">Control Q1</span>
+            <h3 class="text-base font-bold text-farmy-ink">Presupuesto &amp; ROI</h3>
+            <p class="text-xs text-farmy-secondary leading-relaxed">Seguimiento de ejecución presupuestaria (Meta Ads, POP/Ruleta y Bonos) y conexión directa al Simulador Financiero.</p>
+          </a>
+          <a href="#/administracion/bonos" class="p-5 rounded-2xl bg-farmy-canvas border border-farmy-subtle hover:border-[#127688] transition-colors space-y-2">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-farmy-tint text-farmy-teal">9 Sucursales</span>
+            <h3 class="text-base font-bold text-farmy-ink">Bonos &amp; Metas del Personal</h3>
+            <p class="text-xs text-farmy-secondary leading-relaxed">Reglas de verificación y pago mensual de bonos monetarios por captación WhatsApp/API y reseñas en Google Maps.</p>
+          </a>
+          <a href="#/administracion/rentabilidad" class="p-5 rounded-2xl bg-farmy-canvas border border-farmy-subtle hover:border-[#127688] transition-colors space-y-2">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-farmy-tint text-farmy-teal">Margen Neto</span>
+            <h3 class="text-base font-bold text-farmy-ink">Rentabilidad &amp; Trade Marketing</h3>
+            <p class="text-xs text-farmy-secondary leading-relaxed">Balance financiero de Compra Planificada (-20%), venta cruzada de alto margen y cofinanciamiento con laboratorios.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VIEW: ADMIN -> PRESUPUESTO & ROI (#/administracion/presupuesto) -->
+  <div id="view-admin-presupuesto" class="portal-view hidden">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="bg-white rounded-2xl border border-farmy-subtle p-6 sm:p-8 shadow-sm space-y-5">
+        <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">Administración · Presupuesto Q1</span>
+        <h1 class="text-2xl sm:text-3xl font-bold text-farmy-ink">Estructura de Inversión y Retorno (90 Días)</h1>
+        <p class="text-sm text-farmy-secondary max-w-3xl leading-relaxed">
+          La inversión del trimestre se divide en 3 partidas claras y auditables (escenario base referencial: <strong>US$ 5,250</strong> en 90 días = ~US$ 194/sede/mes), con punto de equilibrio proyectado en ~5.5 semanas.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle">
+            <div class="font-bold text-farmy-teal">1. Pauta Meta Ads (5 Clústeres)</div>
+            <div class="text-xl font-extrabold text-farmy-ink mt-1">US$ 900 / mes</div>
+            <p class="text-xs text-farmy-secondary mt-1">US$ 2,700 en Q1 · Revisión semanal de ROAS y reasignación hacia sedes/creativos ganadores.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle">
+            <div class="font-bold text-[#9A7400]">2. POP, Folletos QR, Uniformes y Ruleta</div>
+            <div class="text-xl font-extrabold text-farmy-ink mt-1">US$ 1,200 (Q1)</div>
+            <p class="text-xs text-farmy-secondary mt-1">Desembolso único en Mes 1 (POP/uniformes) y Mes 2 (Ruleta promotores S5). Mes 3 = US$ 0.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle">
+            <div class="font-bold text-farmy-ink">3. Bolsa de Bonos al Personal</div>
+            <div class="text-xl font-extrabold text-farmy-ink mt-1">US$ 450 / mes</div>
+            <p class="text-xs text-farmy-secondary mt-1">US$ 1,350 en Q1 (~US$ 50/sede/mes) · 100% variable ligado a metas verificables.</p>
+          </div>
+        </div>
+        <div class="pt-2">
+          <a href="#/marketing/plan-de-accion" data-scroll="simulador" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-farmy-teal text-white text-xs font-bold shadow-sm">
+            Abrir Simulador Interactivo de Inversión y ROI →
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VIEW: ADMIN -> BONOS & METAS SEDES (#/administracion/bonos) -->
+  <div id="view-admin-bonos" class="portal-view hidden">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="bg-white rounded-2xl border border-farmy-subtle p-6 sm:p-8 shadow-sm space-y-5">
+        <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-tint text-farmy-teal">Administración · Incentivos 9 Sedes</span>
+        <h1 class="text-2xl sm:text-3xl font-bold text-farmy-ink">Reglas de Liquidación de Bonos Monetarios</h1>
+        <p class="text-sm text-farmy-secondary max-w-3xl leading-relaxed">
+          Esquema auditable para recompensar al personal físico de las <strong>6 sedes Gmaxpharma (Forum)</strong> y las <strong>3 Farmacias Independientes</strong> por captar clientes hacia WhatsApp/API Farmy (con entrega de folleto QR) y conseguir reseñas verificadas en Google Maps.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-ink">Escala Base (80% – 99% meta)</div>
+            <p class="text-xs text-farmy-secondary">Desbloquea el bono base mensual del equipo de tienda al verificar captaciones trazables + reseñas mínimas de la sede.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-farmy-yellow-soft/70 border border-farmy-yellow space-y-1.5">
+            <div class="font-bold text-farmy-ink">Escala Plena (100%+ meta)</div>
+            <p class="text-xs text-farmy-secondary">Bono monetario completo para el personal de mostrador que cumple ambas metas (WhatsApp/API Farmy + Google Maps).</p>
+          </div>
+          <div class="p-4 rounded-xl bg-farmy-tint border border-farmy-teal space-y-1.5">
+            <div class="font-bold text-farmy-teal">Bono Extra · Líder de Liga</div>
+            <p class="text-xs text-farmy-secondary">Premio mensual adicional a la sucursal #1 de la <em>Liga Forum (6)</em> y la #1 de la <em>Liga Independientes (3)</em>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- VIEW: ADMIN -> RENTABILIDAD (#/administracion/rentabilidad) -->
+  <div id="view-admin-rentabilidad" class="portal-view hidden">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="bg-white rounded-2xl border border-farmy-subtle p-6 sm:p-8 shadow-sm space-y-5">
+        <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-tint text-farmy-teal">Administración · Margen Bruto</span>
+        <h1 class="text-2xl sm:text-3xl font-bold text-farmy-ink">Protección de Márgenes y Cofinanciamiento</h1>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-ink">Equilibrio de Compra Planificada (-20%)</div>
+            <p class="text-xs text-farmy-secondary">La planificación anticipada reduce quiebres de stock, permite compra consolidada por volumen y eleva la recurrencia (12 compras/año por paciente crónico), compensando el descuento con venta cruzada de Derma/Vitaminas.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-ink">Acuerdos de Trade Marketing con Laboratorios</div>
+            <p class="text-xs text-farmy-secondary">Negociación directa con laboratorios del catálogo (Genven, Calox, La Santé, Leti, Rowe y marcas Derma) para cofinanciar descuentos, muestras en bolsas y jornadas en las 9 sedes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Global Footer -->
   <footer class="bg-farmy-dark text-slate-200 py-8">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
       <div>
-        <span class="font-bold text-white">Farmy · Plan de Acción de Marketing 90 Días</span>
+        <span class="font-bold text-white">Farmy · Portal Corporativo por Departamentos</span>
         <span class="text-slate-400 mx-2">|</span>
         <span>6 Sedes Gmaxpharma (Forum) + 3 Farmacias Independientes · <a href="https://farmyapp.com/" target="_blank" rel="noopener noreferrer" class="text-[#F6C401] font-semibold hover:underline">farmyapp.com</a> · WhatsApp +58 412-970.8002</span>
       </div>
@@ -902,7 +1595,136 @@
   </div>
 
   <script>
-    // ---------- DATA: 9 BRANCHES WITH EXACT USER DETAILS + REAL FARMY MECHANICS ----------
+    // ---------- PORTAL ARCHITECTURE & MULTI-DEPARTMENT HASH ROUTER ----------
+    const DEPT_CONFIG = {
+      marketing: {
+        badge: 'Dpto. Marketing',
+        subtitle: 'Posicionamiento, Tráfico Local & Fidelización',
+        links: [
+          { route: '#/marketing', label: 'Visión Marketing' },
+          { route: '#/marketing/plan-de-accion', label: 'Plan de Acción' },
+          { route: '#/marketing/campanas', label: 'Campañas & Medios' },
+          { route: '#/marketing/pop-sedes', label: 'POP & Sedes' }
+        ]
+      },
+      tecnologia: {
+        badge: 'Dpto. Tecnología',
+        subtitle: 'Plataforma Farmy, BD & Roles',
+        links: [
+          { route: '#/tecnologia', label: 'Visión Tecnología' },
+          { route: '#/tecnologia/plataforma', label: 'Plataforma Farmy' },
+          { route: '#/tecnologia/base-datos', label: 'Base de Datos & Roles' },
+          { route: '#/tecnologia/integraciones', label: 'Integraciones' }
+        ]
+      },
+      administracion: {
+        badge: 'Dpto. Administración',
+        subtitle: 'Presupuesto, Bonos & Rentabilidad',
+        links: [
+          { route: '#/administracion', label: 'Visión Administración' },
+          { route: '#/administracion/presupuesto', label: 'Presupuesto & ROI' },
+          { route: '#/administracion/bonos', label: 'Bonos & Metas Sedes' },
+          { route: '#/administracion/rentabilidad', label: 'Rentabilidad & Márgenes' }
+        ]
+      }
+    };
+
+    const ROUTES = {
+      '#/': { view: 'view-home', dept: 'home' },
+      '#/marketing': { view: 'view-marketing-home', dept: 'marketing' },
+      '#/marketing/plan-de-accion': { view: 'view-marketing-plan', dept: 'marketing' },
+      '#/marketing/campanas': { view: 'view-marketing-campanas', dept: 'marketing' },
+      '#/marketing/pop-sedes': { view: 'view-marketing-pop', dept: 'marketing' },
+      '#/tecnologia': { view: 'view-tecnologia-home', dept: 'tecnologia' },
+      '#/tecnologia/plataforma': { view: 'view-tecnologia-plataforma', dept: 'tecnologia' },
+      '#/tecnologia/base-datos': { view: 'view-tecnologia-bd', dept: 'tecnologia' },
+      '#/tecnologia/integraciones': { view: 'view-tecnologia-integraciones', dept: 'tecnologia' },
+      '#/administracion': { view: 'view-admin-home', dept: 'administracion' },
+      '#/administracion/presupuesto': { view: 'view-admin-presupuesto', dept: 'administracion' },
+      '#/administracion/bonos': { view: 'view-admin-bonos', dept: 'administracion' },
+      '#/administracion/rentabilidad': { view: 'view-admin-rentabilidad', dept: 'administracion' }
+    };
+
+    const subnavBar = document.getElementById('dept-subnav-bar');
+    const subnavBadge = document.getElementById('dept-subnav-badge');
+    const subnavSubtitle = document.getElementById('dept-subnav-subtitle');
+    const subnavLinks = document.getElementById('dept-subnav-links');
+    const deptNavLinks = document.querySelectorAll('.dept-nav-link');
+    const portalViews = document.querySelectorAll('.portal-view');
+
+    let pendingScrollTarget = null;
+
+    function scrollToPlanSection(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (!el) return;
+      const offset = 128; // sticky header + subnav clearance
+      const top = el.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+    }
+
+    function renderRoute() {
+      let hash = window.location.hash || '#/';
+      if (!ROUTES[hash]) hash = '#/';
+      const cfg = ROUTES[hash];
+
+      // 1. Toggle active view
+      portalViews.forEach(v => v.classList.toggle('hidden', v.id !== cfg.view));
+
+      // 2. Highlight top department buttons (desktop + mobile)
+      deptNavLinks.forEach(a => {
+        const active = a.dataset.dept === cfg.dept;
+        a.classList.toggle('dept-btn-active', active);
+        a.classList.toggle('dept-btn-inactive', !active);
+      });
+
+      // 3. Render contextual department sub-navigation bar
+      if (cfg.dept !== 'home' && DEPT_CONFIG[cfg.dept]) {
+        const d = DEPT_CONFIG[cfg.dept];
+        subnavBadge.textContent = d.badge;
+        subnavSubtitle.textContent = d.subtitle;
+        subnavLinks.innerHTML = d.links.map(link => {
+          const active = link.route === hash;
+          const cls = active ? 'subnav-active' : 'subnav-inactive';
+          return `<a href="${link.route}" class="${cls} px-3 py-1.5 rounded-full border text-xs font-semibold transition-colors whitespace-nowrap">${link.label}</a>`;
+        }).join('');
+        subnavBar.classList.remove('hidden');
+      } else {
+        subnavBar.classList.add('hidden');
+      }
+
+      // 4. Scroll behavior
+      if (pendingScrollTarget) {
+        const target = pendingScrollTarget;
+        pendingScrollTarget = null;
+        setTimeout(() => scrollToPlanSection(target), 60);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    }
+
+    window.addEventListener('hashchange', renderRoute);
+
+    // Handle internal section jump triggers ([data-scroll]) cleanly
+    document.addEventListener('click', (e) => {
+      const trigger = e.target.closest('[data-scroll]');
+      if (!trigger) return;
+      const targetId = trigger.dataset.scroll;
+      const targetHref = trigger.getAttribute('href');
+      if (targetHref && targetHref.startsWith('#/')) {
+        if (window.location.hash === targetHref) {
+          e.preventDefault();
+          scrollToPlanSection(targetId);
+        } else {
+          pendingScrollTarget = targetId;
+        }
+      } else {
+        e.preventDefault();
+        scrollToPlanSection(targetId);
+      }
+    });
+
+    // ---------- EXISTING MARKETING ACTION PLAN INTERACTIVE ENGINE (100% PRESERVED) ----------
+// ---------- DATA: 9 BRANCHES WITH EXACT USER DETAILS + REAL FARMY MECHANICS ----------
     const BRANCHES = [
       {
         id: 'b1',
@@ -1669,6 +2491,9 @@
       renderRoadmap();
       showToast('Seguimiento reiniciado');
     });
+
+    // Initialize router after all data & widgets are rendered
+    renderRoute();
   </script>
 </body>
 </html>
