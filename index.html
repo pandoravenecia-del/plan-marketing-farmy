@@ -1593,54 +1593,349 @@
   <!-- VIEW: TECNOLOGÍA -> SOPORTE (#/tecnologia/soporte)                    -->
   <!-- ===================================================================== -->
   <div id="view-tecnologia-soporte" class="portal-view hidden">
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
-      <div class="bg-white rounded-2xl border border-farmy-subtle p-6 sm:p-8 shadow-sm space-y-6">
-        <div class="flex flex-wrap items-start justify-between gap-4">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <!-- Header & Live Ticket KPIs -->
+      <div class="bg-white rounded-2xl border border-farmy-subtle p-6 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
           <div class="space-y-2 max-w-3xl">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-tint text-farmy-teal">Tecnología · Soporte</span>
               <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">Enfoque: Continuidad del usuario</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-bold text-farmy-ink">Soporte Técnico &amp; Continuidad del Usuario</h1>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-farmy-ink">Mesa de Ayuda · Recepción, Ejecución y Documentación de Tickets</h1>
             <p class="text-sm text-farmy-secondary leading-relaxed">
-              Asegura que cada cajero, farmacéutico, encargado de sucursal y colaborador de <strong>Farmy Lab</strong> tenga sus equipos, accesos y herramientas operativos sin interrupciones en mostrador ni en oficina.
+              Panel operativo para recibir incidencias de las <strong>9 sucursales</strong> y <strong>oficinas corporativas de Farmy</strong>, gestionar su ejecución por prioridad SLA y documentar cada solución aplicada (se guarda automáticamente en tu navegador y listo para conectar a la futura BD).
             </p>
           </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0 no-print">
+            <button id="sop-btn-toggle-new" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-farmy-teal text-white text-xs font-bold hover:brightness-95 transition-all shadow-sm cursor-pointer whitespace-nowrap">
+              + Nuevo Ticket
+            </button>
+            <button id="sop-btn-export-csv" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-full border border-farmy-strong bg-white text-farmy-ink text-xs font-bold hover:bg-[#EAF5F8] transition-colors cursor-pointer whitespace-nowrap">
+              Exportar CSV
+            </button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-          <div class="p-5 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+        <!-- Live KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+          <div class="p-4 rounded-xl bg-farmy-yellow-soft/60 border border-farmy-yellow">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#9A7400]">1. Recibidos</div>
+            <div id="sop-kpi-recibidos" class="text-2xl font-extrabold text-farmy-ink tabular-nums mt-0.5">0</div>
+            <div class="text-[11px] text-farmy-secondary mt-0.5">Por asignar / atender</div>
+          </div>
+          <div class="p-4 rounded-xl bg-farmy-tint/70 border border-farmy-strong">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-farmy-teal">2. En Ejecución</div>
+            <div id="sop-kpi-ejecucion" class="text-2xl font-extrabold text-farmy-teal tabular-nums mt-0.5">0</div>
+            <div class="text-[11px] text-farmy-secondary mt-0.5">En diagnóstico o soporte</div>
+          </div>
+          <div class="p-4 rounded-xl bg-farmy-dark text-white">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#F6C401]">3. Resueltos</div>
+            <div id="sop-kpi-resueltos" class="text-2xl font-extrabold text-white tabular-nums mt-0.5">0</div>
+            <div class="text-[11px] text-slate-200 mt-0.5">Documentados y cerrados</div>
+          </div>
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-farmy-muted">Total · Críticos P1</div>
+            <div class="flex items-baseline gap-2 mt-0.5">
+              <span id="sop-kpi-total" class="text-2xl font-extrabold text-farmy-ink tabular-nums">0</span>
+              <span id="sop-kpi-p1" class="text-xs font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700">0 P1 abiertos</span>
+            </div>
+            <div id="sop-kpi-avgtime" class="text-[11px] text-farmy-secondary mt-0.5">Tiempo prom. cierre: —</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PHASE 1: NEW TICKET RECEPTION FORM (Collapsible) -->
+      <div id="sop-new-panel" class="hidden bg-white rounded-2xl border-2 border-[#127688] p-6 shadow-md space-y-4 no-print">
+        <div class="flex items-center justify-between gap-2 border-b border-farmy-subtle pb-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-farmy-teal">Fase 1 · Recepción</span>
+            <h2 class="text-lg font-bold text-farmy-ink">Registrar Nuevo Ticket de Sucursal u Oficina</h2>
+          </div>
+          <button id="sop-btn-close-new" type="button" class="text-xs font-semibold text-farmy-muted hover:text-farmy-ink px-2.5 py-1 rounded-lg border border-farmy-subtle cursor-pointer">Cerrar ✕</button>
+        </div>
+
+        <form id="sop-new-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 text-xs sm:text-sm">
+          <div class="md:col-span-4 space-y-1">
+            <label for="sop-in-origen" class="block text-xs font-bold text-farmy-ink">Sucursal / Oficina solicitante *</label>
+            <select id="sop-in-origen" required class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink focus:outline-none focus:border-[#127688]">
+              <optgroup label="Oficinas Corporativas Farmy">
+                <option value="Oficina Farmy · Dirección / Admin">Oficina Farmy · Dirección / Admin</option>
+                <option value="Oficina Farmy · Marketing">Oficina Farmy · Marketing</option>
+                <option value="Oficina Farmy · Tecnología / Lab">Oficina Farmy · Tecnología / Lab</option>
+              </optgroup>
+              <optgroup label="Sedes Gmaxpharma (Forum)">
+                <option value="Gmaxpharma Plaza Venezuela">Gmaxpharma Plaza Venezuela</option>
+                <option value="Gmaxpharma Los Próceres (IPSFA)">Gmaxpharma Los Próceres (IPSFA)</option>
+                <option value="Gmaxpharma El Paraíso">Gmaxpharma El Paraíso</option>
+                <option value="Gmaxpharma Charallave">Gmaxpharma Charallave</option>
+                <option value="Gmaxpharma Guatire">Gmaxpharma Guatire</option>
+                <option value="Gmaxpharma La Cascada">Gmaxpharma La Cascada</option>
+              </optgroup>
+              <optgroup label="Farmacias Independientes">
+                <option value="Farma CVS (CCCT)">Farma CVS (CCCT)</option>
+                <option value="Farmacia Muñoz (Capitolio)">Farmacia Muñoz (Capitolio)</option>
+                <option value="Farmacia Cotidiana (SJM)">Farmacia Cotidiana (SJM)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="md:col-span-4 space-y-1">
+            <label for="sop-in-solicitante" class="block text-xs font-bold text-farmy-ink">Reportado por (Nombre / Cargo) *</label>
+            <input id="sop-in-solicitante" type="text" required placeholder="Ej. Carlos Pérez · Encargado de Sede" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink placeholder:text-slate-400 focus:outline-none focus:border-[#127688]" />
+          </div>
+
+          <div class="md:col-span-4 space-y-1">
+            <label for="sop-in-categoria" class="block text-xs font-bold text-farmy-ink">Categoría de Soporte *</label>
+            <select id="sop-in-categoria" required class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink focus:outline-none focus:border-[#127688]">
+              <option value="Caja / POS / Facturación">Caja / POS / Facturación</option>
+              <option value="Formateo / PC / Hardware">Formateo / PC / Hardware</option>
+              <option value="Contraseñas / Accesos">Contraseñas / Accesos</option>
+              <option value="Soporte Remoto / Software">Soporte Remoto / Software</option>
+              <option value="Impresora / Lector QR">Impresora / Lector QR</option>
+              <option value="Red / Internet Local">Red / Internet Local</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-4 space-y-1">
+            <label for="sop-in-prioridad" class="block text-xs font-bold text-farmy-ink">Prioridad (SLA) *</label>
+            <select id="sop-in-prioridad" required class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink focus:outline-none focus:border-[#127688]">
+              <option value="P1">P1 · Crítico (Caja / POS detenido)</option>
+              <option value="P2" selected>P2 · Alto (Periféricos / Accesos)</option>
+              <option value="P3">P3 · Programado (Mantenimiento / Formateo)</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-4 space-y-1">
+            <label for="sop-in-canal" class="block text-xs font-bold text-farmy-ink">Canal de Recepción</label>
+            <select id="sop-in-canal" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink focus:outline-none focus:border-[#127688]">
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Portal Farmy Lab">Portal Farmy Lab</option>
+              <option value="Llamada">Llamada</option>
+              <option value="Presencial">Presencial</option>
+            </select>
+          </div>
+
+          <div class="md:col-span-4 space-y-1">
+            <label for="sop-in-tecnico" class="block text-xs font-bold text-farmy-ink">Técnico Asignado (Opcional)</label>
+            <input id="sop-in-tecnico" type="text" placeholder="Ej. Soporte TI · Guardia" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink placeholder:text-slate-400 focus:outline-none focus:border-[#127688]" />
+          </div>
+
+          <div class="md:col-span-12 space-y-1">
+            <label for="sop-in-asunto" class="block text-xs font-bold text-farmy-ink">Asunto / Resumen de la Incidencia *</label>
+            <input id="sop-in-asunto" type="text" required placeholder="Ej. Caja 1 no imprime comprobante fiscal ni lee Código Farmy" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink placeholder:text-slate-400 focus:outline-none focus:border-[#127688]" />
+          </div>
+
+          <div class="md:col-span-12 space-y-1">
+            <label for="sop-in-descripcion" class="block text-xs font-bold text-farmy-ink">Descripción Detallada del Problema *</label>
+            <textarea id="sop-in-descripcion" rows="3" required placeholder="Indica el equipo afectado, mensaje de error, desde qué hora ocurre y si afecta la atención al cliente..." class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink placeholder:text-slate-400 focus:outline-none focus:border-[#127688]"></textarea>
+          </div>
+
+          <div class="md:col-span-12 flex flex-wrap items-center justify-end gap-2 pt-1">
+            <button type="button" id="sop-btn-cancel-new" class="px-4 py-2 rounded-full border border-farmy-strong text-xs font-bold text-farmy-ink hover:bg-farmy-canvas cursor-pointer">Cancelar</button>
+            <button type="submit" class="px-5 py-2 rounded-full bg-farmy-teal text-white text-xs font-bold hover:brightness-95 transition-all cursor-pointer">Registrar Ticket en Bandeja</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- PHASE 2 & 3: MASTER-DETAIL WORKSPACE (Bandeja + Ejecución y Documentación) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- LEFT COLUMN: TICKET QUEUE & FILTERS -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-farmy-subtle shadow-sm overflow-hidden flex flex-col">
+          <div class="p-4 border-b border-farmy-subtle space-y-3 bg-farmy-canvas/60">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-bold text-farmy-ink">Bandeja de Tickets</h2>
+              <span id="sop-list-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white border border-farmy-subtle text-farmy-secondary tabular-nums">0 tickets</span>
+            </div>
+
+            <!-- Status Filter Pills -->
+            <div id="sop-status-filters" class="flex flex-wrap gap-1.5 no-print">
+              <button type="button" data-status="all" class="sop-status-btn filter-active px-2.5 py-1 rounded-full border text-[11px] font-bold cursor-pointer">Todos</button>
+              <button type="button" data-status="recibido" class="sop-status-btn filter-inactive px-2.5 py-1 rounded-full border text-[11px] font-bold cursor-pointer">Recibidos</button>
+              <button type="button" data-status="en_ejecucion" class="sop-status-btn filter-inactive px-2.5 py-1 rounded-full border text-[11px] font-bold cursor-pointer">En Ejecución</button>
+              <button type="button" data-status="resuelto" class="sop-status-btn filter-inactive px-2.5 py-1 rounded-full border text-[11px] font-bold cursor-pointer">Resueltos</button>
+            </div>
+
+            <!-- Branch, Priority & Search -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 no-print">
+              <select id="sop-filter-origen" aria-label="Filtrar por sucursal u oficina" class="px-2.5 py-1.5 rounded-lg border border-farmy-strong bg-white text-xs text-farmy-ink focus:outline-none focus:border-[#127688]">
+                <option value="all">Todas las sedes y oficinas</option>
+                <optgroup label="Oficinas Farmy">
+                  <option value="Oficina Farmy · Dirección / Admin">Oficina · Dirección / Admin</option>
+                  <option value="Oficina Farmy · Marketing">Oficina · Marketing</option>
+                  <option value="Oficina Farmy · Tecnología / Lab">Oficina · Tecnología / Lab</option>
+                </optgroup>
+                <optgroup label="Gmaxpharma (Forum)">
+                  <option value="Gmaxpharma Plaza Venezuela">Plaza Venezuela</option>
+                  <option value="Gmaxpharma Los Próceres (IPSFA)">Los Próceres (IPSFA)</option>
+                  <option value="Gmaxpharma El Paraíso">El Paraíso</option>
+                  <option value="Gmaxpharma Charallave">Charallave</option>
+                  <option value="Gmaxpharma Guatire">Guatire</option>
+                  <option value="Gmaxpharma La Cascada">La Cascada</option>
+                </optgroup>
+                <optgroup label="Independientes">
+                  <option value="Farma CVS (CCCT)">Farma CVS (CCCT)</option>
+                  <option value="Farmacia Muñoz (Capitolio)">Farmacia Muñoz</option>
+                  <option value="Farmacia Cotidiana (SJM)">Farmacia Cotidiana</option>
+                </optgroup>
+              </select>
+              <select id="sop-filter-prio" aria-label="Filtrar por prioridad" class="px-2.5 py-1.5 rounded-lg border border-farmy-strong bg-white text-xs text-farmy-ink focus:outline-none focus:border-[#127688]">
+                <option value="all">Todas las prioridades</option>
+                <option value="P1">P1 · Crítico</option>
+                <option value="P2">P2 · Alto</option>
+                <option value="P3">P3 · Programado</option>
+              </select>
+            </div>
+            <input id="sop-filter-search" type="search" placeholder="Buscar por ID (TCK-001), asunto, sede o técnico..." class="no-print w-full px-3 py-1.5 rounded-lg border border-farmy-strong bg-white text-xs text-farmy-ink placeholder:text-slate-400 focus:outline-none focus:border-[#127688]" />
+          </div>
+
+          <div id="sop-ticket-list" class="divide-y divide-[#EEF3F6] max-h-[680px] overflow-y-auto"></div>
+          <div id="sop-ticket-empty" class="hidden p-8 text-center text-xs sm:text-sm text-farmy-muted">
+            No hay tickets que coincidan con los filtros seleccionados.
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: EXECUTION & TECHNICAL DOCUMENTATION WORKSPACE -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-farmy-subtle shadow-sm p-5 sm:p-6 space-y-5">
+          <div id="sop-detail-empty" class="py-16 text-center space-y-2">
+            <div class="text-sm font-bold text-farmy-ink">Selecciona un ticket de la bandeja</div>
+            <p class="text-xs text-farmy-muted max-w-sm mx-auto">Aquí podrás cambiar su estado, asignar técnico, documentar el diagnóstico, registrar acciones ejecutadas y llevar la bitácora completa.</p>
+          </div>
+
+          <div id="sop-detail-content" class="hidden space-y-5">
+            <!-- Ticket Header -->
+            <div class="flex flex-wrap items-start justify-between gap-3 border-b border-farmy-subtle pb-4">
+              <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span id="sop-det-id" class="text-xs font-extrabold px-2.5 py-0.5 rounded bg-farmy-dark text-[#F6C401] tabular-nums">TCK-001</span>
+                  <span id="sop-det-prio-badge" class="text-[11px] font-bold px-2 py-0.5 rounded">P1</span>
+                  <span id="sop-det-status-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full">Recibido</span>
+                </div>
+                <h3 id="sop-det-asunto" class="text-lg sm:text-xl font-bold text-farmy-ink leading-snug">Asunto</h3>
+                <div id="sop-det-meta" class="text-xs text-farmy-secondary flex flex-wrap items-center gap-x-3 gap-y-1"></div>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5 no-print">
+                <button id="sop-btn-copy-report" type="button" class="px-3 py-1.5 rounded-full border border-farmy-strong bg-white text-xs font-bold text-farmy-ink hover:bg-[#EAF5F8] transition-colors cursor-pointer">Copiar reporte</button>
+                <button id="sop-btn-delete-ticket" type="button" class="px-3 py-1.5 rounded-full border border-red-200 bg-white text-xs font-bold text-red-600 hover:bg-red-50 transition-colors cursor-pointer">Eliminar</button>
+              </div>
+            </div>
+
+            <!-- 3-Step Workflow Switcher -->
+            <div class="space-y-1.5 no-print">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-farmy-muted">Flujo de Atención (Cambiar Estado)</div>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" data-set-status="recibido" class="sop-wf-btn px-3 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer text-center">1. Recibido</button>
+                <button type="button" data-set-status="en_ejecucion" class="sop-wf-btn px-3 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer text-center">2. En Ejecución</button>
+                <button type="button" data-set-status="resuelto" class="sop-wf-btn px-3 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer text-center">3. Resuelto</button>
+              </div>
+            </div>
+
+            <!-- Reported Problem Box -->
+            <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-farmy-teal">Reporte Inicial de Sucursal / Oficina</div>
+              <p id="sop-det-descripcion" class="text-xs sm:text-sm text-farmy-ink leading-relaxed whitespace-pre-line"></p>
+            </div>
+
+            <!-- Execution & Documentation Form -->
+            <form id="sop-doc-form" class="space-y-4 border-t border-farmy-subtle pt-4">
+              <div class="flex items-center justify-between gap-2">
+                <h4 class="text-sm font-bold text-farmy-ink">Ejecución y Documentación Técnica</h4>
+                <span id="sop-det-updated" class="text-[11px] text-farmy-muted"></span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div class="space-y-1">
+                  <label for="sop-doc-tecnico" class="block font-bold text-farmy-ink">Técnico Responsable</label>
+                  <input id="sop-doc-tecnico" type="text" placeholder="Nombre del técnico" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs text-farmy-ink focus:outline-none focus:border-[#127688]" />
+                </div>
+                <div class="space-y-1">
+                  <label for="sop-doc-modalidad" class="block font-bold text-farmy-ink">Modalidad de Atención</label>
+                  <select id="sop-doc-modalidad" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs text-farmy-ink focus:outline-none focus:border-[#127688]">
+                    <option value="Soporte Remoto">Soporte Remoto</option>
+                    <option value="Visita en Sucursal">Visita en Sucursal</option>
+                    <option value="Gestión en Servidor / Nube">Gestión en Servidor / Nube</option>
+                    <option value="Taller / Oficina Farmy">Taller / Oficina Farmy</option>
+                  </select>
+                </div>
+                <div class="space-y-1">
+                  <label for="sop-doc-tiempo" class="block font-bold text-farmy-ink">Tiempo Invertido (min)</label>
+                  <input id="sop-doc-tiempo" type="number" min="0" step="1" placeholder="Ej. 20" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs text-farmy-ink tabular-nums focus:outline-none focus:border-[#127688]" />
+                </div>
+              </div>
+
+              <div class="space-y-1 text-xs">
+                <label for="sop-doc-diagnostico" class="block font-bold text-farmy-ink">Diagnóstico / Causa Raíz</label>
+                <textarea id="sop-doc-diagnostico" rows="2" placeholder="Describe qué originó la falla detectada..." class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink placeholder:text-slate-400 focus:outline-none focus:border-[#127688]"></textarea>
+              </div>
+
+              <div class="space-y-1 text-xs">
+                <label for="sop-doc-solucion" class="block font-bold text-farmy-ink">Acciones Ejecutadas / Solución Aplicada</label>
+                <textarea id="sop-doc-solucion" rows="3" placeholder="Detalla pasos ejecutados (reconfiguración, formateo, cambio de clave, prueba remota con cajero)..." class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink placeholder:text-slate-400 focus:outline-none focus:border-[#127688]"></textarea>
+              </div>
+
+              <div class="space-y-1 text-xs">
+                <label for="sop-doc-evidencia" class="block font-bold text-farmy-ink">Conformidad / Evidencia de Cierre</label>
+                <input id="sop-doc-evidencia" type="text" placeholder="Ej. Validado en vivo con encargado de sede; equipo operativo 100%" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink placeholder:text-slate-400 focus:outline-none focus:border-[#127688]" />
+              </div>
+
+              <div class="flex flex-wrap items-center justify-end gap-2 pt-1 no-print">
+                <button type="submit" class="px-4 py-2 rounded-full bg-farmy-teal text-white text-xs font-bold hover:brightness-95 transition-all cursor-pointer">Guardar Documentación</button>
+                <button id="sop-btn-resolve-doc" type="button" class="px-4 py-2 rounded-full bg-farmy-yellow text-farmy-ink text-xs font-bold hover:brightness-95 transition-all cursor-pointer">Guardar y Marcar Resuelto ✓</button>
+              </div>
+            </form>
+
+            <!-- Chronological Activity Log -->
+            <div class="border-t border-farmy-subtle pt-4 space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-farmy-muted">Bitácora de Seguimiento</div>
+              <form id="sop-note-form" class="flex gap-2 no-print">
+                <input id="sop-note-input" type="text" placeholder="Agregar nota rápida a la bitácora (ej. Se llamó a caja 2, en espera de reinicio)..." class="flex-1 px-3 py-1.5 rounded-lg border border-farmy-strong bg-farmy-canvas text-xs text-farmy-ink placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-[#127688]" />
+                <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-farmy-dark text-white text-xs font-bold hover:brightness-110 cursor-pointer whitespace-nowrap">+ Nota</button>
+              </form>
+              <div id="sop-det-log" class="space-y-2 max-h-56 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPACT REFERENCE: 4 CORE SOPORTE FUNCTIONS & SLA -->
+      <div class="bg-white rounded-2xl border border-farmy-subtle p-6 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-farmy-ink">Alcance Operativo y Niveles de Prioridad (SLA Interno)</h2>
+          <button id="sop-btn-reset-demo" type="button" class="no-print text-xs font-semibold text-farmy-muted hover:text-farmy-ink underline cursor-pointer">Restaurar tickets de ejemplo</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1">
             <div class="font-bold text-farmy-ink">1. Resolver tickets</div>
-            <p class="text-farmy-secondary leading-relaxed">Atención priorizada y registro de incidencias reportadas desde las 6 sedes Gmaxpharma (Forum), las 3 farmacias independientes y el equipo administrativo.</p>
+            <p class="text-farmy-secondary leading-relaxed">Atención priorizada para las 6 Gmaxpharma, 3 farmacias independientes y oficinas Farmy.</p>
           </div>
-          <div class="p-5 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
-            <div class="font-bold text-farmy-ink">2. Formatear PCs y alistamiento de equipos</div>
-            <p class="text-farmy-secondary leading-relaxed">Mantenimiento preventivo, reinstalación limpia de estaciones de caja/POS, laptops corporativas, lectores de códigos QR e impresoras fiscales y térmicas.</p>
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1">
+            <div class="font-bold text-farmy-ink">2. Formatear PCs</div>
+            <p class="text-farmy-secondary leading-relaxed">Reinstalación limpia y alistamiento de estaciones de caja/POS, laptops, lectores QR e impresoras.</p>
           </div>
-          <div class="p-5 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
-            <div class="font-bold text-farmy-ink">3. Cambiar contraseñas y gestión de credenciales</div>
-            <p class="text-farmy-secondary leading-relaxed">Restablecimiento verificado de contraseñas de caja, correos institucionales, WhatsApp Business y futuras cuentas de acceso al portal Farmy Lab.</p>
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1">
+            <div class="font-bold text-farmy-ink">3. Cambiar contraseñas</div>
+            <p class="text-farmy-secondary leading-relaxed">Restablecimiento verificado de accesos de caja, correos institucionales, WhatsApp y Farmy Lab.</p>
           </div>
-          <div class="p-5 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1">
             <div class="font-bold text-farmy-ink">4. Soporte remoto</div>
-            <p class="text-farmy-secondary leading-relaxed">Asistencia inmediata a distancia para resolver fallas operativas en Caracas, Miranda y San Juan de los Morros reduciendo al mínimo el tiempo de espera del cliente.</p>
+            <p class="text-farmy-secondary leading-relaxed">Asistencia inmediata a distancia en Caracas, Miranda y San Juan de los Morros.</p>
           </div>
         </div>
 
-        <div class="p-5 rounded-xl bg-farmy-dark text-white">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-[#F6C401] mb-2">Niveles de Prioridad Operativa (SLA Interno)</div>
+        <div class="p-4 rounded-xl bg-farmy-dark text-white">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-            <div class="p-3.5 rounded-lg bg-white/10 border border-white/15">
+            <div class="p-3 rounded-lg bg-white/10 border border-white/15">
               <div class="font-bold text-[#F6C401]">P1 · Crítico (Caja / POS)</div>
-              <p class="text-slate-200 mt-1">Atención remota inmediata cuando una estación impide facturar o validar Código Farmy en mostrador.</p>
+              <p class="text-slate-200 mt-1">Atención remota inmediata cuando impide facturar o validar Código Farmy en mostrador.</p>
             </div>
-            <div class="p-3.5 rounded-lg bg-white/10 border border-white/15">
+            <div class="p-3 rounded-lg bg-white/10 border border-white/15">
               <div class="font-bold text-white">P2 · Alto (Periféricos / Accesos)</div>
-              <p class="text-slate-200 mt-1">Impresoras, escáneres QR, cambio de contraseñas urgentes o cuentas bloqueadas del personal de turno.</p>
+              <p class="text-slate-200 mt-1">Impresoras, escáneres QR, cambio de contraseñas urgentes o cuentas bloqueadas en turno.</p>
             </div>
-            <div class="p-3.5 rounded-lg bg-white/10 border border-white/15">
+            <div class="p-3 rounded-lg bg-white/10 border border-white/15">
               <div class="font-bold text-white">P3 · Programado (Mantenimiento)</div>
-              <p class="text-slate-200 mt-1">Formateo planificado de PCs, limpieza de equipos, configuración de nuevos ingresos y mejoras de estación.</p>
+              <p class="text-slate-200 mt-1">Formateo planificado de PCs, limpieza de equipos y configuración de nuevas estaciones.</p>
             </div>
           </div>
         </div>
@@ -3061,6 +3356,618 @@
     });
 
     renderPendientes();
+
+    // ---------- TECNOLOGÍA -> SOPORTE: MESA DE AYUDA (TICKETS) ----------
+    const SOP_STORAGE_KEY = 'farmy_tech_soporte_tickets_v1';
+
+    function formatSopDate(d = new Date()) {
+      const pad = n => String(n).padStart(2, '0');
+      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    const SOP_SEED_TICKETS = [
+      {
+        id: 'TCK-001',
+        origen: 'Gmaxpharma Plaza Venezuela',
+        solicitante: 'Encargado de Turno · Caja 2',
+        categoria: 'Impresora / Lector QR',
+        prioridad: 'P1',
+        canal: 'WhatsApp',
+        asunto: 'Lector QR de caja 2 no reconoce Código Farmy en mostrador',
+        descripcion: 'Al escanear el QR de Código Farmy o de clientes con Botiquín desde la pantalla del teléfono, el lector de caja 2 no emite lectura. Caja 1 opera normal pero genera cola en hora pico.',
+        status: 'en_ejecucion',
+        tecnico: 'Soporte TI · Guardia',
+        modalidad: 'Soporte Remoto',
+        tiempoMin: 15,
+        diagnostico: 'Lector USB en modo emulación serial desconfigurado tras reinicio de estación POS.',
+        solucion: 'Conectado por soporte remoto; validando driver HID y recalibrando lectura en pantalla móvil.',
+        evidencia: '',
+        createdAt: '18/12/2026 08:15',
+        updatedAt: '18/12/2026 08:28',
+        log: [
+          { at: '18/12/2026 08:28', text: 'Documentación actualizada: en verificación remota de driver HID con cajero.' },
+          { at: '18/12/2026 08:18', text: 'Estado cambiado a En Ejecución · Asignado a Soporte TI · Guardia.' },
+          { at: '18/12/2026 08:15', text: 'Ticket recibido vía WhatsApp desde Gmaxpharma Plaza Venezuela.' }
+        ]
+      },
+      {
+        id: 'TCK-002',
+        origen: 'Farma CVS (CCCT)',
+        solicitante: 'Regencia · Turno Mañana',
+        categoria: 'Contraseñas / Accesos',
+        prioridad: 'P2',
+        canal: 'Llamada',
+        asunto: 'Cambio de contraseña de usuario de caja y correo de regencia',
+        descripcion: 'Se requiere restablecer clave de acceso para nueva cajera de turno y actualizar contraseña del correo institucional de la sucursal por rotación.',
+        status: 'recibido',
+        tecnico: '',
+        modalidad: 'Soporte Remoto',
+        tiempoMin: '',
+        diagnostico: '',
+        solucion: '',
+        evidencia: '',
+        createdAt: '18/12/2026 09:05',
+        updatedAt: '18/12/2026 09:05',
+        log: [
+          { at: '18/12/2026 09:05', text: 'Ticket recibido vía Llamada desde Farma CVS (CCCT).' }
+        ]
+      },
+      {
+        id: 'TCK-003',
+        origen: 'Oficina Farmy · Marketing',
+        solicitante: 'Coordinación Marketing',
+        categoria: 'Formateo / PC / Hardware',
+        prioridad: 'P3',
+        canal: 'Portal Farmy Lab',
+        asunto: 'Formateo y alistamiento de laptop corporativa para despliegue POP',
+        descripcion: 'Preparar equipo portátil asignado a visitas de las 9 sucursales: formateo limpio, instalación de suite de oficina, navegador con acceso a Farmy Lab y antivirus corporativo.',
+        status: 'recibido',
+        tecnico: '',
+        modalidad: 'Taller / Oficina Farmy',
+        tiempoMin: '',
+        diagnostico: '',
+        solucion: '',
+        evidencia: '',
+        createdAt: '17/12/2026 16:40',
+        updatedAt: '17/12/2026 16:40',
+        log: [
+          { at: '17/12/2026 16:40', text: 'Ticket recibido vía Portal Farmy Lab desde Oficina Farmy · Marketing.' }
+        ]
+      },
+      {
+        id: 'TCK-004',
+        origen: 'Farmacia Cotidiana (SJM)',
+        solicitante: 'Encargada de Sucursal',
+        categoria: 'Caja / POS / Facturación',
+        prioridad: 'P2',
+        canal: 'WhatsApp',
+        asunto: 'Soporte remoto: reconexión de impresora térmica en caja principal',
+        descripcion: 'La impresora térmica de comprobantes internos dejó de responder después de un corte eléctrico breve en el centro de San Juan de los Morros.',
+        status: 'resuelto',
+        tecnico: 'Soporte TI · Remoto',
+        modalidad: 'Soporte Remoto',
+        tiempoMin: 18,
+        diagnostico: 'Cola de impresión bloqueada y puerto COM reasignado tras reconexión eléctrica.',
+        solucion: 'Se reinició servicio Spooler, se fijó puerto térmico en configuración POS y se emitieron 2 comprobantes de prueba exitosos.',
+        evidencia: 'Confirmado en vivo con encargada de sucursal; facturación y recibos al 100%.',
+        createdAt: '17/12/2026 11:10',
+        updatedAt: '17/12/2026 11:28',
+        log: [
+          { at: '17/12/2026 11:28', text: 'Ticket marcado como Resuelto y documentado (18 min).' },
+          { at: '17/12/2026 11:14', text: 'Estado cambiado a En Ejecución · Sesión remota iniciada.' },
+          { at: '17/12/2026 11:10', text: 'Ticket recibido vía WhatsApp desde Farmacia Cotidiana (SJM).' }
+        ]
+      }
+    ];
+
+    function loadSopTickets() {
+      try {
+        const raw = localStorage.getItem(SOP_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(SOP_SEED_TICKETS));
+    }
+
+    function saveSopTickets() {
+      try { localStorage.setItem(SOP_STORAGE_KEY, JSON.stringify(sopTickets)); } catch (e) {}
+    }
+
+    let sopTickets = loadSopTickets();
+    let sopStatusFilter = 'all';
+    let sopSelectedId = sopTickets.length ? sopTickets[0].id : null;
+
+    // DOM references
+    const sopNewPanel = document.getElementById('sop-new-panel');
+    const sopBtnToggleNew = document.getElementById('sop-btn-toggle-new');
+    const sopBtnCloseNew = document.getElementById('sop-btn-close-new');
+    const sopBtnCancelNew = document.getElementById('sop-btn-cancel-new');
+    const sopNewForm = document.getElementById('sop-new-form');
+    const sopBtnExportCsv = document.getElementById('sop-btn-export-csv');
+    const sopBtnResetDemo = document.getElementById('sop-btn-reset-demo');
+
+    const sopStatusBtns = document.querySelectorAll('.sop-status-btn');
+    const sopFilterOrigen = document.getElementById('sop-filter-origen');
+    const sopFilterPrio = document.getElementById('sop-filter-prio');
+    const sopFilterSearch = document.getElementById('sop-filter-search');
+    const sopListEl = document.getElementById('sop-ticket-list');
+    const sopEmptyEl = document.getElementById('sop-ticket-empty');
+    const sopListCount = document.getElementById('sop-list-count');
+
+    const sopDetailEmpty = document.getElementById('sop-detail-empty');
+    const sopDetailContent = document.getElementById('sop-detail-content');
+    const sopDetId = document.getElementById('sop-det-id');
+    const sopDetPrioBadge = document.getElementById('sop-det-prio-badge');
+    const sopDetStatusBadge = document.getElementById('sop-det-status-badge');
+    const sopDetAsunto = document.getElementById('sop-det-asunto');
+    const sopDetMeta = document.getElementById('sop-det-meta');
+    const sopDetDesc = document.getElementById('sop-det-descripcion');
+    const sopDetUpdated = document.getElementById('sop-det-updated');
+    const sopDetLog = document.getElementById('sop-det-log');
+
+    const sopWfBtns = document.querySelectorAll('.sop-wf-btn');
+    const sopDocForm = document.getElementById('sop-doc-form');
+    const sopDocTecnico = document.getElementById('sop-doc-tecnico');
+    const sopDocModalidad = document.getElementById('sop-doc-modalidad');
+    const sopDocTiempo = document.getElementById('sop-doc-tiempo');
+    const sopDocDiagnostico = document.getElementById('sop-doc-diagnostico');
+    const sopDocSolucion = document.getElementById('sop-doc-solucion');
+    const sopDocEvidencia = document.getElementById('sop-doc-evidencia');
+    const sopBtnResolveDoc = document.getElementById('sop-btn-resolve-doc');
+    const sopNoteForm = document.getElementById('sop-note-form');
+    const sopNoteInput = document.getElementById('sop-note-input');
+    const sopBtnCopyReport = document.getElementById('sop-btn-copy-report');
+    const sopBtnDeleteTicket = document.getElementById('sop-btn-delete-ticket');
+
+    const SOP_STATUS_META = {
+      recibido: { label: 'Recibido', badgeCls: 'bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow' },
+      en_ejecucion: { label: 'En Ejecución', badgeCls: 'bg-farmy-tint text-farmy-teal border border-farmy-strong' },
+      resuelto: { label: 'Resuelto', badgeCls: 'bg-farmy-dark text-[#F6C401] border border-farmy-dark' }
+    };
+
+    const SOP_PRIO_META = {
+      P1: { label: 'P1 · Crítico', badgeCls: 'bg-red-100 text-red-700 border border-red-200' },
+      P2: { label: 'P2 · Alto', badgeCls: 'bg-amber-100 text-amber-800 border border-amber-200' },
+      P3: { label: 'P3 · Programado', badgeCls: 'bg-slate-100 text-slate-700 border border-slate-200' }
+    };
+
+    function nextSopTicketId() {
+      let maxNum = 0;
+      sopTickets.forEach(t => {
+        const m = String(t.id || '').match(/(\d+)$/);
+        if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
+      });
+      return 'TCK-' + String(maxNum + 1).padStart(3, '0');
+    }
+
+    function updateSopKpis() {
+      const rec = sopTickets.filter(t => t.status === 'recibido').length;
+      const eje = sopTickets.filter(t => t.status === 'en_ejecucion').length;
+      const res = sopTickets.filter(t => t.status === 'resuelto').length;
+      const p1Open = sopTickets.filter(t => t.prioridad === 'P1' && t.status !== 'resuelto').length;
+      const times = sopTickets
+        .filter(t => t.status === 'resuelto' && Number(t.tiempoMin) > 0)
+        .map(t => Number(t.tiempoMin));
+      const avgTime = times.length ? Math.round(times.reduce((a, b) => a + b, 0) / times.length) : null;
+
+      document.getElementById('sop-kpi-recibidos').textContent = rec;
+      document.getElementById('sop-kpi-ejecucion').textContent = eje;
+      document.getElementById('sop-kpi-resueltos').textContent = res;
+      document.getElementById('sop-kpi-total').textContent = sopTickets.length;
+
+      const p1Badge = document.getElementById('sop-kpi-p1');
+      p1Badge.textContent = `${p1Open} P1 abierto${p1Open === 1 ? '' : 's'}`;
+      p1Badge.className = p1Open > 0
+        ? 'text-xs font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-700'
+        : 'text-xs font-bold px-2 py-0.5 rounded-full bg-farmy-tint text-farmy-teal';
+
+      document.getElementById('sop-kpi-avgtime').textContent = avgTime !== null
+        ? `Tiempo prom. cierre: ${avgTime} min`
+        : 'Tiempo prom. cierre: —';
+    }
+
+    function getFilteredSopTickets() {
+      const origVal = sopFilterOrigen.value;
+      const prioVal = sopFilterPrio.value;
+      const q = sopFilterSearch.value.trim().toLowerCase();
+      const statusWeight = { en_ejecucion: 0, recibido: 1, resuelto: 2 };
+      const prioWeight = { P1: 0, P2: 1, P3: 2 };
+
+      return sopTickets
+        .filter(t => {
+          const mStatus = sopStatusFilter === 'all' || t.status === sopStatusFilter;
+          const mOrig = origVal === 'all' || t.origen === origVal;
+          const mPrio = prioVal === 'all' || t.prioridad === prioVal;
+          const hay = [t.id, t.asunto, t.origen, t.solicitante, t.categoria, t.tecnico, t.descripcion].join(' ').toLowerCase();
+          const mQ = !q || hay.includes(q);
+          return mStatus && mOrig && mPrio && mQ;
+        })
+        .sort((a, b) => {
+          if (statusWeight[a.status] !== statusWeight[b.status]) return statusWeight[a.status] - statusWeight[b.status];
+          if (prioWeight[a.prioridad] !== prioWeight[b.prioridad]) return prioWeight[a.prioridad] - prioWeight[b.prioridad];
+          return String(b.id).localeCompare(String(a.id));
+        });
+    }
+
+    function renderSopDetail() {
+      const ticket = sopTickets.find(t => t.id === sopSelectedId);
+      if (!ticket) {
+        sopDetailContent.classList.add('hidden');
+        sopDetailEmpty.classList.remove('hidden');
+        return;
+      }
+      sopDetailEmpty.classList.add('hidden');
+      sopDetailContent.classList.remove('hidden');
+
+      const stMeta = SOP_STATUS_META[ticket.status] || SOP_STATUS_META.recibido;
+      const prMeta = SOP_PRIO_META[ticket.prioridad] || SOP_PRIO_META.P2;
+
+      sopDetId.textContent = ticket.id;
+      sopDetPrioBadge.textContent = prMeta.label;
+      sopDetPrioBadge.className = `text-[11px] font-bold px-2 py-0.5 rounded ${prMeta.badgeCls}`;
+      sopDetStatusBadge.textContent = stMeta.label;
+      sopDetStatusBadge.className = `text-[11px] font-bold px-2.5 py-0.5 rounded-full ${stMeta.badgeCls}`;
+
+      sopDetAsunto.textContent = ticket.asunto;
+      sopDetMeta.innerHTML = `
+        <span><strong>Origen:</strong> ${escapeHtml(ticket.origen)}</span>
+        <span>•</span>
+        <span><strong>Reporta:</strong> ${escapeHtml(ticket.solicitante)}</span>
+        <span>•</span>
+        <span><strong>Categoría:</strong> ${escapeHtml(ticket.categoria)}</span>
+        <span>•</span>
+        <span><strong>Canal:</strong> ${escapeHtml(ticket.canal || 'WhatsApp')}</span>
+        <span>•</span>
+        <span><strong>Creado:</strong> ${escapeHtml(ticket.createdAt)}</span>
+      `;
+      sopDetDesc.textContent = ticket.descripcion;
+      sopDetUpdated.textContent = `Última act.: ${ticket.updatedAt || ticket.createdAt}`;
+
+      // Highlight workflow buttons
+      sopWfBtns.forEach(btn => {
+        const s = btn.dataset.setStatus;
+        const active = s === ticket.status;
+        if (active && s === 'resuelto') {
+          btn.className = 'sop-wf-btn px-3 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer text-center bg-[#0F4C5C] text-[#F6C401] border-[#0F4C5C] shadow-sm';
+        } else if (active && s === 'en_ejecucion') {
+          btn.className = 'sop-wf-btn px-3 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer text-center bg-[#127688] text-white border-[#127688] shadow-sm';
+        } else if (active) {
+          btn.className = 'sop-wf-btn px-3 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer text-center bg-[#F6C401] text-[#103B49] border-[#D9AB00] shadow-sm';
+        } else {
+          btn.className = 'sop-wf-btn px-3 py-2 rounded-xl border text-xs font-bold transition-all cursor-pointer text-center bg-white text-farmy-secondary border-farmy-subtle hover:border-[#127688] hover:text-farmy-ink';
+        }
+      });
+
+      // Populate documentation form
+      sopDocTecnico.value = ticket.tecnico || '';
+      sopDocModalidad.value = ticket.modalidad || 'Soporte Remoto';
+      sopDocTiempo.value = ticket.tiempoMin !== '' && ticket.tiempoMin !== null && ticket.tiempoMin !== undefined ? ticket.tiempoMin : '';
+      sopDocDiagnostico.value = ticket.diagnostico || '';
+      sopDocSolucion.value = ticket.solucion || '';
+      sopDocEvidencia.value = ticket.evidencia || '';
+
+      // Render activity log
+      const logs = Array.isArray(ticket.log) ? ticket.log : [];
+      sopDetLog.innerHTML = logs.map(item => `
+        <div class="p-2.5 rounded-lg bg-farmy-canvas border border-farmy-subtle text-xs flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-2.5">
+          <span class="text-[11px] font-bold text-farmy-teal tabular-nums shrink-0">${escapeHtml(item.at)}</span>
+          <span class="text-farmy-secondary leading-snug">${escapeHtml(item.text)}</span>
+        </div>
+      `).join('');
+    }
+
+    function renderSoportePanel() {
+      updateSopKpis();
+      const filtered = getFilteredSopTickets();
+      sopListCount.textContent = `${filtered.length} ticket${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        sopListEl.innerHTML = '';
+        sopEmptyEl.classList.remove('hidden');
+        renderSopDetail();
+        return;
+      }
+      sopEmptyEl.classList.add('hidden');
+
+      if (!filtered.some(t => t.id === sopSelectedId)) {
+        sopSelectedId = filtered[0].id;
+      }
+
+      sopListEl.innerHTML = filtered.map(t => {
+        const selected = t.id === sopSelectedId;
+        const isRes = t.status === 'resuelto';
+        const stMeta = SOP_STATUS_META[t.status] || SOP_STATUS_META.recibido;
+        const prMeta = SOP_PRIO_META[t.prioridad] || SOP_PRIO_META.P2;
+
+        let cardCls = 'w-full text-left p-4 transition-colors cursor-pointer block ';
+        if (selected && isRes) {
+          cardCls += 'bg-[#0F4C5C] text-white border-l-4 border-[#F6C401]';
+        } else if (selected) {
+          cardCls += 'bg-[#EAF5F8] border-l-4 border-[#127688]';
+        } else if (isRes) {
+          cardCls += 'bg-[#0F4C5C]/5 hover:bg-[#0F4C5C]/10 border-l-4 border-transparent';
+        } else {
+          cardCls += 'bg-white hover:bg-[#F5F8FA] border-l-4 border-transparent';
+        }
+
+        const darkMode = selected && isRes;
+
+        return `
+          <button type="button" data-sop-id="${escapeHtml(t.id)}" class="sop-ticket-item ${cardCls}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded tabular-nums ${darkMode ? 'bg-[#F6C401] text-[#103B49]' : 'bg-[#EEF3F6] text-[#103B49]'}">${escapeHtml(t.id)}</span>
+                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${prMeta.badgeCls}">${escapeHtml(t.prioridad)}</span>
+              </div>
+              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${darkMode ? 'bg-white/15 text-[#F6C401] border border-white/20' : stMeta.badgeCls}">${stMeta.label}</span>
+            </div>
+            <div class="text-xs sm:text-sm font-bold mt-2 leading-snug ${darkMode ? 'text-white' : 'text-farmy-ink'}">${escapeHtml(t.asunto)}</div>
+            <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] ${darkMode ? 'text-slate-200' : 'text-farmy-secondary'}">
+              <span class="font-semibold">${escapeHtml(t.origen)}</span>
+              <span>•</span>
+              <span>${escapeHtml(t.categoria)}</span>
+            </div>
+            <div class="mt-1 flex items-center justify-between text-[10px] ${darkMode ? 'text-slate-300' : 'text-farmy-muted'}">
+              <span>${t.tecnico ? 'Técnico: ' + escapeHtml(t.tecnico) : 'Sin técnico asignado'}</span>
+              <span class="tabular-nums">${escapeHtml(t.createdAt)}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.sop-ticket-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sopSelectedId = btn.dataset.sopId;
+          renderSoportePanel();
+        });
+      });
+
+      renderSopDetail();
+    }
+
+    function openSopNewPanel(show) {
+      sopNewPanel.classList.toggle('hidden', !show);
+      if (show) {
+        sopNewPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        document.getElementById('sop-in-solicitante').focus();
+      }
+    }
+
+    sopBtnToggleNew.addEventListener('click', () => openSopNewPanel(sopNewPanel.classList.contains('hidden')));
+    sopBtnCloseNew.addEventListener('click', () => openSopNewPanel(false));
+    sopBtnCancelNew.addEventListener('click', () => openSopNewPanel(false));
+
+    sopNewForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const origen = document.getElementById('sop-in-origen').value;
+      const solicitante = document.getElementById('sop-in-solicitante').value.trim();
+      const categoria = document.getElementById('sop-in-categoria').value;
+      const prioridad = document.getElementById('sop-in-prioridad').value;
+      const canal = document.getElementById('sop-in-canal').value;
+      const tecnico = document.getElementById('sop-in-tecnico').value.trim();
+      const asunto = document.getElementById('sop-in-asunto').value.trim();
+      const descripcion = document.getElementById('sop-in-descripcion').value.trim();
+      if (!solicitante || !asunto || !descripcion) return;
+
+      const nowStr = formatSopDate();
+      const newTicket = {
+        id: nextSopTicketId(),
+        origen,
+        solicitante,
+        categoria,
+        prioridad,
+        canal,
+        asunto,
+        descripcion,
+        status: tecnico ? 'en_ejecucion' : 'recibido',
+        tecnico,
+        modalidad: 'Soporte Remoto',
+        tiempoMin: '',
+        diagnostico: '',
+        solucion: '',
+        evidencia: '',
+        createdAt: nowStr,
+        updatedAt: nowStr,
+        log: [
+          { at: nowStr, text: `Ticket recibido vía ${canal} desde ${origen}${tecnico ? ' · Asignado a ' + tecnico : ''}.` }
+        ]
+      };
+
+      sopTickets.unshift(newTicket);
+      sopSelectedId = newTicket.id;
+      sopStatusFilter = 'all';
+      sopStatusBtns.forEach(b => {
+        const active = b.dataset.status === 'all';
+        b.classList.toggle('filter-active', active);
+        b.classList.toggle('filter-inactive', !active);
+      });
+      sopFilterOrigen.value = 'all';
+      sopFilterPrio.value = 'all';
+      sopFilterSearch.value = '';
+
+      saveSopTickets();
+      sopNewForm.reset();
+      openSopNewPanel(false);
+      renderSoportePanel();
+      showToast(`Ticket ${newTicket.id} registrado en bandeja`);
+    });
+
+    sopStatusBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        sopStatusFilter = btn.dataset.status;
+        sopStatusBtns.forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('filter-active', active);
+          b.classList.toggle('filter-inactive', !active);
+        });
+        renderSoportePanel();
+      });
+    });
+
+    sopFilterOrigen.addEventListener('change', renderSoportePanel);
+    sopFilterPrio.addEventListener('change', renderSoportePanel);
+    sopFilterSearch.addEventListener('input', renderSoportePanel);
+
+    function applySopDocumentation(markResolved) {
+      const ticket = sopTickets.find(t => t.id === sopSelectedId);
+      if (!ticket) return;
+      const nowStr = formatSopDate();
+
+      ticket.tecnico = sopDocTecnico.value.trim();
+      ticket.modalidad = sopDocModalidad.value;
+      ticket.tiempoMin = sopDocTiempo.value !== '' ? Number(sopDocTiempo.value) : '';
+      ticket.diagnostico = sopDocDiagnostico.value.trim();
+      ticket.solucion = sopDocSolucion.value.trim();
+      ticket.evidencia = sopDocEvidencia.value.trim();
+      ticket.updatedAt = nowStr;
+
+      if (markResolved) {
+        ticket.status = 'resuelto';
+        ticket.log.unshift({
+          at: nowStr,
+          text: `Ticket marcado como Resuelto y documentado${ticket.tiempoMin ? ' (' + ticket.tiempoMin + ' min)' : ''}${ticket.tecnico ? ' · ' + ticket.tecnico : ''}.`
+        });
+      } else {
+        if (ticket.status === 'recibido' && (ticket.tecnico || ticket.diagnostico || ticket.solucion)) {
+          ticket.status = 'en_ejecucion';
+        }
+        ticket.log.unshift({
+          at: nowStr,
+          text: `Documentación técnica guardada${ticket.tecnico ? ' por ' + ticket.tecnico : ''}.`
+        });
+      }
+
+      saveSopTickets();
+      renderSoportePanel();
+      showToast(markResolved ? `Ticket ${ticket.id} resuelto y documentado` : `Documentación de ${ticket.id} guardada`);
+    }
+
+    sopDocForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      applySopDocumentation(false);
+    });
+
+    sopBtnResolveDoc.addEventListener('click', () => {
+      applySopDocumentation(true);
+    });
+
+    sopWfBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const ticket = sopTickets.find(t => t.id === sopSelectedId);
+        if (!ticket) return;
+        const newStatus = btn.dataset.setStatus;
+        if (ticket.status === newStatus) return;
+        const nowStr = formatSopDate();
+        ticket.status = newStatus;
+        ticket.updatedAt = nowStr;
+        const label = (SOP_STATUS_META[newStatus] || {}).label || newStatus;
+        ticket.log.unshift({ at: nowStr, text: `Estado actualizado a ${label}.` });
+        saveSopTickets();
+        renderSoportePanel();
+        showToast(`${ticket.id} movido a ${label}`);
+      });
+    });
+
+    sopNoteForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const ticket = sopTickets.find(t => t.id === sopSelectedId);
+      const txt = sopNoteInput.value.trim();
+      if (!ticket || !txt) return;
+      const nowStr = formatSopDate();
+      ticket.updatedAt = nowStr;
+      ticket.log.unshift({ at: nowStr, text: `Nota: ${txt}` });
+      sopNoteInput.value = '';
+      saveSopTickets();
+      renderSoportePanel();
+      showToast('Nota agregada a la bitácora');
+    });
+
+    sopBtnCopyReport.addEventListener('click', () => {
+      const t = sopTickets.find(item => item.id === sopSelectedId);
+      if (!t) return;
+      const stLabel = (SOP_STATUS_META[t.status] || {}).label || t.status;
+      const report = [
+        `📋 REPORTE DE SOPORTE FARMY LAB · ${t.id}`,
+        `Estado: ${stLabel} | Prioridad: ${t.prioridad}`,
+        `Origen: ${t.origen}`,
+        `Reportado por: ${t.solicitante} (${t.canal || 'WhatsApp'})`,
+        `Categoría: ${t.categoria}`,
+        `Asunto: ${t.asunto}`,
+        `Descripción: ${t.descripcion}`,
+        `--- EJECUCIÓN Y DOCUMENTACIÓN ---`,
+        `Técnico: ${t.tecnico || 'Por asignar'} | Modalidad: ${t.modalidad || 'Soporte Remoto'} | Tiempo: ${t.tiempoMin ? t.tiempoMin + ' min' : 'N/A'}`,
+        `Diagnóstico: ${t.diagnostico || 'Pendiente'}`,
+        `Solución aplicada: ${t.solucion || 'Pendiente'}`,
+        `Conformidad / Evidencia: ${t.evidencia || 'Pendiente'}`,
+        `Creado: ${t.createdAt} | Actualizado: ${t.updatedAt || t.createdAt}`
+      ].join('\n');
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(report).then(() => showToast(`Reporte ${t.id} copiado al portapapeles`)).catch(() => showToast('No se pudo copiar el reporte'));
+      } else {
+        showToast('Portapapeles no disponible');
+      }
+    });
+
+    sopBtnDeleteTicket.addEventListener('click', () => {
+      const t = sopTickets.find(item => item.id === sopSelectedId);
+      if (!t) return;
+      if (!window.confirm(`¿Eliminar el ticket ${t.id} (${t.asunto})?`)) return;
+      sopTickets = sopTickets.filter(item => item.id !== t.id);
+      sopSelectedId = sopTickets.length ? sopTickets[0].id : null;
+      saveSopTickets();
+      renderSoportePanel();
+      showToast(`Ticket ${t.id} eliminado`);
+    });
+
+    sopBtnExportCsv.addEventListener('click', () => {
+      const headers = ['ID', 'Estado', 'Prioridad', 'Origen', 'Reportado Por', 'Canal', 'Categoría', 'Asunto', 'Descripción', 'Técnico', 'Modalidad', 'Tiempo (min)', 'Diagnóstico', 'Solución Aplicada', 'Evidencia', 'Creado', 'Actualizado'];
+      const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const rows = sopTickets.map(t => [
+        t.id,
+        (SOP_STATUS_META[t.status] || {}).label || t.status,
+        t.prioridad,
+        t.origen,
+        t.solicitante,
+        t.canal,
+        t.categoria,
+        t.asunto,
+        t.descripcion,
+        t.tecnico,
+        t.modalidad,
+        t.tiempoMin,
+        t.diagnostico,
+        t.solucion,
+        t.evidencia,
+        t.createdAt,
+        t.updatedAt
+      ].map(esc).join(','));
+      const csv = '\uFEFF' + [headers.map(esc).join(','), ...rows].join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const today = new Date().toISOString().slice(0, 10);
+      a.download = `farmy_soporte_tickets_${today}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('CSV de tickets exportado');
+    });
+
+    sopBtnResetDemo.addEventListener('click', () => {
+      if (!window.confirm('¿Restaurar los 4 tickets de ejemplo y reemplazar los cambios actuales de Soporte?')) return;
+      sopTickets = JSON.parse(JSON.stringify(SOP_SEED_TICKETS));
+      sopSelectedId = sopTickets[0].id;
+      saveSopTickets();
+      renderSoportePanel();
+      showToast('Tickets de ejemplo restaurados');
+    });
+
+    renderSoportePanel();
 
     // Initialize router after all data & widgets are rendered
     renderRoute();
