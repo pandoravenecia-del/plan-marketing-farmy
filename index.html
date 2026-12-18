@@ -210,25 +210,9 @@
             </div>
           </div>
 
-          <!-- Right: Live Farmy Lab Animated Logo Stage -->
-          <div class="lg:col-span-6">
-            <div class="rounded-2xl border border-farmy-strong bg-farmy-canvas shadow-lg overflow-hidden">
-              <canvas id="home-farmy-lab-canvas" width="960" height="390" class="w-full h-auto block cursor-pointer" title="Haz clic para repetir la animación"></canvas>
-              <div class="px-4 py-2.5 bg-white border-t border-farmy-subtle flex flex-wrap items-center justify-between gap-2 text-[11px] no-print">
-                <div class="flex items-center gap-2 text-farmy-secondary font-semibold">
-                  <span class="w-2 h-2 rounded-full bg-farmy-teal animate-pulse"></span>
-                  <span>Farmy Lab · Laboratorio Operativo</span>
-                </div>
-                <div class="flex items-center gap-1.5">
-                  <button id="home-anim-replay" type="button" class="px-2.5 py-1 rounded-full bg-farmy-tint text-farmy-teal font-bold hover:bg-[#D7ECF1] transition-colors cursor-pointer">
-                    ↻ Repetir
-                  </button>
-                  <button id="home-anim-theme" type="button" class="px-2.5 py-1 rounded-full border border-farmy-strong bg-white text-farmy-ink font-semibold hover:bg-farmy-canvas transition-colors cursor-pointer">
-                    Fondo: Claro
-                  </button>
-                </div>
-              </div>
-            </div>
+          <!-- Right: Live Farmy Lab Animated Logo (Clean on White Background) -->
+          <div class="lg:col-span-6 flex items-center justify-center">
+            <canvas id="home-farmy-lab-canvas" width="960" height="360" class="w-full h-auto block bg-transparent cursor-pointer" title="Haz clic para repetir la animación"></canvas>
           </div>
         </div>
       </div>
@@ -5493,8 +5477,6 @@
       const canvas = document.getElementById('home-farmy-lab-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      const btnReplay = document.getElementById('home-anim-replay');
-      const btnTheme = document.getElementById('home-anim-theme');
       const homeView = document.getElementById('view-home');
 
       const LOGO_W = 808;
@@ -5522,7 +5504,6 @@
       const imgs = {};
       let loadedCount = 0;
       let ready = false;
-      let darkStage = false;
       let startTime = performance.now();
 
       const clamp01 = v => Math.max(0, Math.min(1, v));
@@ -5574,39 +5555,15 @@
         const H = canvas.height;
         const t = (now - startTime) / 1000;
 
+        // Clean transparent canvas directly over the Index background
         ctx.clearRect(0, 0, W, H);
-        if (darkStage) {
-          const bg = ctx.createRadialGradient(W * 0.24, H * 0.5, 20, W * 0.5, H * 0.5, W * 0.72);
-          bg.addColorStop(0, '#124656');
-          bg.addColorStop(1, '#09242E');
-          ctx.fillStyle = bg;
-        } else {
-          const bg = ctx.createRadialGradient(W * 0.22, H * 0.48, 20, W * 0.5, H * 0.5, W * 0.75);
-          bg.addColorStop(0, '#FFFFFF');
-          bg.addColorStop(0.55, '#F5F9FB');
-          bg.addColorStop(1, '#E8F3F7');
-          ctx.fillStyle = bg;
-        }
-        ctx.fillRect(0, 0, W, H);
-
-        // Lab dot matrix background
-        ctx.save();
-        ctx.fillStyle = darkStage ? 'rgba(140, 224, 238, 0.085)' : 'rgba(18, 118, 136, 0.065)';
-        for (let gx = 24; gx < W; gx += 32) {
-          for (let gy = 20; gy < H; gy += 32) {
-            ctx.beginPath();
-            ctx.arc(gx, gy, 1.35, 0, Math.PI * 2);
-            ctx.fill();
-          }
-        }
-        ctx.restore();
 
         if (!ready) {
           requestAnimationFrame(tick);
           return;
         }
 
-        const baseScale = 0.96;
+        const baseScale = 1.04;
         const offX = (W - LOGO_W * baseScale) / 2;
         const offY = (H - LOGO_H * baseScale) / 2 - 18;
 
@@ -5618,7 +5575,7 @@
           const gy = offY + 148 * baseScale;
           const grad = ctx.createRadialGradient(gx, gy, 4, gx, gy, 92 * glowPulse);
           grad.addColorStop(0, `rgba(246, 196, 1, ${0.42 * glowIn})`);
-          grad.addColorStop(0.45, `rgba(27, 149, 168, ${0.18 * glowIn})`);
+          grad.addColorStop(0.45, `rgba(27, 149, 168, ${0.16 * glowIn})`);
           grad.addColorStop(1, 'rgba(246, 196, 1, 0)');
           ctx.fillStyle = grad;
           ctx.beginPath();
@@ -5652,7 +5609,7 @@
               ctx.save();
               ctx.fillStyle = b.gold
                 ? `rgba(246, 196, 1, ${a})`
-                : (darkStage ? `rgba(140, 224, 238, ${a})` : `rgba(27, 149, 168, ${a})`);
+                : `rgba(27, 149, 168, ${a})`;
               ctx.beginPath();
               ctx.arc(bx, by, b.r * (0.75 + 0.35 * Math.sin(bt * Math.PI)), 0, Math.PI * 2);
               ctx.fill();
@@ -5753,7 +5710,7 @@
           const tagY = barY + 28 + (1 - easeOutCubic((t - 1.42) / 0.45)) * 8;
           ctx.save();
           ctx.globalAlpha = tagA;
-          ctx.fillStyle = darkStage ? 'rgba(226, 244, 248, 0.92)' : '#3B5C69';
+          ctx.fillStyle = '#3B5C69';
           ctx.font = '700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
@@ -5766,13 +5723,6 @@
 
       const replay = () => { startTime = performance.now(); };
       canvas.addEventListener('click', replay);
-      if (btnReplay) btnReplay.addEventListener('click', replay);
-      if (btnTheme) {
-        btnTheme.addEventListener('click', () => {
-          darkStage = !darkStage;
-          btnTheme.textContent = darkStage ? 'Fondo: Oscuro' : 'Fondo: Claro';
-        });
-      }
       window.addEventListener('hashchange', () => {
         const h = window.location.hash || '#/';
         if (h === '#/' || h === '') replay();
