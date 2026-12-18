@@ -176,27 +176,69 @@
   <!-- VIEW: HOME / INDEX CORPORATIVO DE FARMY LAB (#/)                      -->
   <!-- ===================================================================== -->
   <div id="view-home" class="portal-view">
-    <!-- Corporate Hero -->
+    <!-- SECTION 1: HERO · BIENVENIDA AL EQUIPO DE FARMY LAB + ANIMACIÓN OFICIAL -->
     <section class="bg-white border-b border-farmy-subtle">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div class="lg:col-span-7 space-y-5">
-            <p class="text-xs font-bold uppercase tracking-widest text-farmy-aqua">
-              Farmy Lab · Zona de Trabajo del Equipo · Levantamiento de Farmy
-            </p>
-            <h1 class="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-farmy-ink leading-[1.12]">
-              Más que una farmacia, cuidamos tu bolsillo y tu salud
-              <span class="block mt-2 text-2xl sm:text-3xl lg:text-[34px] font-black tracking-wide text-farmy-teal">PLANIFICAR = AHORRAR</span>
-            </h1>
-            <div class="p-4 rounded-xl bg-farmy-tint/75 border-l-4 border-[#127688] text-sm text-farmy-ink leading-relaxed max-w-2xl">
-              <strong class="font-bold text-farmy-teal">Bienvenido a Farmy Lab:</strong> esta es nuestra <strong>zona de trabajo interna y centro de operaciones</strong> donde todo el equipo de <strong>Marketing, Tecnología, Administración y las 9 sucursales</strong> se organiza, planifica y ejecuta paso a paso el <strong>levantamiento de Farmy</strong>.
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left: Welcome Message & Workspace Summary -->
+          <div class="lg:col-span-6 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-farmy-tint border border-farmy-strong text-[11px] font-bold uppercase tracking-wider text-farmy-teal">
+              <span class="w-2 h-2 rounded-full bg-[#F6C401]"></span>
+              Zona de Trabajo Interna · By Pharmacreative Corp
             </div>
-            <p class="text-sm sm:text-base text-farmy-secondary leading-relaxed max-w-2xl">
-              Construimos <strong class="text-farmy-teal font-semibold">Farmy (farmyapp.com)</strong> para recuperar la antigua esencia de lo que debe ser una farmacia: <strong class="text-farmy-ink font-semibold">un trato cálido, preocupación genuina y acompañamiento profesional</strong>, respaldado por nuestras <strong class="text-farmy-ink font-semibold">9 sucursales</strong> en Caracas, Miranda y Guárico.
+            <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-farmy-ink leading-[1.15]">
+              Bienvenido al espacio de trabajo del equipo de <span class="text-farmy-teal">Farmy Lab</span>
+            </h1>
+            <p class="text-sm sm:text-base text-farmy-secondary leading-relaxed">
+              Este es nuestro <strong class="text-farmy-ink font-semibold">centro operativo interno</strong> donde todo el equipo de <strong class="text-farmy-ink font-semibold">Marketing, Tecnología, Administración y las 9 sucursales</strong> se organiza para planificar, ejecutar y documentar paso a paso el <strong class="text-farmy-teal font-semibold">levantamiento y crecimiento de Farmy</strong>.
             </p>
+
+            <!-- Compact Workspace Summary Highlights -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1 text-xs">
+              <div class="p-3.5 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1">
+                <div class="font-bold text-farmy-teal">Estrategia &amp; Sedes</div>
+                <p class="text-farmy-secondary leading-snug">Plan Q1, campañas, tareas pendientes y control por sucursal.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1">
+                <div class="font-bold text-farmy-teal">Operación TI</div>
+                <p class="text-farmy-secondary leading-snug">Mesa de tickets, inventario con fotos, cámaras, servidores y ERP.</p>
+              </div>
+              <div class="p-3.5 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1">
+                <div class="font-bold text-farmy-ink">Trabajo en Equipo</div>
+                <p class="text-farmy-secondary leading-snug">Base modular lista para usuarios y privilegios por departamento.</p>
+              </div>
+            </div>
           </div>
 
-          <!-- Vertical 9:16 Video Player (Swapped into Hero) -->
+          <!-- Right: Live Farmy Lab Animated Logo Stage -->
+          <div class="lg:col-span-6">
+            <div class="rounded-2xl border border-farmy-strong bg-farmy-canvas shadow-lg overflow-hidden">
+              <canvas id="home-farmy-lab-canvas" width="960" height="390" class="w-full h-auto block cursor-pointer" title="Haz clic para repetir la animación"></canvas>
+              <div class="px-4 py-2.5 bg-white border-t border-farmy-subtle flex flex-wrap items-center justify-between gap-2 text-[11px] no-print">
+                <div class="flex items-center gap-2 text-farmy-secondary font-semibold">
+                  <span class="w-2 h-2 rounded-full bg-farmy-teal animate-pulse"></span>
+                  <span>Farmy Lab · Laboratorio Operativo</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button id="home-anim-replay" type="button" class="px-2.5 py-1 rounded-full bg-farmy-tint text-farmy-teal font-bold hover:bg-[#D7ECF1] transition-colors cursor-pointer">
+                    ↻ Repetir
+                  </button>
+                  <button id="home-anim-theme" type="button" class="px-2.5 py-1 rounded-full border border-farmy-strong bg-white text-farmy-ink font-semibold hover:bg-farmy-canvas transition-colors cursor-pointer">
+                    Fondo: Claro
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: VIDEO DE FARMY + ¿QUÉ ES FARMY? SU VISIÓN Y LO QUE PERSIGUE -->
+    <section id="vision-farmy" class="bg-farmy-tint/60 border-b border-farmy-subtle py-12 sm:py-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <!-- Left: Official Farmy Vertical 9:16 Video -->
           <div id="video-farmy" class="lg:col-span-5 flex flex-col items-center">
             <div class="w-full max-w-[290px] sm:max-w-[310px] bg-farmy-dark rounded-[26px] p-2.5 shadow-xl border border-farmy-strong">
               <video id="farmy-brand-video" class="w-full aspect-[9/16] rounded-[18px] bg-black object-cover block" controls playsinline preload="metadata">
@@ -206,24 +248,33 @@
             </div>
             <p class="text-[11px] text-farmy-muted mt-2.5 text-center">Video oficial Farmy · Formato vertical (9:16) · Toca Play para reproducir con audio</p>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Corporate Vision & Essence Section (Swapped below Hero) -->
-    <section id="vision-farmy" class="bg-farmy-tint/60 border-b border-farmy-subtle py-12 sm:py-14">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          <!-- Editorial Narrative -->
+          <!-- Right: ¿Qué es Farmy?, Visión y Lo que Persigue -->
           <div class="lg:col-span-7 space-y-5">
-            <p class="text-xs font-bold uppercase tracking-widest text-farmy-teal">Esencia y Propósito · Farmy</p>
-            <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-farmy-ink leading-tight">
-              Así recuperamos la verdadera esencia de la farmacia
-            </h2>
-            <p class="text-sm sm:text-base text-farmy-secondary leading-relaxed max-w-2xl">
-              <strong class="text-farmy-ink">Farmy</strong> conecta la cercanía humana del mostrador con la simplicidad digital para cuidar el bolsillo y la salud de cada familia en nuestras <strong class="text-farmy-ink">9 sucursales</strong>.
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <p class="text-xs font-bold uppercase tracking-widest text-farmy-teal">¿Qué es Farmy? · Visión y Propósito</p>
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">Horizonte 2026–2027</span>
+              </div>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-farmy-ink leading-tight">
+                Más que una farmacia, cuidamos tu bolsillo y tu salud
+                <span class="block mt-1 text-xl sm:text-2xl font-black tracking-wide text-farmy-teal">PLANIFICAR = AHORRAR</span>
+              </h2>
+            </div>
+
+            <p class="text-sm sm:text-base text-farmy-secondary leading-relaxed">
+              <strong class="text-farmy-teal font-semibold">Farmy (farmyapp.com)</strong> es nuestra solución digital y red de acompañamiento creada para <strong class="text-farmy-ink font-semibold">recuperar la antigua esencia de lo que debe ser una farmacia</strong>: un trato cálido, preocupación genuina y asistencia profesional, uniendo la cercanía de nuestras <strong class="text-farmy-ink font-semibold">9 sucursales</strong> con herramientas simples para el día a día de cada familia.
             </p>
 
+            <!-- Visión Corporativa Box -->
+            <div class="p-4 sm:p-5 rounded-2xl bg-white border border-farmy-subtle shadow-sm space-y-2">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-farmy-teal">Visión Corporativa · Lo que Perseguimos</div>
+              <p class="text-xs sm:text-sm text-farmy-secondary leading-relaxed">
+                Ser la plataforma farmacéutica de referencia en Venezuela para el <strong class="text-farmy-ink">control anticipado de tratamientos y ahorro planificado</strong>, convirtiendo cada visita de mostrador en una relación de cuidado continuo que eleve las ventas de nuestras 9 tiendas y fidelice a cada paciente.
+              </p>
+            </div>
+
+            <!-- 3 Core Pillars of What Farmy Pursues -->
             <div class="space-y-2.5 text-xs sm:text-sm">
               <div class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-farmy-subtle">
                 <span class="w-6 h-6 rounded-md bg-farmy-yellow text-farmy-ink font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
@@ -235,51 +286,19 @@
               <div class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-farmy-subtle">
                 <span class="w-6 h-6 rounded-md bg-farmy-teal text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
                 <div>
-                  <strong class="text-farmy-ink">Preocupación genuina y anticipada:</strong>
-                  <span class="text-farmy-secondary"> Botiquín, Círculo Familiar y Aviso por WhatsApp 4 días antes de la última pastilla.</span>
+                  <strong class="text-farmy-ink">Control anticipado y cercanía humana:</strong>
+                  <span class="text-farmy-secondary"> Botiquín, Círculo Familiar, Código Farmy en caja y Aviso por WhatsApp 4 días antes de la última pastilla.</span>
                 </div>
               </div>
               <div class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-farmy-subtle">
                 <span class="w-6 h-6 rounded-md bg-farmy-dark text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
                 <div>
-                  <strong class="text-farmy-ink">Respaldo físico en 9 sedes:</strong>
-                  <span class="text-farmy-secondary"> 6 Gmaxpharma (Forum) + Farma CVS (CCCT), Farmacia Muñoz y Farmacia Cotidiana.</span>
+                  <strong class="text-farmy-ink">Respaldo físico en 9 sucursales:</strong>
+                  <span class="text-farmy-secondary"> 6 Gmaxpharma (Forum SuperMayorista) + Farma CVS (CCCT), Farmacia Muñoz y Farmacia Cotidiana.</span>
                 </div>
               </div>
             </div>
-
-            <div class="flex flex-wrap items-center gap-2.5 pt-1 no-print">
-              <a href="#/marketing/plan-de-accion" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-farmy-teal text-white text-xs sm:text-sm font-semibold shadow-sm whitespace-nowrap">
-                Ver cómo lo ejecutamos (Plan de Acción) →
-              </a>
-            </div>
           </div>
-
-          <!-- Corporate Vision Card (Swapped into Section 2) -->
-          <aside class="lg:col-span-5 bg-white rounded-2xl border border-farmy-subtle p-6 shadow-sm space-y-4">
-            <div class="flex items-center justify-between border-b border-farmy-subtle pb-3">
-              <div>
-                <h2 class="text-sm font-bold text-farmy-ink">Visión Corporativa de Farmy</h2>
-                <p class="text-xs text-farmy-muted">El norte que alinea a todos los departamentos</p>
-              </div>
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">Horizonte 2026–2027</span>
-            </div>
-
-            <div class="space-y-3 text-xs sm:text-sm leading-relaxed">
-              <div class="p-3.5 rounded-xl bg-farmy-canvas border border-farmy-subtle">
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-farmy-teal mb-1">Visión</div>
-                <p class="text-farmy-secondary">Ser la plataforma farmacéutica de referencia en Venezuela para el <strong class="text-farmy-ink">control anticipado de tratamientos y ahorro planificado</strong>, convirtiendo cada visita de mostrador en una relación de cuidado continuo.</p>
-              </div>
-              <div class="p-3.5 rounded-xl bg-farmy-canvas border border-farmy-subtle">
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-farmy-teal mb-1">Misión Operativa</div>
-                <p class="text-farmy-secondary">Unir la cercanía física de nuestras <strong class="text-farmy-ink">6 sedes Gmaxpharma (Forum)</strong> y <strong class="text-farmy-ink">3 farmacias independientes</strong> con herramientas simples (<strong class="text-farmy-ink">Botiquín, Círculo Familiar, WhatsApp -4 días, Código Farmy y Compra Planificada -20%</strong>).</p>
-              </div>
-              <div class="p-3.5 rounded-xl bg-farmy-tint/80 border border-farmy-subtle">
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-farmy-ink mb-1">Evolución del Portal</div>
-                <p class="text-farmy-secondary">Este portal centraliza hoy los planes por departamento y está diseñado para conectarse a una <strong class="text-farmy-ink">base de datos con usuarios, roles y privilegios</strong> por departamento y por sucursal.</p>
-              </div>
-            </div>
-          </aside>
         </div>
       </div>
     </section>
@@ -5468,6 +5487,299 @@
     renderInfraCamaras();
     renderInfraServidor();
     renderInfraErp();
+
+    // ---------- HOME HERO: ANIMACIÓN OFICIAL DEL LOGO FARMY LAB ----------
+    (function initHomeFarmyLabAnimation() {
+      const canvas = document.getElementById('home-farmy-lab-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const btnReplay = document.getElementById('home-anim-replay');
+      const btnTheme = document.getElementById('home-anim-theme');
+      const homeView = document.getElementById('view-home');
+
+      const LOGO_W = 808;
+      const LOGO_H = 213;
+      const LAYERS = {
+        flask: { x: 8, y: 8, w: 177, h: 198, src: 'assets/logo_layers/flask.png' },
+        drop:  { x: 78, y: 125, w: 34, h: 47, src: 'assets/logo_layers/drop.png' },
+        f:     { x: 214, y: 50, w: 58, h: 112, src: 'assets/logo_layers/f.png' },
+        a:     { x: 273, y: 78, w: 74, h: 86, src: 'assets/logo_layers/a.png' },
+        r:     { x: 359, y: 80, w: 48, h: 82, src: 'assets/logo_layers/r.png' },
+        m:     { x: 413, y: 79, w: 118, h: 84, src: 'assets/logo_layers/m.png' },
+        y:     { x: 535, y: 80, w: 83, h: 114, src: 'assets/logo_layers/y.png' },
+        lab:   { x: 628, y: 79, w: 173, h: 85, src: 'assets/logo_layers/lab.png' }
+      };
+
+      const BUBBLES = [
+        { bx: 86, phase: 0.00, r: 4.8, dur: 1.55, gold: false },
+        { bx: 108, phase: 0.42, r: 3.6, dur: 1.35, gold: true },
+        { bx: 95, phase: 0.85, r: 5.4, dur: 1.75, gold: true },
+        { bx: 118, phase: 1.22, r: 3.2, dur: 1.45, gold: false },
+        { bx: 78, phase: 0.64, r: 2.9, dur: 1.60, gold: false },
+        { bx: 102, phase: 1.50, r: 4.1, dur: 1.40, gold: false }
+      ];
+
+      const imgs = {};
+      let loadedCount = 0;
+      let ready = false;
+      let darkStage = false;
+      let startTime = performance.now();
+
+      const clamp01 = v => Math.max(0, Math.min(1, v));
+      const easeOutCubic = t => { t = clamp01(t); return 1 - Math.pow(1 - t, 3); };
+      const easeOutBack = (t, s = 1.70158) => {
+        t = clamp01(t);
+        const c3 = s + 1;
+        return 1 + c3 * Math.pow(t - 1, 3) + s * Math.pow(t - 1, 2);
+      };
+
+      const keys = Object.keys(LAYERS);
+      keys.forEach(k => {
+        const im = new Image();
+        im.onload = () => {
+          imgs[k] = im;
+          loadedCount++;
+          if (loadedCount === keys.length) {
+            ready = true;
+            startTime = performance.now();
+          }
+        };
+        im.src = LAYERS[k].src;
+      });
+
+      function drawLayer(key, opts) {
+        const im = imgs[key];
+        if (!im) return;
+        const def = LAYERS[key];
+        const { scale = 1, dx = 0, dy = 0, rot = 0, alpha = 1, baseScale, offX, offY } = opts;
+        if (alpha <= 0.005 || scale <= 0.01) return;
+        const cx = offX + (def.x + def.w / 2) * baseScale + dx;
+        const cy = offY + (def.y + def.h / 2) * baseScale + dy;
+        const dw = def.w * baseScale * scale;
+        const dh = def.h * baseScale * scale;
+        ctx.save();
+        ctx.globalAlpha = clamp01(alpha);
+        ctx.translate(cx, cy);
+        if (rot) ctx.rotate(rot);
+        ctx.drawImage(im, -dw / 2, -dh / 2, dw, dh);
+        ctx.restore();
+      }
+
+      function tick(now) {
+        if (homeView && homeView.classList.contains('hidden')) {
+          requestAnimationFrame(tick);
+          return;
+        }
+        const W = canvas.width;
+        const H = canvas.height;
+        const t = (now - startTime) / 1000;
+
+        ctx.clearRect(0, 0, W, H);
+        if (darkStage) {
+          const bg = ctx.createRadialGradient(W * 0.24, H * 0.5, 20, W * 0.5, H * 0.5, W * 0.72);
+          bg.addColorStop(0, '#124656');
+          bg.addColorStop(1, '#09242E');
+          ctx.fillStyle = bg;
+        } else {
+          const bg = ctx.createRadialGradient(W * 0.22, H * 0.48, 20, W * 0.5, H * 0.5, W * 0.75);
+          bg.addColorStop(0, '#FFFFFF');
+          bg.addColorStop(0.55, '#F5F9FB');
+          bg.addColorStop(1, '#E8F3F7');
+          ctx.fillStyle = bg;
+        }
+        ctx.fillRect(0, 0, W, H);
+
+        // Lab dot matrix background
+        ctx.save();
+        ctx.fillStyle = darkStage ? 'rgba(140, 224, 238, 0.085)' : 'rgba(18, 118, 136, 0.065)';
+        for (let gx = 24; gx < W; gx += 32) {
+          for (let gy = 20; gy < H; gy += 32) {
+            ctx.beginPath();
+            ctx.arc(gx, gy, 1.35, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+        ctx.restore();
+
+        if (!ready) {
+          requestAnimationFrame(tick);
+          return;
+        }
+
+        const baseScale = 0.96;
+        const offX = (W - LOGO_W * baseScale) / 2;
+        const offY = (H - LOGO_H * baseScale) / 2 - 18;
+
+        // 1. Ambient solar glow inside flask
+        if (t > 0.30) {
+          const glowIn = clamp01((t - 0.30) / 0.55);
+          const glowPulse = 1 + 0.18 * Math.sin(t * 2.8);
+          const gx = offX + 95 * baseScale;
+          const gy = offY + 148 * baseScale;
+          const grad = ctx.createRadialGradient(gx, gy, 4, gx, gy, 92 * glowPulse);
+          grad.addColorStop(0, `rgba(246, 196, 1, ${0.42 * glowIn})`);
+          grad.addColorStop(0.45, `rgba(27, 149, 168, ${0.18 * glowIn})`);
+          grad.addColorStop(1, 'rgba(246, 196, 1, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(gx, gy, 96 * glowPulse, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 2. Ripple ring when golden drop lands
+        if (t > 0.52 && t < 1.35) {
+          const rt = clamp01((t - 0.52) / 0.80);
+          const rx = offX + 95 * baseScale;
+          const ry = offY + 150 * baseScale;
+          ctx.save();
+          ctx.strokeStyle = `rgba(246, 196, 1, ${(1 - rt) * 0.75})`;
+          ctx.lineWidth = 3 * (1 - rt * 0.6);
+          ctx.beginPath();
+          ctx.arc(rx, ry, 14 + easeOutCubic(rt) * 46, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 3. Effervescent rising lab bubbles
+        if (t > 0.35) {
+          const bubFade = clamp01((t - 0.35) / 0.45);
+          BUBBLES.forEach(b => {
+            const bt = (((t - 0.35) + b.phase) % b.dur) / b.dur;
+            const by = offY + (178 - bt * 124) * baseScale;
+            const bx = offX + (b.bx + Math.sin(bt * Math.PI * 2 + b.phase * 5) * 6.5) * baseScale;
+            const a = Math.sin(bt * Math.PI) * 0.72 * bubFade;
+            if (a > 0.02) {
+              ctx.save();
+              ctx.fillStyle = b.gold
+                ? `rgba(246, 196, 1, ${a})`
+                : (darkStage ? `rgba(140, 224, 238, ${a})` : `rgba(27, 149, 168, ${a})`);
+              ctx.beginPath();
+              ctx.arc(bx, by, b.r * (0.75 + 0.35 * Math.sin(bt * Math.PI)), 0, Math.PI * 2);
+              ctx.fill();
+              ctx.restore();
+            }
+          });
+        }
+
+        // 4. Flask + Medical Cross
+        const flaskEase = easeOutBack(t / 0.56, 1.55);
+        const idleTilt = t > 0.75 ? Math.sin((t - 0.75) * 1.9) * 0.022 : 0;
+        const introTilt = -0.16 * (1 - easeOutCubic(t / 0.62));
+        drawLayer('flask', {
+          scale: Math.max(0.05, flaskEase),
+          dy: (1 - easeOutCubic(t / 0.52)) * 22,
+          rot: introTilt + idleTilt,
+          alpha: clamp01(t / 0.22),
+          baseScale, offX, offY
+        });
+
+        // 5. Golden Drop falling into flask
+        if (t > 0.26) {
+          const dt = (t - 0.26) / 0.44;
+          const dropBob = t > 0.80 ? Math.sin((t - 0.80) * 3.2) * 2.8 : 0;
+          drawLayer('drop', {
+            scale: 0.45 + 0.55 * Math.min(1.12, easeOutBack(dt, 1.8)),
+            dy: (1 - easeOutCubic(dt)) * -64 + dropBob,
+            alpha: clamp01((t - 0.26) / 0.16),
+            baseScale, offX, offY
+          });
+        }
+
+        // 6. Staggered Letters: f-a-r-m-y
+        ['f', 'a', 'r', 'm', 'y'].forEach((ch, i) => {
+          const st = 0.42 + i * 0.085;
+          if (t > st) {
+            const lt = (t - st) / 0.44;
+            drawLayer(ch, {
+              scale: 0.76 + 0.24 * easeOutBack(lt, 1.4),
+              dy: (1 - easeOutCubic(lt)) * 26,
+              alpha: clamp01((t - st) / 0.18),
+              baseScale, offX, offY
+            });
+          }
+        });
+
+        // 7. LAB Pill + Periodic Shimmer Sweep
+        if (t > 0.88) {
+          const lt = (t - 0.88) / 0.48;
+          const labDx = (1 - easeOutCubic(lt)) * 24;
+          drawLayer('lab', {
+            scale: Math.max(0.1, easeOutBack(lt, 1.65)),
+            dx: labDx,
+            alpha: clamp01((t - 0.88) / 0.20),
+            baseScale, offX, offY
+          });
+
+          if (t > 1.45) {
+            const st = (t - 1.45) % 2.8;
+            if (st < 0.75) {
+              const sp = easeOutCubic(st / 0.75);
+              const def = LAYERS.lab;
+              const lx = offX + def.x * baseScale + labDx;
+              const ly = offY + def.y * baseScale;
+              const lw = def.w * baseScale;
+              const lh = def.h * baseScale;
+              ctx.save();
+              ctx.beginPath();
+              ctx.roundRect(lx + 2, ly + 2, lw - 4, lh - 4, lh / 2);
+              ctx.clip();
+              const sx = lx - 60 + sp * (lw + 120);
+              const sheen = ctx.createLinearGradient(sx - 28, ly, sx + 28, ly + lh);
+              sheen.addColorStop(0, 'rgba(255,255,255,0)');
+              sheen.addColorStop(0.5, 'rgba(255,255,255,0.38)');
+              sheen.addColorStop(1, 'rgba(255,255,255,0)');
+              ctx.fillStyle = sheen;
+              ctx.fillRect(lx, ly, lw, lh);
+              ctx.restore();
+            }
+          }
+        }
+
+        // 8. Brand Accent Bar + BY PHARMACREATIVE CORP
+        if (t > 1.22) {
+          const bt = easeOutCubic((t - 1.22) / 0.55);
+          const barW = 300 * bt;
+          const barY = offY + LOGO_H * baseScale + 22;
+          const barGrad = ctx.createLinearGradient(W / 2 - barW / 2, 0, W / 2 + barW / 2, 0);
+          barGrad.addColorStop(0, '#127688');
+          barGrad.addColorStop(0.65, '#1B95A8');
+          barGrad.addColorStop(1, '#F6C401');
+          ctx.fillStyle = barGrad;
+          ctx.beginPath();
+          ctx.roundRect(W / 2 - barW / 2, barY, Math.max(2, barW), 4, 2);
+          ctx.fill();
+
+          const tagA = clamp01((t - 1.42) / 0.45);
+          const tagY = barY + 28 + (1 - easeOutCubic((t - 1.42) / 0.45)) * 8;
+          ctx.save();
+          ctx.globalAlpha = tagA;
+          ctx.fillStyle = darkStage ? 'rgba(226, 244, 248, 0.92)' : '#3B5C69';
+          ctx.font = '700 16px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('B Y   P H A R M A C R E A T I V E   C O R P', W / 2, tagY);
+          ctx.restore();
+        }
+
+        requestAnimationFrame(tick);
+      }
+
+      const replay = () => { startTime = performance.now(); };
+      canvas.addEventListener('click', replay);
+      if (btnReplay) btnReplay.addEventListener('click', replay);
+      if (btnTheme) {
+        btnTheme.addEventListener('click', () => {
+          darkStage = !darkStage;
+          btnTheme.textContent = darkStage ? 'Fondo: Oscuro' : 'Fondo: Claro';
+        });
+      }
+      window.addEventListener('hashchange', () => {
+        const h = window.location.hash || '#/';
+        if (h === '#/' || h === '') replay();
+      });
+
+      requestAnimationFrame(tick);
+    })();
 
     // Initialize router after all data & widgets are rendered
     renderRoute();
