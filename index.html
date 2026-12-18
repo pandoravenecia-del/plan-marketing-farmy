@@ -198,7 +198,7 @@
               <a href="#/marketing/plan-de-accion" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-farmy-yellow text-farmy-ink text-sm font-bold hover:brightness-95 transition-all shadow-sm whitespace-nowrap">
                 Abrir Plan de Acción Q1
               </a>
-              <a href="#/tecnologia/base-datos" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-farmy-strong bg-white text-farmy-ink text-sm font-semibold hover:bg-[#EAF5F8] transition-colors whitespace-nowrap">
+              <a href="#/tecnologia/ciberseguridad" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full border border-farmy-strong bg-white text-farmy-ink text-sm font-semibold hover:bg-[#EAF5F8] transition-colors whitespace-nowrap">
                 Arquitectura BD &amp; Roles
               </a>
             </div>
@@ -338,18 +338,18 @@
           <div class="space-y-3.5">
             <div class="flex items-center justify-between gap-2">
               <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-dark text-white">02 · Tecnología</span>
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">En Estructuración</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-farmy-tint text-farmy-teal border border-farmy-strong">4 Áreas Activas</span>
             </div>
             <h3 class="text-xl font-bold text-farmy-ink">Departamento de Tecnología</h3>
             <p class="text-sm text-farmy-secondary leading-relaxed">
-              Lidera la evolución de <strong>farmyapp.com</strong>, integraciones con WhatsApp Business y la futura <strong>base de datos corporativa con control de acceso por privilegios</strong>.
+              Garantiza la continuidad operativa de las 9 sedes, la estabilidad de servidores y redes, el desarrollo de <strong>farmyapp.com</strong> y la protección de accesos y datos.
             </p>
             <div class="bg-farmy-canvas rounded-xl border border-farmy-subtle p-3.5 space-y-1.5 text-xs text-farmy-secondary">
               <div class="font-bold text-farmy-ink">Sub-secciones del departamento:</div>
-              <div>• <strong>Visión Tecnología</strong> (arquitectura y prioridades)</div>
-              <div>• <strong>Plataforma Farmy</strong> (Fix SEO, Botiquín, Código)</div>
-              <div>• <strong>Base de Datos &amp; Roles</strong> (Matriz de privilegios)</div>
-              <div>• <strong>Integraciones</strong> (WhatsApp Business, POS, KPIs)</div>
+              <div>• <strong>Soporte</strong> (Continuidad del usuario · tickets y PCs)</div>
+              <div>• <strong>Infraestructura</strong> (Estabilidad, redes y <em>backups</em>)</div>
+              <div>• <strong>Desarrollo</strong> (Integraciones, software y <strong>API Farmy</strong>)</div>
+              <div>• <strong>Ciberseguridad</strong> (Accesos, parches y roles BD)</div>
             </div>
           </div>
           <div class="pt-2 border-t border-farmy-subtle">
@@ -405,7 +405,7 @@
               El portal está estructurado de forma modular para conectar autenticación y permisos diferenciados (Dirección, Marketing, Tecnología, Administración y Encargados de cada una de las 9 sedes).
             </p>
           </div>
-          <a href="#/tecnologia/base-datos" class="self-start text-xs font-bold text-[#F6C401] hover:underline">Ver matriz de roles y permisos →</a>
+          <a href="#/tecnologia/ciberseguridad" class="self-start text-xs font-bold text-[#F6C401] hover:underline">Ver matriz de roles y ciberseguridad →</a>
         </div>
       </div>
     </section>
@@ -1469,136 +1469,380 @@
     <section class="bg-white border-b border-farmy-subtle">
       <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div class="max-w-3xl space-y-4">
-          <p class="text-xs font-bold uppercase tracking-widest text-farmy-teal">Departamento de Tecnología · Visión e Infraestructura</p>
+          <p class="text-xs font-bold uppercase tracking-widest text-farmy-teal">Departamento de Tecnología · Farmy Lab</p>
           <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-farmy-ink leading-tight">
-            Soporte técnico, evolución de farmyapp.com y futura plataforma de datos con privilegios
+            Soporte, infraestructura, desarrollo de producto y ciberseguridad para Farmy y las 9 sedes
           </h1>
           <p class="text-base text-farmy-secondary leading-relaxed">
-            Garantizar que la experiencia digital de <strong>Farmy</strong> sea rápida, segura y medible en las 9 sedes, mientras construimos la base de datos interna que dará acceso segmentado por departamento y sucursal.
+            Organizamos el área tecnológica en <strong>4 pilares operativos</strong> que garantizan continuidad diaria en cada farmacia, conectividad estable, evolución constante de <strong>farmyapp.com</strong> y resguardo integral de accesos y datos.
           </p>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-8">
-          <a href="#/tecnologia/plataforma" class="p-5 rounded-2xl bg-farmy-canvas border border-farmy-subtle hover:border-[#127688] transition-colors space-y-2">
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-farmy-tint text-farmy-teal">Prioridad S1</span>
-            <h3 class="text-base font-bold text-farmy-ink">Plataforma Farmy (farmyapp.com)</h3>
-            <p class="text-xs text-farmy-secondary leading-relaxed">Retiro de <code class="bg-white px-1 rounded">noindex, nofollow</code>, estabilidad de Código Farmy de caja, Botiquín, Círculo Familiar y Escáner.</p>
+        <!-- 4 Pillar Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-8">
+          <a href="#/tecnologia/soporte" class="group p-6 rounded-2xl bg-farmy-canvas border border-farmy-subtle hover:border-[#127688] hover:shadow-sm transition-all flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-farmy-tint text-farmy-teal">01 · Soporte</span>
+                <span class="text-xs font-semibold text-farmy-muted">Continuidad del usuario</span>
+              </div>
+              <h3 class="text-lg font-bold text-farmy-ink group-hover:text-farmy-teal transition-colors">Soporte Técnico</h3>
+              <p class="text-xs sm:text-sm text-farmy-secondary leading-relaxed">
+                Resolver tickets, formatear PCs, cambiar contraseñas y brindar soporte remoto a las 9 sucursales y al equipo de Farmy Lab.
+              </p>
+            </div>
+            <div class="text-xs font-bold text-farmy-teal">Abrir sección Soporte →</div>
           </a>
-          <a href="#/tecnologia/base-datos" class="p-5 rounded-2xl bg-farmy-canvas border border-farmy-subtle hover:border-[#127688] transition-colors space-y-2">
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">Hoja de Ruta</span>
-            <h3 class="text-base font-bold text-farmy-ink">Base de Datos &amp; Roles</h3>
-            <p class="text-xs text-farmy-secondary leading-relaxed">Diseño de usuarios, autenticación y matriz de privilegios para Dirección, Departamentos y Encargados de las 9 tiendas.</p>
+
+          <a href="#/tecnologia/infraestructura" class="group p-6 rounded-2xl bg-farmy-canvas border border-farmy-subtle hover:border-[#127688] hover:shadow-sm transition-all flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-farmy-tint text-farmy-teal">02 · Infraestructura</span>
+                <span class="text-xs font-semibold text-farmy-muted">Estabilidad y conectividad</span>
+              </div>
+              <h3 class="text-lg font-bold text-farmy-ink group-hover:text-farmy-teal transition-colors">Infraestructura &amp; Redes</h3>
+              <p class="text-xs sm:text-sm text-farmy-secondary leading-relaxed">
+                Monitorear servidores, gestionar redes e internet en las 9 tiendas y verificar <em>backups</em> periódicos para cero tiempos caídos.
+              </p>
+            </div>
+            <div class="text-xs font-bold text-farmy-teal">Abrir sección Infraestructura →</div>
           </a>
-          <a href="#/tecnologia/integraciones" class="p-5 rounded-2xl bg-farmy-canvas border border-farmy-subtle hover:border-[#127688] transition-colors space-y-2">
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-farmy-tint text-farmy-teal">Conectividad</span>
-            <h3 class="text-base font-bold text-farmy-ink">Integraciones &amp; WhatsApp</h3>
-            <p class="text-xs text-farmy-secondary leading-relaxed">WhatsApp Business (+58 412-970.8002), trazabilidad por sede de folletos QR, alertas -4 días y reportes en vivo.</p>
+
+          <a href="#/tecnologia/desarrollo" class="group p-6 rounded-2xl bg-farmy-canvas border border-farmy-subtle hover:border-[#127688] hover:shadow-sm transition-all flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">03 · Desarrollo</span>
+                <span class="text-xs font-semibold text-farmy-muted">Eficiencia y producto</span>
+              </div>
+              <h3 class="text-lg font-bold text-farmy-ink group-hover:text-farmy-teal transition-colors">Desarrollo &amp; Integraciones</h3>
+              <p class="text-xs sm:text-sm text-farmy-secondary leading-relaxed">
+                Programar integraciones (WhatsApp Business, POS, QR por sede), corregir errores de software y actualizar los sistemas de <strong>farmyapp.com</strong>.
+              </p>
+            </div>
+            <div class="text-xs font-bold text-farmy-teal">Abrir sección Desarrollo →</div>
           </a>
+
+          <a href="#/tecnologia/ciberseguridad" class="group p-6 rounded-2xl bg-farmy-canvas border border-farmy-subtle hover:border-[#127688] hover:shadow-sm transition-all flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-farmy-dark text-white">04 · Ciberseguridad</span>
+                <span class="text-xs font-semibold text-farmy-muted">Protección y cumplimiento</span>
+              </div>
+              <h3 class="text-lg font-bold text-farmy-ink group-hover:text-farmy-teal transition-colors">Ciberseguridad &amp; Accesos</h3>
+              <p class="text-xs sm:text-sm text-farmy-secondary leading-relaxed">
+                Controlar accesos (matriz de roles y privilegios BD), actualizar parches de seguridad y prevenir fugas de información clínica y operativa.
+              </p>
+            </div>
+            <div class="text-xs font-bold text-farmy-teal">Abrir sección Ciberseguridad →</div>
+          </a>
+        </div>
+
+        <!-- Operational Summary Table -->
+        <div class="mt-8 bg-white rounded-2xl border border-farmy-subtle shadow-sm overflow-hidden">
+          <div class="px-5 py-4 bg-farmy-dark text-white flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-[#F6C401]">Estructura Oficial</div>
+              <h2 class="text-sm sm:text-base font-bold">Mapa de Responsabilidades · Departamento de Tecnología</h2>
+            </div>
+            <span class="text-[11px] font-semibold text-slate-200">Cobertura: Farmy Lab + 9 Sucursales</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead class="bg-farmy-canvas border-b border-farmy-subtle text-xs font-bold uppercase tracking-wider text-farmy-muted">
+                <tr>
+                  <th class="py-3 px-5">Área</th>
+                  <th class="py-3 px-5">Enfoque Principal</th>
+                  <th class="py-3 px-5">Responsabilidades Clave</th>
+                  <th class="py-3 px-5 text-right">Módulo</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#EEF3F6] text-farmy-secondary">
+                <tr class="hover:bg-farmy-canvas/60 transition-colors">
+                  <td class="py-3.5 px-5 font-bold text-farmy-ink whitespace-nowrap">Soporte</td>
+                  <td class="py-3.5 px-5 font-medium text-farmy-ink">Continuidad del usuario</td>
+                  <td class="py-3.5 px-5">Resolver tickets, formatear PCs, cambiar contraseñas, soporte remoto.</td>
+                  <td class="py-3.5 px-5 text-right whitespace-nowrap"><a href="#/tecnologia/soporte" class="text-xs font-bold text-farmy-teal hover:underline">Entrar →</a></td>
+                </tr>
+                <tr class="hover:bg-farmy-canvas/60 transition-colors">
+                  <td class="py-3.5 px-5 font-bold text-farmy-ink whitespace-nowrap">Infraestructura</td>
+                  <td class="py-3.5 px-5 font-medium text-farmy-ink">Estabilidad y conectividad</td>
+                  <td class="py-3.5 px-5">Monitorear servidores, gestionar redes/internet, verificar <em>backups</em>.</td>
+                  <td class="py-3.5 px-5 text-right whitespace-nowrap"><a href="#/tecnologia/infraestructura" class="text-xs font-bold text-farmy-teal hover:underline">Entrar →</a></td>
+                </tr>
+                <tr class="hover:bg-farmy-canvas/60 transition-colors">
+                  <td class="py-3.5 px-5 font-bold text-farmy-ink whitespace-nowrap">Desarrollo</td>
+                  <td class="py-3.5 px-5 font-medium text-farmy-ink">Eficiencia y producto</td>
+                  <td class="py-3.5 px-5">Programar integraciones, corregir errores de software, actualizar sistemas.</td>
+                  <td class="py-3.5 px-5 text-right whitespace-nowrap"><a href="#/tecnologia/desarrollo" class="text-xs font-bold text-farmy-teal hover:underline">Entrar →</a></td>
+                </tr>
+                <tr class="hover:bg-farmy-canvas/60 transition-colors">
+                  <td class="py-3.5 px-5 font-bold text-farmy-ink whitespace-nowrap">Ciberseguridad</td>
+                  <td class="py-3.5 px-5 font-medium text-farmy-ink">Protección y cumplimiento</td>
+                  <td class="py-3.5 px-5">Controlar accesos, actualizar parches, prevenir fugas de información.</td>
+                  <td class="py-3.5 px-5 text-right whitespace-nowrap"><a href="#/tecnologia/ciberseguridad" class="text-xs font-bold text-farmy-teal hover:underline">Entrar →</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- VIEW: TECNOLOGÍA -> PLATAFORMA (#/tecnologia/plataforma) -->
-  <div id="view-tecnologia-plataforma" class="portal-view hidden">
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="bg-white rounded-2xl border border-farmy-subtle p-6 sm:p-8 shadow-sm space-y-5">
-        <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-tint text-farmy-teal">Tecnología · Plataforma Farmy</span>
-        <h1 class="text-2xl sm:text-3xl font-bold text-farmy-ink">Hoja de Ruta Técnica de farmyapp.com</h1>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
-          <div class="p-4 rounded-xl bg-farmy-yellow-soft/70 border border-farmy-yellow space-y-1.5">
-            <div class="font-bold text-farmy-ink">1. Fix SEO Inmediato (Semana 1)</div>
-            <p class="text-farmy-secondary">Retirar <code class="bg-white px-1 rounded">robots="noindex, nofollow"</code> de las rutas públicas de <strong>farmyapp.com</strong> para habilitar indexación orgánica en Google junto con las 9 fichas de Google Maps.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
-            <div class="font-bold text-farmy-ink">2. Trazabilidad de Código Farmy &amp; Folletos QR</div>
-            <p class="text-farmy-secondary">Asociar cada <strong>Código Farmy</strong> y QR impreso a su sucursal exacta (1 a 9) para automatizar el conteo de captaciones y el cálculo mensual de bonos al personal.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
-            <div class="font-bold text-farmy-ink">3. Optimización Botiquín &amp; Círculo Familiar</div>
-            <p class="text-farmy-secondary">Garantizar carga ultrarrápida en redes móviles venezolanas, privacidad de alertas en pantalla bloqueada y flujo sin fricción para Compra Planificada (-20%).</p>
-          </div>
-          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
-            <div class="font-bold text-farmy-ink">4. Analítica &amp; Eventos (Meta Pixel / GA4)</div>
-            <p class="text-farmy-secondary">Medir eventos de escaneo de caja, registros completados y pedidos programados para optimizar el ROAS de los 5 clústeres de Meta Ads.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </div>
-
-  <!-- VIEW: TECNOLOGÍA -> BASE DE DATOS & ROLES (#/tecnologia/base-datos) -->
-  <div id="view-tecnologia-bd" class="portal-view hidden">
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+  <!-- ===================================================================== -->
+  <!-- VIEW: TECNOLOGÍA -> SOPORTE (#/tecnologia/soporte)                    -->
+  <!-- ===================================================================== -->
+  <div id="view-tecnologia-soporte" class="portal-view hidden">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
       <div class="bg-white rounded-2xl border border-farmy-subtle p-6 sm:p-8 shadow-sm space-y-6">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-dark text-white">Tecnología · Arquitectura Futura</span>
-          <h1 class="text-2xl sm:text-3xl font-bold text-farmy-ink mt-2">Base de Datos y Matriz de Privilegios de Usuarios</h1>
-          <p class="text-sm text-farmy-secondary mt-1.5 max-w-3xl">
-            Base de diseño para la próxima fase del portal: conectar una base de datos real (ej. Supabase / PostgreSQL con autenticación y Row-Level Security) para que cada miembro del equipo vea y edite solo lo que corresponde a su rol y sucursal.
-          </p>
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div class="space-y-2 max-w-3xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-tint text-farmy-teal">Tecnología · Soporte</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">Enfoque: Continuidad del usuario</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-bold text-farmy-ink">Soporte Técnico &amp; Continuidad del Usuario</h1>
+            <p class="text-sm text-farmy-secondary leading-relaxed">
+              Asegura que cada cajero, farmacéutico, encargado de sucursal y colaborador de <strong>Farmy Lab</strong> tenga sus equipos, accesos y herramientas operativos sin interrupciones en mostrador ni en oficina.
+            </p>
+          </div>
         </div>
 
-        <div class="overflow-x-auto border border-farmy-subtle rounded-xl">
-          <table class="w-full text-left text-xs sm:text-sm border-collapse">
-            <thead class="bg-farmy-canvas border-b border-farmy-subtle text-xs font-bold uppercase tracking-wider text-farmy-muted">
-              <tr>
-                <th class="py-3 px-4">Rol de Usuario</th>
-                <th class="py-3 px-4">Alcance de Acceso</th>
-                <th class="py-3 px-4">Privilegios Previstos</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-[#EEF3F6] text-farmy-secondary">
-              <tr>
-                <td class="py-3 px-4 font-bold text-farmy-ink">Dirección General / Super Admin</td>
-                <td class="py-3 px-4">Todos los departamentos + 9 sedes</td>
-                <td class="py-3 px-4">Lectura total, aprobación de presupuestos, gestión de usuarios/roles y auditoría global de ROI.</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-bold text-farmy-teal">Dpto. de Marketing</td>
-                <td class="py-3 px-4">Módulo Marketing + métricas por sede</td>
-                <td class="py-3 px-4">Edición de Plan de Acción, copys, cronograma 12S, seguimiento de campañas Meta Ads y avance POP.</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-bold text-farmy-ink">Dpto. de Tecnología</td>
-                <td class="py-3 px-4">Módulo Tecnología + integraciones</td>
-                <td class="py-3 px-4">Gestión de plataforma, logs de API/WhatsApp, roles de base de datos y métricas técnicas.</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-bold text-[#9A7400]">Dpto. de Administración</td>
-                <td class="py-3 px-4">Módulo Administración + reportes ventas</td>
-                <td class="py-3 px-4">Control presupuestario, liquidación mensual de bonos por sede, márgenes y rebates de laboratorios.</td>
-              </tr>
-              <tr>
-                <td class="py-3 px-4 font-bold text-farmy-ink">Encargado de Sucursal (1–9)</td>
-                <td class="py-3 px-4">Solo vista de su propia sucursal</td>
-                <td class="py-3 px-4">Cargar avances diarios de captación WhatsApp/Código, reseñas Google Maps, POP y seguimiento de su meta de bono.</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="p-5 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-ink">1. Resolver tickets</div>
+            <p class="text-farmy-secondary leading-relaxed">Atención priorizada y registro de incidencias reportadas desde las 6 sedes Gmaxpharma (Forum), las 3 farmacias independientes y el equipo administrativo.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-ink">2. Formatear PCs y alistamiento de equipos</div>
+            <p class="text-farmy-secondary leading-relaxed">Mantenimiento preventivo, reinstalación limpia de estaciones de caja/POS, laptops corporativas, lectores de códigos QR e impresoras fiscales y térmicas.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-ink">3. Cambiar contraseñas y gestión de credenciales</div>
+            <p class="text-farmy-secondary leading-relaxed">Restablecimiento verificado de contraseñas de caja, correos institucionales, WhatsApp Business y futuras cuentas de acceso al portal Farmy Lab.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-ink">4. Soporte remoto</div>
+            <p class="text-farmy-secondary leading-relaxed">Asistencia inmediata a distancia para resolver fallas operativas en Caracas, Miranda y San Juan de los Morros reduciendo al mínimo el tiempo de espera del cliente.</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-xl bg-farmy-dark text-white">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-[#F6C401] mb-2">Niveles de Prioridad Operativa (SLA Interno)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-lg bg-white/10 border border-white/15">
+              <div class="font-bold text-[#F6C401]">P1 · Crítico (Caja / POS)</div>
+              <p class="text-slate-200 mt-1">Atención remota inmediata cuando una estación impide facturar o validar Código Farmy en mostrador.</p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-white/10 border border-white/15">
+              <div class="font-bold text-white">P2 · Alto (Periféricos / Accesos)</div>
+              <p class="text-slate-200 mt-1">Impresoras, escáneres QR, cambio de contraseñas urgentes o cuentas bloqueadas del personal de turno.</p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-white/10 border border-white/15">
+              <div class="font-bold text-white">P3 · Programado (Mantenimiento)</div>
+              <p class="text-slate-200 mt-1">Formateo planificado de PCs, limpieza de equipos, configuración de nuevos ingresos y mejoras de estación.</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </div>
 
-  <!-- VIEW: TECNOLOGÍA -> INTEGRACIONES (#/tecnologia/integraciones) -->
-  <div id="view-tecnologia-integraciones" class="portal-view hidden">
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="bg-white rounded-2xl border border-farmy-subtle p-6 sm:p-8 shadow-sm space-y-5">
-        <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-tint text-farmy-teal">Tecnología · Conectividad</span>
-        <h1 class="text-2xl sm:text-3xl font-bold text-farmy-ink">Integraciones Clave del Ecosistema</h1>
+  <!-- ===================================================================== -->
+  <!-- VIEW: TECNOLOGÍA -> INFRAESTRUCTURA (#/tecnologia/infraestructura)    -->
+  <!-- ===================================================================== -->
+  <div id="view-tecnologia-infraestructura" class="portal-view hidden">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+      <div class="bg-white rounded-2xl border border-farmy-subtle p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="space-y-2 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-tint text-farmy-teal">Tecnología · Infraestructura</span>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">Enfoque: Estabilidad y conectividad</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-farmy-ink">Infraestructura, Redes y Respaldo Operativo</h1>
+          <p class="text-sm text-farmy-secondary leading-relaxed">
+            Sostiene la disponibilidad continua de los servidores de <strong>Farmy</strong>, los enlaces de internet de las 9 sucursales y la verificación rigurosa de <em>backups</em> para blindar la operación diaria.
+          </p>
+        </div>
+
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
-          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
-            <div class="font-bold text-farmy-teal">WhatsApp Business</div>
-            <p class="text-farmy-secondary">Integración de etiquetas por sede, respuestas rápidas, alertas preventivas 4 días antes y flujo sin fricción hacia la API de Farmy.</p>
+          <div class="p-5 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-2">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-farmy-tint text-farmy-teal">Disponibilidad 24/7</span>
+            <div class="font-bold text-farmy-ink text-base">Monitorear servidores</div>
+            <p class="text-farmy-secondary leading-relaxed">Supervisión activa de tiempo en línea (<em>uptime</em>), consumo de recursos, certificados SSL y alertas tempranas para <strong>farmyapp.com</strong>, la API de Farmy y la futura base de datos corporativa.</p>
           </div>
-          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
-            <div class="font-bold text-farmy-teal">POS / Inventario de las 9 Sedes</div>
-            <p class="text-farmy-secondary">Sincronización de disponibilidad y precios BCV en vivo entre las 6 sedes Gmaxpharma (Forum) y las 3 farmacias independientes.</p>
+          <div class="p-5 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-2">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-farmy-tint text-farmy-teal">9 Sucursales</span>
+            <div class="font-bold text-farmy-ink text-base">Gestionar redes / internet</div>
+            <p class="text-farmy-secondary leading-relaxed">Administración de routers, enlaces principales y respaldo móvil (incluyendo líneas corporativas Digitel), segmentación de red para cajas/POS vs. oficina y estabilidad en Caracas, Miranda y Guárico.</p>
           </div>
-          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
-            <div class="font-bold text-farmy-teal">Dashboard Vivo de KPIs</div>
-            <p class="text-farmy-secondary">Alimentación automática del tablero de captaciones, reseñas Google Maps y ventas recurrentes cuando se active la base de datos.</p>
+          <div class="p-5 rounded-xl bg-farmy-yellow-soft/60 border border-farmy-yellow space-y-2">
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-white text-farmy-ink border border-farmy-yellow">Continuidad de Datos</span>
+            <div class="font-bold text-farmy-ink text-base">Verificar <em>backups</em></div>
+            <p class="text-farmy-secondary leading-relaxed">Auditoría programada de copias de seguridad automáticas (base de datos, inventarios, cierres y botiquines de clientes) con pruebas periódicas de restauración para garantizar recuperación real ante fallas.</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-xl bg-farmy-canvas border border-farmy-subtle">
+          <div class="text-xs font-bold uppercase tracking-wider text-farmy-teal mb-3">Checklist de Continuidad en Red (6 Gmaxpharma + 3 Independientes)</div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-farmy-secondary">
+            <div class="p-3.5 rounded-lg bg-white border border-farmy-subtle">
+              <div class="font-bold text-farmy-ink">Enlace Principal + Respaldo</div>
+              <p class="mt-1">Validar conmutación ante caídas de proveedor en las 6 tiendas Forum y las 3 farmacias independientes para no detener facturación ni WhatsApp.</p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-white border border-farmy-subtle">
+              <div class="font-bold text-farmy-ink">Salud de Servidores Cloud</div>
+              <p class="mt-1">Control de latencia desde redes móviles venezolanas para que <strong>farmyapp.com</strong> cargue rápido al escanear QR en mostrador.</p>
+            </div>
+            <div class="p-3.5 rounded-lg bg-white border border-farmy-subtle">
+              <div class="font-bold text-farmy-ink">Bitácora Semanal de Backups</div>
+              <p class="mt-1">Registro verificado de respaldos locales y en la nube (regla 3-2-1) con revisión de integridad cada semana.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW: TECNOLOGÍA -> DESARROLLO (#/tecnologia/desarrollo)              -->
+  <!-- ===================================================================== -->
+  <div id="view-tecnologia-desarrollo" class="portal-view hidden">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+      <div class="bg-white rounded-2xl border border-farmy-subtle p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="space-y-2 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">Tecnología · Desarrollo</span>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-farmy-tint text-farmy-teal">Enfoque: Eficiencia y producto</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-farmy-ink">Desarrollo de Producto, Integraciones y Evolución de farmyapp.com</h1>
+          <p class="text-sm text-farmy-secondary leading-relaxed">
+            Convierte las necesidades comerciales y operativas de <strong>Farmy</strong> y de las 9 farmacias en software confiable: programación de integraciones, corrección de errores y actualización continua de sistemas.
+          </p>
+        </div>
+
+        <!-- Core 3 Pillars from Uploaded Table -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-5 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-teal">1. Programar integraciones</div>
+            <p class="text-farmy-secondary leading-relaxed">Conectar <strong>WhatsApp Business (+58 412-970.8002)</strong>, inventario/POS de las 9 sedes, trazabilidad por sucursal de Código Farmy/QR y el futuro dashboard vivo de KPIs.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-farmy-yellow-soft/70 border border-farmy-yellow space-y-1.5">
+            <div class="font-bold text-farmy-ink">2. Corregir errores de software</div>
+            <p class="text-farmy-secondary leading-relaxed"><strong>Fix SEO inmediato (S1):</strong> retirar <code class="bg-white px-1 rounded">robots="noindex, nofollow"</code> en rutas públicas de <strong>farmyapp.com</strong>, y depurar incidencias en Botiquín, Círculo Familiar y Escáner.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-teal">3. Actualizar sistemas</div>
+            <p class="text-farmy-secondary leading-relaxed">Despliegue de nuevas versiones de la <strong>API de Farmy</strong> y de <strong>Farmy Lab</strong>, optimización en redes móviles venezolanas e implementación de eventos Meta Pixel / GA4.</p>
+          </div>
+        </div>
+
+        <!-- Detailed Technical Backlog Preserved -->
+        <div class="border-t border-farmy-subtle pt-5 space-y-3">
+          <h2 class="text-base font-bold text-farmy-ink">Hoja de Ruta Técnica Conectada al Plan de Marketing Q1</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+              <div class="font-bold text-farmy-ink">Trazabilidad de Código Farmy &amp; Folletos QR por Sucursal</div>
+              <p class="text-farmy-secondary">Asociar cada <strong>Código Farmy</strong> de caja y QR impreso a su sede exacta (1 a 9) para automatizar el conteo de captaciones y respaldar el pago mensual de bonos al personal.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+              <div class="font-bold text-farmy-ink">Integración WhatsApp Business &amp; Alertas -4 Días</div>
+              <p class="text-farmy-secondary">Etiquetas por sucursal, respuestas rápidas, recordatorios preventivos 4 días antes de culminar tratamiento y puente sin fricción hacia la API de Farmy.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+              <div class="font-bold text-farmy-ink">Sincronización POS / Precios BCV (9 Sedes)</div>
+              <p class="text-farmy-secondary">Conexión de disponibilidad y precios BCV en vivo entre las 6 sedes Gmaxpharma (Forum) y las 3 farmacias independientes para Compra Planificada (-20%).</p>
+            </div>
+            <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+              <div class="font-bold text-farmy-ink">Analítica, Meta Pixel / GA4 &amp; Tablero KPIs</div>
+              <p class="text-farmy-secondary">Medición de escaneos de caja, registros completados y pedidos recurrentes para optimizar el ROAS de los 5 clústeres de Meta Ads y nutrir los reportes de Dirección.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW: TECNOLOGÍA -> CIBERSEGURIDAD (#/tecnologia/ciberseguridad)      -->
+  <!-- ===================================================================== -->
+  <div id="view-tecnologia-ciberseguridad" class="portal-view hidden">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
+      <div class="bg-white rounded-2xl border border-farmy-subtle p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="space-y-2 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-dark text-white">Tecnología · Ciberseguridad</span>
+            <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">Enfoque: Protección y cumplimiento</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-farmy-ink">Ciberseguridad, Control de Accesos y Matriz de Privilegios</h1>
+          <p class="text-sm text-farmy-secondary leading-relaxed">
+            Resguarda la confidencialidad de los tratamientos de nuestros pacientes, controla quién accede a cada módulo de <strong>Farmy Lab</strong> y mantiene todos los equipos y servidores protegidos ante vulnerabilidades.
+          </p>
+        </div>
+
+        <!-- Core 3 Pillars from Uploaded Table -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-5 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-ink">1. Controlar accesos</div>
+            <p class="text-farmy-secondary leading-relaxed">Aplicación del principio de mínimo privilegio (RBAC + Row-Level Security), autenticación individual por colaborador y revocación inmediata de accesos ante rotación de personal.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-ink">2. Actualizar parches</div>
+            <p class="text-farmy-secondary leading-relaxed">Calendario controlado de parches de seguridad en servidores, sistemas operativos de cajas/PCs, routers de las 9 sedes y librerías de software de <strong>farmyapp.com</strong>.</p>
+          </div>
+          <div class="p-5 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-1.5">
+            <div class="font-bold text-farmy-ink">3. Prevenir fugas de información</div>
+            <p class="text-farmy-secondary leading-relaxed">Protección de datos sensibles de salud (récipes, Botiquín, Círculo Familiar), cifrado en tránsito/reposo, resguardo de cierres de caja y control de canales oficiales.</p>
+          </div>
+        </div>
+
+        <!-- Preserved Database & User Privileges Matrix -->
+        <div class="border-t border-farmy-subtle pt-6 space-y-4">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-tint text-farmy-teal">Arquitectura de Accesos · Próxima Fase BD</span>
+            <h2 class="text-xl font-bold text-farmy-ink mt-2">Base de Datos y Matriz de Privilegios de Usuarios</h2>
+            <p class="text-xs sm:text-sm text-farmy-secondary mt-1 max-w-3xl">
+              Base de diseño para conectar una base de datos real (ej. Supabase / PostgreSQL con autenticación y Row-Level Security) para que cada miembro del equipo vea y edite solo lo que corresponde a su rol y sucursal.
+            </p>
+          </div>
+
+          <div class="overflow-x-auto border border-farmy-subtle rounded-xl">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead class="bg-farmy-canvas border-b border-farmy-subtle text-xs font-bold uppercase tracking-wider text-farmy-muted">
+                <tr>
+                  <th class="py-3 px-4">Rol de Usuario</th>
+                  <th class="py-3 px-4">Alcance de Acceso</th>
+                  <th class="py-3 px-4">Privilegios Previstos</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#EEF3F6] text-farmy-secondary">
+                <tr>
+                  <td class="py-3 px-4 font-bold text-farmy-ink">Dirección General / Super Admin</td>
+                  <td class="py-3 px-4">Todos los departamentos + 9 sedes</td>
+                  <td class="py-3 px-4">Lectura total, aprobación de presupuestos, gestión de usuarios/roles y auditoría global de ROI.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold text-farmy-teal">Dpto. de Marketing</td>
+                  <td class="py-3 px-4">Módulo Marketing + métricas por sede</td>
+                  <td class="py-3 px-4">Edición de Plan de Acción, Pendientes, copys, cronograma 12S, campañas Meta Ads y avance POP.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold text-farmy-ink">Dpto. de Tecnología</td>
+                  <td class="py-3 px-4">Soporte, Infraestructura, Desarrollo y Ciberseguridad</td>
+                  <td class="py-3 px-4">Gestión de tickets, monitoreo de servidores/backups, despliegues de plataforma, control de accesos y parches.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold text-[#9A7400]">Dpto. de Administración</td>
+                  <td class="py-3 px-4">Módulo Administración + reportes ventas</td>
+                  <td class="py-3 px-4">Control presupuestario, liquidación mensual de bonos por sede, márgenes y rebates de laboratorios.</td>
+                </tr>
+                <tr>
+                  <td class="py-3 px-4 font-bold text-farmy-ink">Encargado de Sucursal (1–9)</td>
+                  <td class="py-3 px-4">Solo vista de su propia sucursal</td>
+                  <td class="py-3 px-4">Cargar avances diarios de captación WhatsApp/Código, reseñas Google Maps, POP y seguimiento de su meta de bono.</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -1759,12 +2003,13 @@
       },
       tecnologia: {
         badge: 'Dpto. Tecnología',
-        subtitle: 'Plataforma Farmy, BD & Roles',
+        subtitle: 'Soporte, Infraestructura, Desarrollo & Ciberseguridad',
         links: [
           { route: '#/tecnologia', label: 'Visión Tecnología' },
-          { route: '#/tecnologia/plataforma', label: 'Plataforma Farmy' },
-          { route: '#/tecnologia/base-datos', label: 'Base de Datos & Roles' },
-          { route: '#/tecnologia/integraciones', label: 'Integraciones' }
+          { route: '#/tecnologia/soporte', label: 'Soporte' },
+          { route: '#/tecnologia/infraestructura', label: 'Infraestructura' },
+          { route: '#/tecnologia/desarrollo', label: 'Desarrollo' },
+          { route: '#/tecnologia/ciberseguridad', label: 'Ciberseguridad' }
         ]
       },
       administracion: {
@@ -1787,13 +2032,20 @@
       '#/marketing/campanas': { view: 'view-marketing-campanas', dept: 'marketing' },
       '#/marketing/pop-sedes': { view: 'view-marketing-pop', dept: 'marketing' },
       '#/tecnologia': { view: 'view-tecnologia-home', dept: 'tecnologia' },
-      '#/tecnologia/plataforma': { view: 'view-tecnologia-plataforma', dept: 'tecnologia' },
-      '#/tecnologia/base-datos': { view: 'view-tecnologia-bd', dept: 'tecnologia' },
-      '#/tecnologia/integraciones': { view: 'view-tecnologia-integraciones', dept: 'tecnologia' },
+      '#/tecnologia/soporte': { view: 'view-tecnologia-soporte', dept: 'tecnologia' },
+      '#/tecnologia/infraestructura': { view: 'view-tecnologia-infraestructura', dept: 'tecnologia' },
+      '#/tecnologia/desarrollo': { view: 'view-tecnologia-desarrollo', dept: 'tecnologia' },
+      '#/tecnologia/ciberseguridad': { view: 'view-tecnologia-ciberseguridad', dept: 'tecnologia' },
       '#/administracion': { view: 'view-admin-home', dept: 'administracion' },
       '#/administracion/presupuesto': { view: 'view-admin-presupuesto', dept: 'administracion' },
       '#/administracion/bonos': { view: 'view-admin-bonos', dept: 'administracion' },
       '#/administracion/rentabilidad': { view: 'view-admin-rentabilidad', dept: 'administracion' }
+    };
+
+    const ROUTE_ALIASES = {
+      '#/tecnologia/plataforma': '#/tecnologia/desarrollo',
+      '#/tecnologia/integraciones': '#/tecnologia/desarrollo',
+      '#/tecnologia/base-datos': '#/tecnologia/ciberseguridad'
     };
 
     const subnavBar = document.getElementById('dept-subnav-bar');
@@ -1815,6 +2067,7 @@
 
     function renderRoute() {
       let hash = window.location.hash || '#/';
+      if (ROUTE_ALIASES[hash]) hash = ROUTE_ALIASES[hash];
       if (!ROUTES[hash]) hash = '#/';
       const cfg = ROUTES[hash];
 
