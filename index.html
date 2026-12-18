@@ -1947,56 +1947,599 @@
   <!-- VIEW: TECNOLOGÍA -> INFRAESTRUCTURA (#/tecnologia/infraestructura)    -->
   <!-- ===================================================================== -->
   <div id="view-tecnologia-infraestructura" class="portal-view hidden">
-    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-6">
-      <div class="bg-white rounded-2xl border border-farmy-subtle p-6 sm:p-8 shadow-sm space-y-6">
-        <div class="space-y-2 max-w-3xl">
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-tint text-farmy-teal">Tecnología · Infraestructura</span>
-            <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">Enfoque: Estabilidad y conectividad</span>
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-6">
+      <!-- Header + Global Infrastructure KPIs + 4-Section Switcher -->
+      <div class="bg-white rounded-2xl border border-farmy-subtle p-6 sm:p-7 shadow-sm space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
+          <div class="space-y-2 max-w-3xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-farmy-tint text-farmy-teal">Tecnología · Infraestructura</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-md bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">Enfoque: Estabilidad y conectividad</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-farmy-ink">Centro de Infraestructura · Inventario, Cámaras, Servidor y ERP</h1>
+            <p class="text-sm text-farmy-secondary leading-relaxed">
+              Control operativo centralizado de activos tecnológicos con evidencia fotográfica, monitoreo CCTV en las 9 sedes, salud de servidores/backups y gobierno del sistema ERP (guardado automático en tu navegador).
+            </p>
           </div>
-          <h1 class="text-2xl sm:text-3xl font-bold text-farmy-ink">Infraestructura, Redes y Respaldo Operativo</h1>
-          <p class="text-sm text-farmy-secondary leading-relaxed">
-            Sostiene la disponibilidad continua de los servidores de <strong>Farmy</strong>, los enlaces de internet de las 9 sucursales y la verificación rigurosa de <em>backups</em> para blindar la operación diaria.
-          </p>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm">
-          <div class="p-5 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-2">
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-farmy-tint text-farmy-teal">Disponibilidad 24/7</span>
-            <div class="font-bold text-farmy-ink text-base">Monitorear servidores</div>
-            <p class="text-farmy-secondary leading-relaxed">Supervisión activa de tiempo en línea (<em>uptime</em>), consumo de recursos, certificados SSL y alertas tempranas para <strong>farmyapp.com</strong>, la API de Farmy y la futura base de datos corporativa.</p>
-          </div>
-          <div class="p-5 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-2">
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-farmy-tint text-farmy-teal">9 Sucursales</span>
-            <div class="font-bold text-farmy-ink text-base">Gestionar redes / internet</div>
-            <p class="text-farmy-secondary leading-relaxed">Administración de routers, enlaces principales y respaldo móvil (incluyendo líneas corporativas Digitel), segmentación de red para cajas/POS vs. oficina y estabilidad en Caracas, Miranda y Guárico.</p>
-          </div>
-          <div class="p-5 rounded-xl bg-farmy-yellow-soft/60 border border-farmy-yellow space-y-2">
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-white text-farmy-ink border border-farmy-yellow">Continuidad de Datos</span>
-            <div class="font-bold text-farmy-ink text-base">Verificar <em>backups</em></div>
-            <p class="text-farmy-secondary leading-relaxed">Auditoría programada de copias de seguridad automáticas (base de datos, inventarios, cierres y botiquines de clientes) con pruebas periódicas de restauración para garantizar recuperación real ante fallas.</p>
+          <div class="no-print shrink-0">
+            <button id="inf-btn-reset-all" type="button" class="text-xs font-semibold text-farmy-muted hover:text-farmy-ink underline cursor-pointer">Restaurar datos base</button>
           </div>
         </div>
 
-        <div class="p-5 rounded-xl bg-farmy-canvas border border-farmy-subtle">
-          <div class="text-xs font-bold uppercase tracking-wider text-farmy-teal mb-3">Checklist de Continuidad en Red (6 Gmaxpharma + 3 Independientes)</div>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-farmy-secondary">
-            <div class="p-3.5 rounded-lg bg-white border border-farmy-subtle">
-              <div class="font-bold text-farmy-ink">Enlace Principal + Respaldo</div>
-              <p class="mt-1">Validar conmutación ante caídas de proveedor en las 6 tiendas Forum y las 3 farmacias independientes para no detener facturación ni WhatsApp.</p>
+        <!-- Global KPIs across the 4 sections -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-farmy-teal">1. Inventario</div>
+            <div id="inf-kpi-inv" class="text-xl font-extrabold text-farmy-ink tabular-nums mt-0.5">0 activos</div>
+            <div id="inf-kpi-inv-sub" class="text-[11px] text-farmy-secondary mt-0.5">0 inactivos · 0 mant.</div>
+          </div>
+          <div class="p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-farmy-teal">2. Cámaras CCTV</div>
+            <div id="inf-kpi-cam" class="text-xl font-extrabold text-farmy-ink tabular-nums mt-0.5">0 / 10 sedes</div>
+            <div id="inf-kpi-cam-sub" class="text-[11px] text-farmy-secondary mt-0.5">0 cámaras activas</div>
+          </div>
+          <div class="p-4 rounded-xl bg-farmy-dark text-white">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#F6C401]">3. Servidor &amp; Backups</div>
+            <div id="inf-kpi-srv" class="text-xl font-extrabold text-white tabular-nums mt-0.5">0 operativos</div>
+            <div id="inf-kpi-srv-sub" class="text-[11px] text-slate-200 mt-0.5">0 sistemas alojados</div>
+          </div>
+          <div class="p-4 rounded-xl bg-farmy-yellow-soft/60 border border-farmy-yellow">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-[#9A7400]">4. Sistema ERP</div>
+            <div id="inf-kpi-erp" class="text-xl font-extrabold text-farmy-ink tabular-nums mt-0.5">0 sedes activas</div>
+            <div id="inf-kpi-erp-sub" class="text-[11px] text-farmy-secondary mt-0.5">Licencia: —</div>
+          </div>
+        </div>
+
+        <!-- 4-Section Navigation Tabs -->
+        <div id="inf-tab-bar" class="no-print flex flex-wrap gap-2 pt-2 border-t border-farmy-subtle">
+          <button type="button" data-inf-tab="inventario" class="inf-tab-btn filter-active px-4 py-2 rounded-full border text-xs font-bold transition-all cursor-pointer whitespace-nowrap">1. Inventario de Equipos</button>
+          <button type="button" data-inf-tab="camaras" class="inf-tab-btn filter-inactive px-4 py-2 rounded-full border text-xs font-bold transition-all cursor-pointer whitespace-nowrap">2. Sistema de Cámaras</button>
+          <button type="button" data-inf-tab="servidor" class="inf-tab-btn filter-inactive px-4 py-2 rounded-full border text-xs font-bold transition-all cursor-pointer whitespace-nowrap">3. Servidor y Respaldos</button>
+          <button type="button" data-inf-tab="erp" class="inf-tab-btn filter-inactive px-4 py-2 rounded-full border text-xs font-bold transition-all cursor-pointer whitespace-nowrap">4. ERP Corporativo</button>
+        </div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- SUB-SECCIÓN 1: INVENTARIO DE EQUIPOS CON FOTOS Y CARACTERÍSTICAS -->
+      <!-- =============================================================== -->
+      <div id="inf-panel-inventario" class="inf-panel space-y-5">
+        <div class="bg-white rounded-2xl border border-farmy-subtle p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-farmy-ink">Catálogo de Inventario por Oficina y Sucursal</h2>
+              <p class="text-xs text-farmy-secondary">Control de equipos activos, inactivos y en mantenimiento con documentación fotográfica y ficha técnica.</p>
             </div>
-            <div class="p-3.5 rounded-lg bg-white border border-farmy-subtle">
-              <div class="font-bold text-farmy-ink">Salud de Servidores Cloud</div>
-              <p class="mt-1">Control de latencia desde redes móviles venezolanas para que <strong>farmyapp.com</strong> cargue rápido al escanear QR en mostrador.</p>
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <button id="inf-inv-btn-toggle-form" type="button" class="px-4 py-2 rounded-full bg-farmy-teal text-white text-xs font-bold hover:brightness-95 transition-all cursor-pointer whitespace-nowrap">+ Registrar Equipo</button>
+              <button id="inf-inv-btn-csv" type="button" class="px-3.5 py-2 rounded-full border border-farmy-strong bg-white text-farmy-ink text-xs font-bold hover:bg-[#EAF5F8] transition-colors cursor-pointer whitespace-nowrap">Exportar CSV</button>
             </div>
-            <div class="p-3.5 rounded-lg bg-white border border-farmy-subtle">
-              <div class="font-bold text-farmy-ink">Bitácora Semanal de Backups</div>
-              <p class="mt-1">Registro verificado de respaldos locales y en la nube (regla 3-2-1) con revisión de integridad cada semana.</p>
+          </div>
+
+          <!-- Inventory Filters -->
+          <div class="no-print flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between pt-2 border-t border-farmy-subtle">
+            <div id="inf-inv-status-filters" class="flex flex-wrap gap-1.5">
+              <button type="button" data-status="all" class="inf-inv-st-btn filter-active px-3 py-1 rounded-full border text-xs font-bold cursor-pointer">Todos</button>
+              <button type="button" data-status="Activo" class="inf-inv-st-btn filter-inactive px-3 py-1 rounded-full border text-xs font-bold cursor-pointer">Activos</button>
+              <button type="button" data-status="Inactivo" class="inf-inv-st-btn filter-inactive px-3 py-1 rounded-full border text-xs font-bold cursor-pointer">Inactivos</button>
+              <button type="button" data-status="Mantenimiento" class="inf-inv-st-btn filter-inactive px-3 py-1 rounded-full border text-xs font-bold cursor-pointer">En Mantenimiento</button>
             </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <select id="inf-inv-filter-loc" aria-label="Filtrar por ubicación" class="px-3 py-1.5 rounded-lg border border-farmy-strong bg-white text-xs text-farmy-ink focus:outline-none focus:border-[#127688]">
+                <option value="all">Todas las oficinas y sedes</option>
+                <optgroup label="Oficinas Corporativas Farmy">
+                  <option value="Oficina Farmy · Dirección / Admin">Oficina · Dirección / Admin</option>
+                  <option value="Oficina Farmy · Marketing">Oficina · Marketing</option>
+                  <option value="Oficina Farmy · Tecnología / Lab">Oficina · Tecnología / Lab</option>
+                </optgroup>
+                <optgroup label="Sedes Gmaxpharma (Forum)">
+                  <option value="Gmaxpharma Plaza Venezuela">Plaza Venezuela</option>
+                  <option value="Gmaxpharma Los Próceres (IPSFA)">Los Próceres (IPSFA)</option>
+                  <option value="Gmaxpharma El Paraíso">El Paraíso</option>
+                  <option value="Gmaxpharma Charallave">Charallave</option>
+                  <option value="Gmaxpharma Guatire">Guatire</option>
+                  <option value="Gmaxpharma La Cascada">La Cascada</option>
+                </optgroup>
+                <optgroup label="Farmacias Independientes">
+                  <option value="Farma CVS (CCCT)">Farma CVS (CCCT)</option>
+                  <option value="Farmacia Muñoz (Capitolio)">Farmacia Muñoz</option>
+                  <option value="Farmacia Cotidiana (SJM)">Farmacia Cotidiana (SJM)</option>
+                </optgroup>
+              </select>
+              <select id="inf-inv-filter-type" aria-label="Filtrar por tipo de equipo" class="px-3 py-1.5 rounded-lg border border-farmy-strong bg-white text-xs text-farmy-ink focus:outline-none focus:border-[#127688]">
+                <option value="all">Todos los tipos</option>
+                <option value="PC / Caja POS">PC / Caja POS</option>
+                <option value="Laptop">Laptop</option>
+                <option value="Impresora Fiscal / Térmica">Impresora Fiscal / Térmica</option>
+                <option value="Lector QR / Código">Lector QR / Código</option>
+                <option value="Router / Switch / Red">Router / Switch / Red</option>
+                <option value="UPS / Respaldo Eléctrico">UPS / Respaldo Eléctrico</option>
+                <option value="Teléfono Corporativo">Teléfono Corporativo</option>
+              </select>
+              <input id="inf-inv-search" type="search" placeholder="Buscar equipo, serial o sede..." class="px-3 py-1.5 rounded-lg border border-farmy-strong bg-white text-xs text-farmy-ink placeholder:text-slate-400 focus:outline-none focus:border-[#127688]" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Add / Edit Equipment Form -->
+        <div id="inf-inv-form-wrap" class="hidden bg-white rounded-2xl border-2 border-[#127688] p-6 shadow-md space-y-4 no-print">
+          <div class="flex items-center justify-between gap-2 border-b border-farmy-subtle pb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-farmy-teal">Ficha de Activo Tecnológico</span>
+              <h3 id="inf-inv-form-title" class="text-base font-bold text-farmy-ink">Registrar Nuevo Equipo</h3>
+            </div>
+            <button id="inf-inv-btn-close-form" type="button" class="text-xs font-semibold text-farmy-muted hover:text-farmy-ink px-2.5 py-1 rounded-lg border border-farmy-subtle cursor-pointer">Cerrar ✕</button>
+          </div>
+
+          <form id="inf-inv-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 text-xs sm:text-sm">
+            <input type="hidden" id="inf-inv-edit-id" value="" />
+            <div class="md:col-span-4 space-y-1">
+              <label for="inf-inv-loc" class="block text-xs font-bold text-farmy-ink">Oficina / Sucursal *</label>
+              <select id="inf-inv-loc" required class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink focus:outline-none focus:border-[#127688]">
+                <optgroup label="Oficinas Corporativas Farmy">
+                  <option value="Oficina Farmy · Dirección / Admin">Oficina Farmy · Dirección / Admin</option>
+                  <option value="Oficina Farmy · Marketing">Oficina Farmy · Marketing</option>
+                  <option value="Oficina Farmy · Tecnología / Lab">Oficina Farmy · Tecnología / Lab</option>
+                </optgroup>
+                <optgroup label="Sedes Gmaxpharma (Forum)">
+                  <option value="Gmaxpharma Plaza Venezuela">Gmaxpharma Plaza Venezuela</option>
+                  <option value="Gmaxpharma Los Próceres (IPSFA)">Gmaxpharma Los Próceres (IPSFA)</option>
+                  <option value="Gmaxpharma El Paraíso">Gmaxpharma El Paraíso</option>
+                  <option value="Gmaxpharma Charallave">Gmaxpharma Charallave</option>
+                  <option value="Gmaxpharma Guatire">Gmaxpharma Guatire</option>
+                  <option value="Gmaxpharma La Cascada">Gmaxpharma La Cascada</option>
+                </optgroup>
+                <optgroup label="Farmacias Independientes">
+                  <option value="Farma CVS (CCCT)">Farma CVS (CCCT)</option>
+                  <option value="Farmacia Muñoz (Capitolio)">Farmacia Muñoz (Capitolio)</option>
+                  <option value="Farmacia Cotidiana (SJM)">Farmacia Cotidiana (SJM)</option>
+                </optgroup>
+              </select>
+            </div>
+            <div class="md:col-span-4 space-y-1">
+              <label for="inf-inv-type" class="block text-xs font-bold text-farmy-ink">Tipo de Equipo *</label>
+              <select id="inf-inv-type" required class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink focus:outline-none focus:border-[#127688]">
+                <option value="PC / Caja POS">PC / Caja POS</option>
+                <option value="Laptop">Laptop</option>
+                <option value="Impresora Fiscal / Térmica">Impresora Fiscal / Térmica</option>
+                <option value="Lector QR / Código">Lector QR / Código</option>
+                <option value="Router / Switch / Red">Router / Switch / Red</option>
+                <option value="UPS / Respaldo Eléctrico">UPS / Respaldo Eléctrico</option>
+                <option value="Teléfono Corporativo">Teléfono Corporativo</option>
+              </select>
+            </div>
+            <div class="md:col-span-4 space-y-1">
+              <label for="inf-inv-status" class="block text-xs font-bold text-farmy-ink">Estatus Operativo *</label>
+              <select id="inf-inv-status" required class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink focus:outline-none focus:border-[#127688]">
+                <option value="Activo">Activo (Operativo)</option>
+                <option value="Inactivo">Inactivo (En resguardo / Baja)</option>
+                <option value="Mantenimiento">En Mantenimiento / Revisión</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-5 space-y-1">
+              <label for="inf-inv-name" class="block text-xs font-bold text-farmy-ink">Nombre / Marca y Modelo *</label>
+              <input id="inf-inv-name" type="text" required placeholder="Ej. Dell OptiPlex 3080 · Estación Caja 1" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink focus:outline-none focus:border-[#127688]" />
+            </div>
+            <div class="md:col-span-3 space-y-1">
+              <label for="inf-inv-serial" class="block text-xs font-bold text-farmy-ink">Serial / Etiqueta</label>
+              <input id="inf-inv-serial" type="text" placeholder="Ej. SN-88412-PV" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink focus:outline-none focus:border-[#127688]" />
+            </div>
+            <div class="md:col-span-4 space-y-1">
+              <label for="inf-inv-owner" class="block text-xs font-bold text-farmy-ink">Responsable / Puesto</label>
+              <input id="inf-inv-owner" type="text" placeholder="Ej. Caja 1 / Regente / Diseño" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink focus:outline-none focus:border-[#127688]" />
+            </div>
+
+            <div class="md:col-span-7 space-y-1">
+              <label for="inf-inv-specs" class="block text-xs font-bold text-farmy-ink">Características Técnicas *</label>
+              <textarea id="inf-inv-specs" rows="2" required placeholder="Ej. Intel Core i5 10ma Gen · 8 GB RAM · SSD 256 GB · Windows 10 Pro · Monitor 22''" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink focus:outline-none focus:border-[#127688]"></textarea>
+            </div>
+            <div class="md:col-span-5 space-y-1">
+              <label for="inf-inv-notes" class="block text-xs font-bold text-farmy-ink">Observaciones / Estado Físico</label>
+              <textarea id="inf-inv-notes" rows="2" placeholder="Ej. Recién formateado, conectado a UPS 1000VA, requiere limpieza semestral..." class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink focus:outline-none focus:border-[#127688]"></textarea>
+            </div>
+
+            <!-- Photo Documentation Upload -->
+            <div class="md:col-span-12 p-4 rounded-xl bg-farmy-canvas border border-farmy-subtle space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-bold text-farmy-ink">Documentación Fotográfica del Equipo</div>
+                  <div class="text-[11px] text-farmy-muted">Sube una foto desde tu dispositivo (se optimiza automáticamente) o pega un enlace de imagen.</div>
+                </div>
+                <button id="inf-inv-photo-clear" type="button" class="hidden text-[11px] font-bold text-red-600 hover:underline cursor-pointer">Quitar foto</button>
+              </div>
+              <div class="flex flex-col sm:flex-row items-start sm:items-center gap-3">
+                <input id="inf-inv-photo-file" type="file" accept="image/*" class="text-xs text-farmy-secondary file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-bold file:bg-farmy-teal file:text-white hover:file:brightness-95 cursor-pointer" />
+                <input id="inf-inv-photo-url" type="url" placeholder="O pega URL de foto (opcional)..." class="flex-1 w-full px-3 py-1.5 rounded-lg border border-farmy-strong bg-white text-xs text-farmy-ink focus:outline-none focus:border-[#127688]" />
+              </div>
+              <div id="inf-inv-photo-preview-wrap" class="hidden">
+                <img id="inf-inv-photo-preview" src="" alt="Vista previa del equipo" class="h-28 w-auto rounded-lg border border-farmy-strong object-cover shadow-sm" />
+              </div>
+            </div>
+
+            <div class="md:col-span-12 flex justify-end gap-2">
+              <button id="inf-inv-btn-cancel" type="button" class="px-4 py-2 rounded-full border border-farmy-strong text-xs font-bold text-farmy-ink hover:bg-farmy-canvas cursor-pointer">Cancelar</button>
+              <button type="submit" class="px-5 py-2 rounded-full bg-farmy-teal text-white text-xs font-bold hover:brightness-95 cursor-pointer">Guardar en Inventario</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Equipment Grid -->
+        <div id="inf-inv-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        <div id="inf-inv-empty" class="hidden bg-white rounded-2xl border border-farmy-subtle p-10 text-center text-sm text-farmy-muted">
+          No hay equipos que coincidan con estos filtros.
+        </div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- SUB-SECCIÓN 2: SISTEMA DE CÁMARAS POR SEDE                      -->
+      <!-- =============================================================== -->
+      <div id="inf-panel-camaras" class="inf-panel hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-farmy-subtle p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-farmy-ink">Sistema de Cámaras (CCTV) · 9 Sucursales y Oficinas</h2>
+              <p class="text-xs text-farmy-secondary">Estado operativo por sede, equipamiento DVR/NVR, cámaras activas/inactivas, días de respaldo y documentación técnica.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 no-print">
+              <div id="inf-cam-status-filters" class="flex flex-wrap gap-1.5">
+                <button type="button" data-status="all" class="inf-cam-st-btn filter-active px-3 py-1 rounded-full border text-xs font-bold cursor-pointer">Todas</button>
+                <button type="button" data-status="Operando" class="inf-cam-st-btn filter-inactive px-3 py-1 rounded-full border text-xs font-bold cursor-pointer">Operando</button>
+                <button type="button" data-status="Parcial" class="inf-cam-st-btn filter-inactive px-3 py-1 rounded-full border text-xs font-bold cursor-pointer">Parcial</button>
+                <button type="button" data-status="Inactivo" class="inf-cam-st-btn filter-inactive px-3 py-1 rounded-full border text-xs font-bold cursor-pointer">Inactivo</button>
+              </div>
+              <button id="inf-cam-btn-csv" type="button" class="px-3.5 py-1.5 rounded-full border border-farmy-strong bg-white text-farmy-ink text-xs font-bold hover:bg-[#EAF5F8] cursor-pointer">Exportar CSV</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-farmy-subtle rounded-xl">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead class="bg-farmy-canvas border-b border-farmy-subtle text-[11px] font-bold uppercase tracking-wider text-farmy-muted">
+                <tr>
+                  <th class="py-3 px-4">Sede / Oficina</th>
+                  <th class="py-3 px-4">Estatus</th>
+                  <th class="py-3 px-4">Grabador &amp; Equipamiento</th>
+                  <th class="py-3 px-4">Cámaras</th>
+                  <th class="py-3 px-4">Grabación / App</th>
+                  <th class="py-3 px-4">Documentación / Notas</th>
+                  <th class="py-3 px-4 text-right no-print">Acción</th>
+                </tr>
+              </thead>
+              <tbody id="inf-cam-tbody" class="divide-y divide-[#EEF3F6] text-farmy-secondary"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Inline Camera Branch Editor -->
+        <div id="inf-cam-editor" class="hidden bg-white rounded-2xl border-2 border-[#127688] p-6 shadow-md space-y-4 no-print">
+          <div class="flex items-center justify-between gap-2 border-b border-farmy-subtle pb-3">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-farmy-teal">Documentación CCTV por Sede</span>
+              <h3 id="inf-cam-ed-title" class="text-base font-bold text-farmy-ink">Editar Sede</h3>
+            </div>
+            <button id="inf-cam-ed-close" type="button" class="text-xs font-semibold text-farmy-muted hover:text-farmy-ink px-2.5 py-1 rounded-lg border border-farmy-subtle cursor-pointer">Cerrar ✕</button>
+          </div>
+          <form id="inf-cam-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 text-xs sm:text-sm">
+            <input type="hidden" id="inf-cam-ed-id" value="" />
+            <div class="md:col-span-3 space-y-1">
+              <label for="inf-cam-status" class="block text-xs font-bold text-farmy-ink">Estatus Operativo</label>
+              <select id="inf-cam-status" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink">
+                <option value="Operando">Operando (100%)</option>
+                <option value="Parcial">Parcial (Con fallas)</option>
+                <option value="Inactivo">Inactivo / Por instalar</option>
+              </select>
+            </div>
+            <div class="md:col-span-5 space-y-1">
+              <label for="inf-cam-equipo" class="block text-xs font-bold text-farmy-ink">Grabador y Equipos que Posee (DVR/NVR)</label>
+              <input id="inf-cam-equipo" type="text" required class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink" />
+            </div>
+            <div class="md:col-span-2 space-y-1">
+              <label for="inf-cam-activas" class="block text-xs font-bold text-farmy-ink">Cám. Activas</label>
+              <input id="inf-cam-activas" type="number" min="0" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink tabular-nums" />
+            </div>
+            <div class="md:col-span-2 space-y-1">
+              <label for="inf-cam-inactivas" class="block text-xs font-bold text-farmy-ink">Cám. Inactivas</label>
+              <input id="inf-cam-inactivas" type="number" min="0" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink tabular-nums" />
+            </div>
+            <div class="md:col-span-3 space-y-1">
+              <label for="inf-cam-dias" class="block text-xs font-bold text-farmy-ink">Retención (Días Disco)</label>
+              <input id="inf-cam-dias" type="text" placeholder="Ej. 15 días (HDD 2TB)" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink" />
+            </div>
+            <div class="md:col-span-3 space-y-1">
+              <label for="inf-cam-app" class="block text-xs font-bold text-farmy-ink">App / Monitoreo Remoto</label>
+              <input id="inf-cam-app" type="text" placeholder="Ej. Hik-Connect · Activo" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink" />
+            </div>
+            <div class="md:col-span-3 space-y-1">
+              <label for="inf-cam-ups" class="block text-xs font-bold text-farmy-ink">UPS / Respaldo</label>
+              <select id="inf-cam-ups" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink">
+                <option value="Sí">Sí (Con UPS)</option>
+                <option value="No">No (Directo)</option>
+              </select>
+            </div>
+            <div class="md:col-span-3 space-y-1">
+              <label for="inf-cam-rev" class="block text-xs font-bold text-farmy-ink">Última Revisión</label>
+              <input id="inf-cam-rev" type="date" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink" />
+            </div>
+            <div class="md:col-span-12 space-y-1">
+              <label for="inf-cam-docs" class="block text-xs font-bold text-farmy-ink">Documentación, Zonas Cubiertas y Observaciones</label>
+              <textarea id="inf-cam-docs" rows="2" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink"></textarea>
+            </div>
+            <div class="md:col-span-12 flex justify-end gap-2">
+              <button id="inf-cam-ed-cancel" type="button" class="px-4 py-2 rounded-full border border-farmy-strong text-xs font-bold text-farmy-ink cursor-pointer">Cancelar</button>
+              <button type="submit" class="px-5 py-2 rounded-full bg-farmy-teal text-white text-xs font-bold hover:brightness-95 cursor-pointer">Guardar Ficha CCTV</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- =============================================================== -->
+      <!-- SUB-SECCIÓN 3: SERVIDOR (CARACTERÍSTICAS, BACKUPS Y SISTEMAS)   -->
+      <!-- =============================================================== -->
+      <div id="inf-panel-servidor" class="inf-panel hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-farmy-subtle p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 class="text-lg font-bold text-farmy-ink">Servidores · Características, Respaldo (Backups) y Sistemas Alojados</h2>
+              <p class="text-xs text-farmy-secondary">Selecciona un servidor para auditar su estado, verificar copias de seguridad y gestionar todos los servicios que aloja.</p>
+            </div>
+            <div id="inf-srv-selector" class="flex flex-wrap gap-2 no-print"></div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Server Hardware & Status Card -->
+            <div class="lg:col-span-7 p-5 rounded-2xl bg-farmy-canvas border border-farmy-subtle space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <span id="inf-srv-code" class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-farmy-dark text-[#F6C401]">SRV-01</span>
+                  <h3 id="inf-srv-name" class="text-base sm:text-lg font-bold text-farmy-ink mt-1">Servidor</h3>
+                </div>
+                <span id="inf-srv-status-badge" class="text-xs font-bold px-3 py-1 rounded-full">Operativo</span>
+              </div>
+
+              <form id="inf-srv-form" class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div class="space-y-1">
+                  <label class="block font-bold text-farmy-ink">Estatus del Servidor</label>
+                  <select id="inf-srv-status" class="w-full px-3 py-1.5 rounded-lg border border-farmy-strong bg-white text-xs text-farmy-ink">
+                    <option value="Operativo">Operativo (Online)</option>
+                    <option value="Mantenimiento">En Mantenimiento</option>
+                    <option value="Degradado">Degradado (Alerta)</option>
+                    <option value="Inactivo">Inactivo / Detenido</option>
+                  </select>
+                </div>
+                <div class="space-y-1">
+                  <label class="block font-bold text-farmy-ink">Ubicación / Proveedor</label>
+                  <input id="inf-srv-provider" type="text" class="w-full px-3 py-1.5 rounded-lg border border-farmy-strong bg-white text-xs text-farmy-ink" />
+                </div>
+                <div class="space-y-1">
+                  <label class="block font-bold text-farmy-ink">IP / Host / Entorno</label>
+                  <input id="inf-srv-host" type="text" class="w-full px-3 py-1.5 rounded-lg border border-farmy-strong bg-white text-xs text-farmy-ink" />
+                </div>
+                <div class="space-y-1">
+                  <label class="block font-bold text-farmy-ink">Sistema Operativo</label>
+                  <input id="inf-srv-os" type="text" class="w-full px-3 py-1.5 rounded-lg border border-farmy-strong bg-white text-xs text-farmy-ink" />
+                </div>
+                <div class="space-y-1">
+                  <label class="block font-bold text-farmy-ink">Procesador (CPU / vCPU)</label>
+                  <input id="inf-srv-cpu" type="text" class="w-full px-3 py-1.5 rounded-lg border border-farmy-strong bg-white text-xs text-farmy-ink" />
+                </div>
+                <div class="space-y-1">
+                  <label class="block font-bold text-farmy-ink">Memoria RAM</label>
+                  <input id="inf-srv-ram" type="text" class="w-full px-3 py-1.5 rounded-lg border border-farmy-strong bg-white text-xs text-farmy-ink" />
+                </div>
+                <div class="sm:col-span-2 space-y-1">
+                  <label class="block font-bold text-farmy-ink">Almacenamiento y Uso</label>
+                  <input id="inf-srv-disk" type="text" class="w-full px-3 py-1.5 rounded-lg border border-farmy-strong bg-white text-xs text-farmy-ink" />
+                </div>
+                <div class="sm:col-span-2 flex justify-end no-print">
+                  <button type="submit" class="px-4 py-1.5 rounded-full bg-farmy-teal text-white text-xs font-bold hover:brightness-95 cursor-pointer">Guardar Características</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Backup Verification Card -->
+            <div class="lg:col-span-5 p-5 rounded-2xl bg-farmy-dark text-white space-y-4 flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-[#F6C401]">Política de Respaldo (Backups)</span>
+                  <span id="inf-srv-bkp-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#F6C401] text-[#103B49]">Verificado</span>
+                </div>
+                <div class="space-y-2 text-xs">
+                  <div class="p-3 rounded-xl bg-white/10 border border-white/15">
+                    <div class="text-slate-300 text-[11px]">Frecuencia y Esquema</div>
+                    <input id="inf-srv-bkp-freq" type="text" class="mt-1 w-full bg-transparent border-b border-white/25 text-white font-semibold text-xs focus:outline-none focus:border-[#F6C401] pb-0.5" />
+                  </div>
+                  <div class="p-3 rounded-xl bg-white/10 border border-white/15">
+                    <div class="text-slate-300 text-[11px]">Destino de Respaldo (Regla 3-2-1)</div>
+                    <input id="inf-srv-bkp-dest" type="text" class="mt-1 w-full bg-transparent border-b border-white/25 text-white font-semibold text-xs focus:outline-none focus:border-[#F6C401] pb-0.5" />
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div class="p-3 rounded-xl bg-white/10 border border-white/15">
+                      <div class="text-slate-300 text-[10px]">Último Backup Verificado</div>
+                      <div id="inf-srv-bkp-last" class="font-bold text-[#F6C401] mt-0.5 tabular-nums">—</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/10 border border-white/15">
+                      <div class="text-slate-300 text-[10px]">Prueba de Restauración</div>
+                      <div id="inf-srv-bkp-restore" class="font-bold text-white mt-0.5 tabular-nums">—</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="flex flex-wrap gap-2 pt-2 no-print">
+                <button id="inf-srv-btn-verify-bkp" type="button" class="flex-1 px-4 py-2 rounded-full bg-[#F6C401] text-[#103B49] text-xs font-extrabold hover:brightness-95 cursor-pointer">✓ Verificar Backup Hoy</button>
+                <button id="inf-srv-btn-save-bkp" type="button" class="px-3.5 py-2 rounded-full bg-white/15 text-white border border-white/25 text-xs font-bold hover:bg-white/25 cursor-pointer">Guardar</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hosted Systems Table -->
+          <div class="space-y-3 pt-2 border-t border-farmy-subtle">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm sm:text-base font-bold text-farmy-ink">Todos los Sistemas que Aloja este Servidor</h3>
+                <p class="text-xs text-farmy-muted">Haz clic en el estatus para cambiar entre Activo, Mantenimiento o Detenido.</p>
+              </div>
+              <span id="inf-srv-sys-count" class="text-xs font-bold px-2.5 py-1 rounded-full bg-farmy-tint text-farmy-teal">0 sistemas</span>
+            </div>
+
+            <div class="overflow-x-auto border border-farmy-subtle rounded-xl">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead class="bg-farmy-canvas border-b border-farmy-subtle text-[11px] font-bold uppercase tracking-wider text-farmy-muted">
+                  <tr>
+                    <th class="py-2.5 px-4">Sistema / Servicio</th>
+                    <th class="py-2.5 px-4">Entorno / Puerto / URL</th>
+                    <th class="py-2.5 px-4">Responsable</th>
+                    <th class="py-2.5 px-4">Estatus</th>
+                    <th class="py-2.5 px-4">Notas / Dependencias</th>
+                    <th class="py-2.5 px-4 text-right no-print"></th>
+                  </tr>
+                </thead>
+                <tbody id="inf-srv-sys-tbody" class="divide-y divide-[#EEF3F6] text-farmy-secondary"></tbody>
+              </table>
+            </div>
+
+            <form id="inf-srv-add-sys-form" class="no-print grid grid-cols-1 sm:grid-cols-12 gap-2 pt-1">
+              <input id="inf-sys-name" type="text" required placeholder="Nuevo sistema alojado (ej. API Facturación)..." class="sm:col-span-3 px-3 py-2 rounded-lg border border-farmy-strong bg-farmy-canvas text-xs text-farmy-ink focus:bg-white focus:outline-none focus:border-[#127688]" />
+              <input id="inf-sys-url" type="text" placeholder="Puerto / URL (ej. :8080 / HTTPS)" class="sm:col-span-3 px-3 py-2 rounded-lg border border-farmy-strong bg-farmy-canvas text-xs text-farmy-ink focus:bg-white focus:outline-none focus:border-[#127688]" />
+              <input id="inf-sys-owner" type="text" placeholder="Responsable" class="sm:col-span-2 px-3 py-2 rounded-lg border border-farmy-strong bg-farmy-canvas text-xs text-farmy-ink focus:bg-white focus:outline-none focus:border-[#127688]" />
+              <input id="inf-sys-notes" type="text" placeholder="Notas técnicas..." class="sm:col-span-2 px-3 py-2 rounded-lg border border-farmy-strong bg-farmy-canvas text-xs text-farmy-ink focus:bg-white focus:outline-none focus:border-[#127688]" />
+              <button type="submit" class="sm:col-span-2 px-3 py-2 rounded-lg bg-farmy-teal text-white text-xs font-bold hover:brightness-95 cursor-pointer">+ Alojar Sistema</button>
+            </form>
           </div>
         </div>
       </div>
+
+      <!-- =============================================================== -->
+      <!-- SUB-SECCIÓN 4: ERP CORPORATIVO                                  -->
+      <!-- =============================================================== -->
+      <div id="inf-panel-erp" class="inf-panel hidden space-y-5">
+        <!-- 4.1 General ERP Profile & License Expiry -->
+        <div class="bg-white rounded-2xl border border-farmy-subtle p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-3 border-b border-farmy-subtle pb-4">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow">Sistema Central de Gestión</span>
+              <h2 class="text-lg sm:text-xl font-bold text-farmy-ink mt-1">ERP Corporativo · Licencia, Instalación y Documentación</h2>
+            </div>
+            <div id="inf-erp-license-pill" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold border">Licencia</div>
+          </div>
+
+          <form id="inf-erp-profile-form" class="grid grid-cols-1 md:grid-cols-12 gap-4 text-xs sm:text-sm">
+            <div class="md:col-span-4 space-y-1">
+              <label for="inf-erp-nombre" class="block text-xs font-bold text-farmy-ink">ERP en Uso (Nombre y Versión)</label>
+              <input id="inf-erp-nombre" type="text" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink font-semibold focus:outline-none focus:border-[#127688]" />
+            </div>
+            <div class="md:col-span-5 space-y-1">
+              <label for="inf-erp-ubicacion" class="block text-xs font-bold text-farmy-ink">Dónde Está Instalado</label>
+              <input id="inf-erp-ubicacion" type="text" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink focus:outline-none focus:border-[#127688]" />
+            </div>
+            <div class="md:col-span-3 space-y-1">
+              <label for="inf-erp-estatus" class="block text-xs font-bold text-farmy-ink">Estatus Operativo</label>
+              <select id="inf-erp-estatus" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink focus:outline-none focus:border-[#127688]">
+                <option value="Operativo">Operativo (Producción)</option>
+                <option value="Mantenimiento">En Mantenimiento</option>
+                <option value="Incidencia">Con Incidencia</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-4 space-y-1">
+              <label for="inf-erp-vencimiento" class="block text-xs font-bold text-farmy-ink">Fecha de Vencimiento de Licencia</label>
+              <input id="inf-erp-vencimiento" type="date" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink tabular-nums focus:outline-none focus:border-[#127688]" />
+            </div>
+            <div class="md:col-span-4 space-y-1">
+              <label for="inf-erp-licencia-tipo" class="block text-xs font-bold text-farmy-ink">Tipo de Licencia / Cupos</label>
+              <input id="inf-erp-licencia-tipo" type="text" placeholder="Ej. Anual Corporativa · 25 usuarios" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink focus:outline-none focus:border-[#127688]" />
+            </div>
+            <div class="md:col-span-4 space-y-1">
+              <label for="inf-erp-proveedor" class="block text-xs font-bold text-farmy-ink">Proveedor / Canal de Soporte ERP</label>
+              <input id="inf-erp-proveedor" type="text" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink focus:outline-none focus:border-[#127688]" />
+            </div>
+
+            <div class="md:col-span-12 space-y-1">
+              <label for="inf-erp-docs" class="block text-xs font-bold text-farmy-ink">Documentación Técnica, Manuales y Procedimientos ERP</label>
+              <textarea id="inf-erp-docs" rows="3" class="w-full px-3 py-2 rounded-lg border border-farmy-strong bg-white text-xs sm:text-sm text-farmy-ink focus:outline-none focus:border-[#127688]"></textarea>
+            </div>
+            <div class="md:col-span-12 flex justify-end no-print">
+              <button type="submit" class="px-5 py-2 rounded-full bg-farmy-teal text-white text-xs font-bold hover:brightness-95 cursor-pointer">Guardar Ficha ERP</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- 4.2 Active Branches Using ERP -->
+        <div class="bg-white rounded-2xl border border-farmy-subtle p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-farmy-ink">Sucursales Activas Usando el ERP (9 Tiendas + Oficina)</h3>
+              <p class="text-xs text-farmy-secondary">Haz clic en el estado de cualquier sede para alternar entre <strong>Activa</strong>, <strong>En Implementación</strong> o <strong>Inactiva</strong>.</p>
+            </div>
+            <span id="inf-erp-branches-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-farmy-tint text-farmy-teal">0 / 10 activas</span>
+          </div>
+          <div id="inf-erp-branches-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- 4.3 ERP User Map -->
+        <div class="bg-white rounded-2xl border border-farmy-subtle p-5 sm:p-6 shadow-sm space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-farmy-ink">Mapa de Usuarios del ERP</h3>
+              <p class="text-xs text-farmy-secondary">Censo de usuarios con acceso al ERP, perfil asignado, sede y estatus (clic en estatus para activar/desactivar).</p>
+            </div>
+            <span id="inf-erp-users-count" class="text-xs font-bold px-3 py-1 rounded-full bg-farmy-canvas border border-farmy-subtle text-farmy-ink">0 usuarios</span>
+          </div>
+
+          <div class="overflow-x-auto border border-farmy-subtle rounded-xl">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead class="bg-farmy-canvas border-b border-farmy-subtle text-[11px] font-bold uppercase tracking-wider text-farmy-muted">
+                <tr>
+                  <th class="py-2.5 px-4">Usuario / Nombre</th>
+                  <th class="py-2.5 px-4">Rol / Perfil ERP</th>
+                  <th class="py-2.5 px-4">Sucursal / Oficina</th>
+                  <th class="py-2.5 px-4">Módulos Autorizados</th>
+                  <th class="py-2.5 px-4">Estatus</th>
+                  <th class="py-2.5 px-4 text-right no-print"></th>
+                </tr>
+              </thead>
+              <tbody id="inf-erp-users-tbody" class="divide-y divide-[#EEF3F6] text-farmy-secondary"></tbody>
+            </table>
+          </div>
+
+          <form id="inf-erp-add-user-form" class="no-print grid grid-cols-1 sm:grid-cols-12 gap-2 pt-1">
+            <input id="inf-erp-u-name" type="text" required placeholder="Usuario / Nombre (ej. caja.guatire01)..." class="sm:col-span-3 px-3 py-2 rounded-lg border border-farmy-strong bg-farmy-canvas text-xs text-farmy-ink focus:bg-white focus:outline-none focus:border-[#127688]" />
+            <select id="inf-erp-u-role" class="sm:col-span-2 px-2.5 py-2 rounded-lg border border-farmy-strong bg-white text-xs text-farmy-ink">
+              <option value="Facturación / Caja">Facturación / Caja</option>
+              <option value="Encargado / Inventario">Encargado / Inventario</option>
+              <option value="Administración / Finanzas">Administración / Finanzas</option>
+              <option value="Super Admin TI">Super Admin TI</option>
+              <option value="Dirección / Consulta">Dirección / Consulta</option>
+            </select>
+            <select id="inf-erp-u-sede" class="sm:col-span-3 px-2.5 py-2 rounded-lg border border-farmy-strong bg-white text-xs text-farmy-ink">
+              <option value="Oficina Corporativa Farmy">Oficina Corporativa Farmy</option>
+              <option value="Gmaxpharma Plaza Venezuela">Gmaxpharma Plaza Venezuela</option>
+              <option value="Gmaxpharma Los Próceres (IPSFA)">Gmaxpharma Los Próceres (IPSFA)</option>
+              <option value="Gmaxpharma El Paraíso">Gmaxpharma El Paraíso</option>
+              <option value="Gmaxpharma Charallave">Gmaxpharma Charallave</option>
+              <option value="Gmaxpharma Guatire">Gmaxpharma Guatire</option>
+              <option value="Gmaxpharma La Cascada">Gmaxpharma La Cascada</option>
+              <option value="Farma CVS (CCCT)">Farma CVS (CCCT)</option>
+              <option value="Farmacia Muñoz (Capitolio)">Farmacia Muñoz (Capitolio)</option>
+              <option value="Farmacia Cotidiana (SJM)">Farmacia Cotidiana (SJM)</option>
+            </select>
+            <input id="inf-erp-u-mods" type="text" placeholder="Módulos (ej. POS, Inventario)" class="sm:col-span-2 px-3 py-2 rounded-lg border border-farmy-strong bg-farmy-canvas text-xs text-farmy-ink focus:bg-white focus:outline-none focus:border-[#127688]" />
+            <button type="submit" class="sm:col-span-2 px-3 py-2 rounded-lg bg-farmy-teal text-white text-xs font-bold hover:brightness-95 cursor-pointer">+ Agregar Usuario</button>
+          </form>
+        </div>
+      </div>
     </section>
+
+    <!-- Photo Lightbox Modal for Inventory -->
+    <div id="inf-photo-modal" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4 no-print">
+      <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
+        <div class="px-4 py-3 bg-farmy-dark text-white flex items-center justify-between gap-2">
+          <div id="inf-photo-modal-title" class="text-xs sm:text-sm font-bold truncate">Foto del Equipo</div>
+          <button id="inf-photo-modal-close" type="button" class="text-xs font-bold px-2.5 py-1 rounded bg-white/15 hover:bg-white/25 cursor-pointer">Cerrar ✕</button>
+        </div>
+        <div class="p-4 bg-farmy-canvas flex justify-center">
+          <img id="inf-photo-modal-img" src="" alt="Evidencia fotográfica del equipo" class="max-h-[70vh] w-auto rounded-xl object-contain" />
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ===================================================================== -->
@@ -3968,6 +4511,976 @@
     });
 
     renderSoportePanel();
+
+    // ---------- TECNOLOGÍA -> INFRAESTRUCTURA (INVENTARIO, CÁMARAS, SERVIDOR, ERP) ----------
+    const INF_KEYS = {
+      inv: 'farmy_tech_infra_inv_v1',
+      cam: 'farmy_tech_infra_cam_v1',
+      srv: 'farmy_tech_infra_srv_v1',
+      erp: 'farmy_tech_infra_erp_v1'
+    };
+
+    const INF_SEED_INV = [
+      {
+        id: 'EQ-001',
+        loc: 'Gmaxpharma Plaza Venezuela',
+        type: 'PC / Caja POS',
+        status: 'Activo',
+        name: 'Dell OptiPlex 3080 · Estación Caja 1',
+        serial: 'SN-DL3080-PV01',
+        owner: 'Caja 1 · Mostrador Principal',
+        specs: 'Intel Core i5-10500T · 8 GB RAM DDR4 · SSD NVMe 256 GB · Windows 10 Pro · Monitor 22"',
+        notes: 'Operativa con POS y lector QR Código Farmy. Conectada a UPS APC 1000VA.',
+        photo: ''
+      },
+      {
+        id: 'EQ-002',
+        loc: 'Oficina Farmy · Marketing',
+        type: 'Laptop',
+        status: 'Activo',
+        name: 'Lenovo ThinkPad E14 Gen 4 · Coordinación',
+        serial: 'SN-LN-MKT02',
+        owner: 'Coordinación Marketing / POP',
+        specs: 'AMD Ryzen 5 5625U · 16 GB RAM · SSD 512 GB · Windows 11 Pro · 14" FHD',
+        notes: 'Equipo asignado para campañas Meta Ads, diseño POP y visitas a las 9 sucursales.',
+        photo: ''
+      },
+      {
+        id: 'EQ-003',
+        loc: 'Farma CVS (CCCT)',
+        type: 'Impresora Fiscal / Térmica',
+        status: 'Activo',
+        name: 'Bixolon SRP-350III · Impresora Térmica Caja',
+        serial: 'SN-BIX-CCCT01',
+        owner: 'Caja Principal CCCT',
+        specs: 'Térmica 80mm · Conexión USB + Serial · Corte automático · Velocidad 250 mm/s',
+        notes: 'Mantenimiento preventivo reciente; rollos 80mm estándar.',
+        photo: ''
+      },
+      {
+        id: 'EQ-004',
+        loc: 'Gmaxpharma Charallave',
+        type: 'Router / Switch / Red',
+        status: 'Mantenimiento',
+        name: 'MikroTik hEX RB750Gr3 + Failover LTE',
+        serial: 'SN-MTK-CHR04',
+        owner: 'Rack Comunicaciones Charallave',
+        specs: '5 Puertos Gigabit Ethernet · Dual WAN (Fibra + Respaldo Digitel) · VLAN POS',
+        notes: 'En revisión de conmutación automática del enlace de respaldo móvil.',
+        photo: ''
+      },
+      {
+        id: 'EQ-005',
+        loc: 'Oficina Farmy · Tecnología / Lab',
+        type: 'PC / Caja POS',
+        status: 'Inactivo',
+        name: 'HP ProDesk 400 G5 · Equipo Resguardo',
+        serial: 'SN-HP400-RES05',
+        owner: 'Almacén TI · Repuesto Sedes',
+        specs: 'Intel Core i3-9100 · 8 GB RAM · SSD 240 GB · Sin monitor asignado',
+        notes: 'Inactivo en resguardo listo para reemplazo rápido ante falla de caja en cualquier sede.',
+        photo: ''
+      },
+      {
+        id: 'EQ-006',
+        loc: 'Farmacia Muñoz (Capitolio)',
+        type: 'UPS / Respaldo Eléctrico',
+        status: 'Inactivo',
+        name: 'UPS Forza NT-1011 1000VA (Batería agotada)',
+        serial: 'SN-FZA-MNZ06',
+        owner: 'Caja 2 · Pendiente reemplazo batería',
+        specs: '1000VA / 500W · 6 tomas con respaldo y supresión de picos',
+        notes: 'Retirado de operación por batería vencida; pendiente cambio de celda 12V 9Ah.',
+        photo: ''
+      }
+    ];
+
+    const INF_SEED_CAM = [
+      { id: 'CAM-01', sede: 'Oficina Corporativa Farmy', grupo: 'Oficina', status: 'Operando', equipo: 'NVR Hikvision 8CH PoE + HDD 2TB', activas: 6, inactivas: 0, dias: '25 días (2 TB)', app: 'Hik-Connect · Activo', ups: 'Sí', rev: '2026-12-15', docs: 'Cubre acceso principal, área administrativa, almacén de POP y rack TI.' },
+      { id: 'CAM-02', sede: 'Gmaxpharma Plaza Venezuela', grupo: 'Gmaxpharma', status: 'Operando', equipo: 'DVR Hikvision 16CH 1080p + HDD 4TB', activas: 12, inactivas: 0, dias: '20 días (4 TB)', app: 'Hik-Connect · Activo', ups: 'Sí', rev: '2026-12-14', docs: 'Cajas 1–4, pasillos autoservicio, despacho y puerta Forum.' },
+      { id: 'CAM-03', sede: 'Gmaxpharma Los Próceres (IPSFA)', grupo: 'Gmaxpharma', status: 'Operando', equipo: 'DVR Hikvision 16CH + HDD 4TB', activas: 10, inactivas: 0, dias: '18 días (4 TB)', app: 'Hik-Connect · Activo', ups: 'Sí', rev: '2026-12-12', docs: 'Mostrador principal, zona espera, depósito medicamentos y entrada.' },
+      { id: 'CAM-04', sede: 'Gmaxpharma El Paraíso', grupo: 'Gmaxpharma', status: 'Parcial', equipo: 'DVR Dahua 16CH + HDD 2TB', activas: 9, inactivas: 2, dias: '14 días (2 TB)', app: 'DMSS · Activo', ups: 'Sí', rev: '2026-12-10', docs: '2 cámaras de pasillo posterior sin video (balun/fuente pendiente de cambio).' },
+      { id: 'CAM-05', sede: 'Gmaxpharma Charallave', grupo: 'Gmaxpharma', status: 'Operando', equipo: 'DVR Hikvision 8CH + HDD 2TB', activas: 8, inactivas: 0, dias: '16 días (2 TB)', app: 'Hik-Connect · Activo', ups: 'Sí', rev: '2026-12-11', docs: 'Cobertura completa de cajas, vitrina dermocosmética y almacén.' },
+      { id: 'CAM-06', sede: 'Gmaxpharma Guatire', grupo: 'Gmaxpharma', status: 'Operando', equipo: 'DVR Hikvision 16CH + HDD 4TB', activas: 11, inactivas: 0, dias: '20 días (4 TB)', app: 'Hik-Connect · Activo', ups: 'Sí', rev: '2026-12-13', docs: 'Cajas, mostrador crónicos, depósito y entrada lateral Forum.' },
+      { id: 'CAM-07', sede: 'Gmaxpharma La Cascada', grupo: 'Gmaxpharma', status: 'Parcial', equipo: 'DVR Dahua 8CH + HDD 2TB', activas: 7, inactivas: 1, dias: '15 días (2 TB)', app: 'DMSS · Intermitente', ups: 'No', rev: '2026-12-08', docs: 'Cámara de depósito fuera de foco; requiere instalar UPS dedicado para el DVR.' },
+      { id: 'CAM-08', sede: 'Farma CVS (CCCT)', grupo: 'Independiente', status: 'Operando', equipo: 'NVR Hikvision 8CH + HDD 2TB', activas: 8, inactivas: 0, dias: '22 días (2 TB)', app: 'Hik-Connect · Activo', ups: 'Sí', rev: '2026-12-15', docs: 'Entrada Nivel PB CCCT, cajas, área dermocosmética y regencia.' },
+      { id: 'CAM-09', sede: 'Farmacia Muñoz (Capitolio)', grupo: 'Independiente', status: 'Operando', equipo: 'DVR Dahua 8CH + HDD 2TB', activas: 6, inactivas: 0, dias: '15 días (2 TB)', app: 'DMSS · Activo', ups: 'Sí', rev: '2026-12-09', docs: 'Local A y B, acceso Av. Baralt, cajas y área de almacén.' },
+      { id: 'CAM-10', sede: 'Farmacia Cotidiana (SJM)', grupo: 'Independiente', status: 'Inactivo', equipo: 'Kit DVR 8CH (En planificación / verificación)', activas: 0, inactivas: 4, dias: 'Por configurar', app: 'Pendiente enlace', ups: 'No', rev: '2026-12-05', docs: 'Pendiente revisión de cableado, disco de grabación y enlace remoto en San Juan de los Morros.' }
+    ];
+
+    const INF_SEED_SRV = [
+      {
+        id: 'SRV-01',
+        name: 'Servidor Principal Cloud Farmy',
+        status: 'Operativo',
+        provider: 'Cloud VPS Producción (SSL Cloudflare)',
+        host: 'farmyapp.com · Producción Linux',
+        os: 'Ubuntu 24.04 LTS (64-bit)',
+        cpu: '4 vCPU Dedicated (3.2 GHz)',
+        ram: '16 GB RAM ECC',
+        disk: '320 GB SSD NVMe (38% en uso)',
+        bkpStatus: 'Verificado',
+        bkpFreq: 'Diario automático 02:00 AM + Snapshot semanal',
+        bkpDest: 'Almacenamiento local + Bucket S3 cifrado (Offsite)',
+        bkpLast: '18/12/2026 02:05',
+        bkpRestore: '12/12/2026 (OK)',
+        systems: [
+          { id: 'SYS-1', name: 'farmyapp.com (Web & API Farmy)', url: 'HTTPS :443 · farmyapp.com', owner: 'Dpto. Desarrollo', status: 'Activo', notes: 'Botiquín, Círculo Familiar, Código Farmy y Compra Planificada (-20%).' },
+          { id: 'SYS-2', name: 'Base de Datos Farmy (PostgreSQL)', url: 'Puerto interno :5432 (Cifrado)', owner: 'Infraestructura / BD', status: 'Activo', notes: 'Almacena tratamientos, alertas y futura matriz de roles Farmy Lab.' },
+          { id: 'SYS-3', name: 'Puente Alertas WhatsApp Business', url: 'Webhook HTTPS · +58 412-970.8002', owner: 'Desarrollo / Soporte', status: 'Activo', notes: 'Avisos preventivos 4 días antes y etiquetado por sucursal.' },
+          { id: 'SYS-4', name: 'Monitor Uptime & Logs Centralizados', url: 'Panel Interno :3001', owner: 'Infraestructura', status: 'Activo', notes: 'Alertas de caída, latencia y vencimiento de certificados SSL.' }
+        ]
+      },
+      {
+        id: 'SRV-02',
+        name: 'Servidor Corporativo ERP & Inventario Sedes',
+        status: 'Operativo',
+        provider: 'Oficina Central / Nube Privada VPN',
+        host: 'erp-srv.farmy.local (VPN WireGuard)',
+        os: 'Windows Server 2022 Standard',
+        cpu: 'Intel Xeon 8 Cores / 16 Threads',
+        ram: '32 GB RAM ECC',
+        disk: '2 TB RAID-1 SSD Enterprise (44% en uso)',
+        bkpStatus: 'Verificado',
+        bkpFreq: 'Respaldo SQL cada 6h + Copia nocturna completa',
+        bkpDest: 'NAS Oficina + Respaldo cifrado en la nube (3-2-1)',
+        bkpLast: '18/12/2026 06:00',
+        bkpRestore: '10/12/2026 (OK)',
+        systems: [
+          { id: 'SYS-5', name: 'ERP Corporativo (Motor Administrativo)', url: 'RDP / VPN · Instancia Principal', owner: 'Administración / TI', status: 'Activo', notes: 'Facturación consolidada, compras, cuentas por pagar y reportes.' },
+          { id: 'SYS-6', name: 'Motor SQL Server (BD Inventario 9 Sedes)', url: 'TCP :1433 (Solo Red Privada)', owner: 'Infraestructura', status: 'Activo', notes: 'Consolidado de stock y precios BCV de las 6 Gmaxpharma + 3 independientes.' },
+          { id: 'SYS-7', name: 'Sincronizador POS → API Farmy', url: 'Servicio Windows (Cada 15 min)', owner: 'Desarrollo', status: 'Mantenimiento', notes: 'Ajustando sincronización en tiempo real de stock para Compra Planificada.' }
+        ]
+      }
+    ];
+
+    const INF_SEED_ERP = {
+      nombre: 'ERP Administrativo Farmacéutico (Configurable · Ej. Profit Plus / Saint)',
+      ubicacion: 'SRV-02 · Servidor Corporativo (Acceso VPN / RDP) + Terminales POS en Sedes',
+      estatus: 'Operativo',
+      vencimiento: '2027-06-30',
+      licenciaTipo: 'Licencia Anual Corporativa · 25 usuarios concurrentes',
+      proveedor: 'Partner Oficial ERP · Soporte L–V 8am–5pm (Contrato activo)',
+      docs: 'Arquitectura cliente-servidor sobre SRV-02 con respaldo SQL cada 6 horas. Incluye manual de apertura/cierre de caja, actualización de tasa BCV, control de inventario por lote/vencimiento y guía de creación de usuarios por sucursal.',
+      branches: [
+        { id: 'BR-00', name: 'Oficina Corporativa Farmy', group: 'Oficina', status: 'Activa', stations: 6, sync: 'En línea (LAN)' },
+        { id: 'BR-01', name: 'Gmaxpharma Plaza Venezuela', group: 'Gmaxpharma', status: 'Activa', stations: 4, sync: 'En línea (VPN)' },
+        { id: 'BR-02', name: 'Gmaxpharma Los Próceres (IPSFA)', group: 'Gmaxpharma', status: 'Activa', stations: 3, sync: 'En línea (VPN)' },
+        { id: 'BR-03', name: 'Gmaxpharma El Paraíso', group: 'Gmaxpharma', status: 'Activa', stations: 3, sync: 'En línea (VPN)' },
+        { id: 'BR-04', name: 'Gmaxpharma Charallave', group: 'Gmaxpharma', status: 'Activa', stations: 2, sync: 'En línea (VPN)' },
+        { id: 'BR-05', name: 'Gmaxpharma Guatire', group: 'Gmaxpharma', status: 'Activa', stations: 3, sync: 'En línea (VPN)' },
+        { id: 'BR-06', name: 'Gmaxpharma La Cascada', group: 'Gmaxpharma', status: 'Activa', stations: 2, sync: 'En línea (VPN)' },
+        { id: 'BR-07', name: 'Farma CVS (CCCT)', group: 'Independiente', status: 'Activa', stations: 2, sync: 'Sync programada' },
+        { id: 'BR-08', name: 'Farmacia Muñoz (Capitolio)', group: 'Independiente', status: 'En Implementación', stations: 2, sync: 'Migración catálogo' },
+        { id: 'BR-09', name: 'Farmacia Cotidiana (SJM)', group: 'Independiente', status: 'En Implementación', stations: 2, sync: 'Pendiente enlace' }
+      ],
+      users: [
+        { id: 'EU-1', name: 'admin.ti (Super Admin)', role: 'Super Admin TI', sede: 'Oficina Corporativa Farmy', mods: 'Todos · Usuarios, Backups, Parámetros', status: 'Activo' },
+        { id: 'EU-2', name: 'direccion.general', role: 'Dirección / Consulta', sede: 'Oficina Corporativa Farmy', mods: 'Reportes Gerenciales, Ventas, Márgenes', status: 'Activo' },
+        { id: 'EU-3', name: 'finanzas.admin01', role: 'Administración / Finanzas', sede: 'Oficina Corporativa Farmy', mods: 'Compras, CxP, Tesorería, Cierres 9 Sedes', status: 'Activo' },
+        { id: 'EU-4', name: 'encargado.pvenezuela', role: 'Encargado / Inventario', sede: 'Gmaxpharma Plaza Venezuela', mods: 'POS, Inventario, Traspasos, Cierre Caja', status: 'Activo' },
+        { id: 'EU-5', name: 'encargado.proceres', role: 'Encargado / Inventario', sede: 'Gmaxpharma Los Próceres (IPSFA)', mods: 'POS, Inventario, Cierre Caja', status: 'Activo' },
+        { id: 'EU-6', name: 'caja.ccct01', role: 'Facturación / Caja', sede: 'Farma CVS (CCCT)', mods: 'Facturación POS, Consulta Stock', status: 'Activo' },
+        { id: 'EU-7', name: 'caja.munoz_temp', role: 'Facturación / Caja', sede: 'Farmacia Muñoz (Capitolio)', mods: 'Facturación POS (En pruebas)', status: 'Inactivo' }
+      ]
+    };
+
+    function loadInfData(key, seed) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(seed));
+    }
+
+    function saveInfData(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {
+        showToast('Espacio local lleno: intenta usar una foto más liviana');
+      }
+    }
+
+    let infInv = loadInfData(INF_KEYS.inv, INF_SEED_INV);
+    let infCam = loadInfData(INF_KEYS.cam, INF_SEED_CAM);
+    let infSrv = loadInfData(INF_KEYS.srv, INF_SEED_SRV);
+    let infErp = loadInfData(INF_KEYS.erp, INF_SEED_ERP);
+
+    let infActiveTab = 'inventario';
+    let infInvStatusFilter = 'all';
+    let infCamStatusFilter = 'all';
+    let infSelectedSrvId = infSrv.length ? infSrv[0].id : null;
+    let infPendingPhotoData = '';
+
+    // Tab Switcher
+    const infTabBtns = document.querySelectorAll('.inf-tab-btn');
+    const infPanels = {
+      inventario: document.getElementById('inf-panel-inventario'),
+      camaras: document.getElementById('inf-panel-camaras'),
+      servidor: document.getElementById('inf-panel-servidor'),
+      erp: document.getElementById('inf-panel-erp')
+    };
+
+    function switchInfTab(tab) {
+      infActiveTab = tab;
+      infTabBtns.forEach(b => {
+        const active = b.dataset.infTab === tab;
+        b.classList.toggle('filter-active', active);
+        b.classList.toggle('filter-inactive', !active);
+      });
+      Object.keys(infPanels).forEach(k => {
+        infPanels[k].classList.toggle('hidden', k !== tab);
+      });
+    }
+
+    infTabBtns.forEach(b => b.addEventListener('click', () => switchInfTab(b.dataset.infTab)));
+
+    // Global Infra KPIs
+    function updateInfraGlobalKpis() {
+      const invAct = infInv.filter(x => x.status === 'Activo').length;
+      const invIna = infInv.filter(x => x.status === 'Inactivo').length;
+      const invMnt = infInv.filter(x => x.status === 'Mantenimiento').length;
+      document.getElementById('inf-kpi-inv').textContent = `${invAct} activos`;
+      document.getElementById('inf-kpi-inv-sub').textContent = `${invIna} inactivos · ${invMnt} mant. (${infInv.length} total)`;
+
+      const camOp = infCam.filter(c => c.status === 'Operando').length;
+      const totalCamsAct = infCam.reduce((s, c) => s + (Number(c.activas) || 0), 0);
+      const totalCamsIna = infCam.reduce((s, c) => s + (Number(c.inactivas) || 0), 0);
+      document.getElementById('inf-kpi-cam').textContent = `${camOp} / ${infCam.length} sedes`;
+      document.getElementById('inf-kpi-cam-sub').textContent = `${totalCamsAct} cámaras activas · ${totalCamsIna} inactivas`;
+
+      const srvOp = infSrv.filter(s => s.status === 'Operativo').length;
+      const totalSys = infSrv.reduce((acc, s) => acc + (Array.isArray(s.systems) ? s.systems.length : 0), 0);
+      document.getElementById('inf-kpi-srv').textContent = `${srvOp} / ${infSrv.length} operativos`;
+      document.getElementById('inf-kpi-srv-sub').textContent = `${totalSys} sistemas alojados`;
+
+      const erpActBr = infErp.branches.filter(b => b.status === 'Activa').length;
+      document.getElementById('inf-kpi-erp').textContent = `${erpActBr} / ${infErp.branches.length} activas`;
+      const licInfo = computeErpLicenseInfo(infErp.vencimiento);
+      document.getElementById('inf-kpi-erp-sub').textContent = licInfo.shortText;
+    }
+
+    function computeErpLicenseInfo(dateStr) {
+      if (!dateStr) return { text: 'Sin fecha configurada', shortText: 'Licencia: Sin fecha', cls: 'bg-slate-100 text-slate-700 border-slate-200' };
+      const target = new Date(dateStr + 'T23:59:59');
+      const now = new Date();
+      const diffDays = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+      if (diffDays < 0) {
+        return { text: `Licencia Vencida (hace ${Math.abs(diffDays)} días · ${dateStr})`, shortText: `Vencida (${dateStr})`, cls: 'bg-red-100 text-red-700 border-red-200' };
+      }
+      if (diffDays <= 30) {
+        return { text: `Por vencer en ${diffDays} días (${dateStr})`, shortText: `Vence en ${diffDays} días`, cls: 'bg-farmy-yellow-soft text-farmy-ink border-farmy-yellow' };
+      }
+      return { text: `Licencia Vigente · ${diffDays} días restantes (${dateStr})`, shortText: `Vigente · ${diffDays} días`, cls: 'bg-farmy-tint text-farmy-teal border-farmy-strong' };
+    }
+
+    // ---- 1. INVENTARIO LOGIC ----
+    const infInvGrid = document.getElementById('inf-inv-grid');
+    const infInvEmpty = document.getElementById('inf-inv-empty');
+    const infInvFormWrap = document.getElementById('inf-inv-form-wrap');
+    const infInvForm = document.getElementById('inf-inv-form');
+    const infInvPhotoFile = document.getElementById('inf-inv-photo-file');
+    const infInvPhotoUrl = document.getElementById('inf-inv-photo-url');
+    const infInvPhotoPrevWrap = document.getElementById('inf-inv-photo-preview-wrap');
+    const infInvPhotoPrev = document.getElementById('inf-inv-photo-preview');
+    const infInvPhotoClear = document.getElementById('inf-inv-photo-clear');
+    const infPhotoModal = document.getElementById('inf-photo-modal');
+    const infPhotoModalImg = document.getElementById('inf-photo-modal-img');
+    const infPhotoModalTitle = document.getElementById('inf-photo-modal-title');
+
+    function setInvPhotoPreview(src) {
+      infPendingPhotoData = src || '';
+      if (infPendingPhotoData) {
+        infInvPhotoPrev.src = infPendingPhotoData;
+        infInvPhotoPrevWrap.classList.remove('hidden');
+        infInvPhotoClear.classList.remove('hidden');
+      } else {
+        infInvPhotoPrev.src = '';
+        infInvPhotoPrevWrap.classList.add('hidden');
+        infInvPhotoClear.classList.add('hidden');
+      }
+    }
+
+    function compressImageToDataUrl(file, maxDim = 640, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) { h = Math.round(h * (maxDim / w)); w = maxDim; }
+              else { w = Math.round(w * (maxDim / h)); h = maxDim; }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    infInvPhotoFile.addEventListener('change', async () => {
+      const file = infInvPhotoFile.files && infInvPhotoFile.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageToDataUrl(file);
+        infInvPhotoUrl.value = '';
+        setInvPhotoPreview(dataUrl);
+        showToast('Foto cargada y optimizada');
+      } catch (err) {
+        showToast('No se pudo procesar la imagen');
+      }
+    });
+
+    infInvPhotoUrl.addEventListener('input', () => {
+      const val = infInvPhotoUrl.value.trim();
+      if (val) setInvPhotoPreview(val);
+    });
+
+    infInvPhotoClear.addEventListener('click', () => {
+      infInvPhotoFile.value = '';
+      infInvPhotoUrl.value = '';
+      setInvPhotoPreview('');
+    });
+
+    function openInvForm(item = null) {
+      infInvForm.reset();
+      infInvPhotoFile.value = '';
+      if (item) {
+        document.getElementById('inf-inv-form-title').textContent = `Editar Equipo · ${item.id}`;
+        document.getElementById('inf-inv-edit-id').value = item.id;
+        document.getElementById('inf-inv-loc').value = item.loc;
+        document.getElementById('inf-inv-type').value = item.type;
+        document.getElementById('inf-inv-status').value = item.status;
+        document.getElementById('inf-inv-name').value = item.name;
+        document.getElementById('inf-inv-serial').value = item.serial || '';
+        document.getElementById('inf-inv-owner').value = item.owner || '';
+        document.getElementById('inf-inv-specs').value = item.specs || '';
+        document.getElementById('inf-inv-notes').value = item.notes || '';
+        infInvPhotoUrl.value = item.photo && !item.photo.startsWith('data:') ? item.photo : '';
+        setInvPhotoPreview(item.photo || '');
+      } else {
+        document.getElementById('inf-inv-form-title').textContent = 'Registrar Nuevo Equipo';
+        document.getElementById('inf-inv-edit-id').value = '';
+        setInvPhotoPreview('');
+      }
+      infInvFormWrap.classList.remove('hidden');
+      infInvFormWrap.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    document.getElementById('inf-inv-btn-toggle-form').addEventListener('click', () => {
+      if (infInvFormWrap.classList.contains('hidden')) openInvForm(null);
+      else infInvFormWrap.classList.add('hidden');
+    });
+    document.getElementById('inf-inv-btn-close-form').addEventListener('click', () => infInvFormWrap.classList.add('hidden'));
+    document.getElementById('inf-inv-btn-cancel').addEventListener('click', () => infInvFormWrap.classList.add('hidden'));
+
+    document.getElementById('inf-photo-modal-close').addEventListener('click', () => infPhotoModal.classList.add('hidden'));
+    infPhotoModal.addEventListener('click', (e) => { if (e.target === infPhotoModal) infPhotoModal.classList.add('hidden'); });
+
+    function nextInvId() {
+      let m = 0;
+      infInv.forEach(i => {
+        const res = String(i.id || '').match(/(\d+)$/);
+        if (res) m = Math.max(m, parseInt(res[1], 10));
+      });
+      return 'EQ-' + String(m + 1).padStart(3, '0');
+    }
+
+    function renderInfraInventario() {
+      updateInfraGlobalKpis();
+      const locVal = document.getElementById('inf-inv-filter-loc').value;
+      const typeVal = document.getElementById('inf-inv-filter-type').value;
+      const q = document.getElementById('inf-inv-search').value.trim().toLowerCase();
+
+      const filtered = infInv.filter(item => {
+        const mSt = infInvStatusFilter === 'all' || item.status === infInvStatusFilter;
+        const mLoc = locVal === 'all' || item.loc === locVal;
+        const mType = typeVal === 'all' || item.type === typeVal;
+        const hay = [item.id, item.name, item.loc, item.type, item.serial, item.owner, item.specs, item.notes].join(' ').toLowerCase();
+        return mSt && mLoc && mType && (!q || hay.includes(q));
+      });
+
+      if (!filtered.length) {
+        infInvGrid.innerHTML = '';
+        infInvEmpty.classList.remove('hidden');
+        return;
+      }
+      infInvEmpty.classList.add('hidden');
+
+      infInvGrid.innerHTML = filtered.map(item => {
+        const isIna = item.status === 'Inactivo';
+        const isMnt = item.status === 'Mantenimiento';
+        const stCls = isIna
+          ? 'bg-farmy-dark text-white'
+          : isMnt
+            ? 'bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow'
+            : 'bg-farmy-tint text-farmy-teal border border-farmy-strong';
+
+        const photoBlock = item.photo
+          ? `<button type="button" data-zoom-id="${escapeHtml(item.id)}" class="inf-inv-zoom relative w-full h-36 bg-farmy-canvas overflow-hidden block group cursor-pointer border-b border-farmy-subtle">
+               <img src="${item.photo}" alt="${escapeHtml(item.name)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200" />
+               <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-black/65 text-white text-[10px] font-bold">Ampliar foto</span>
+             </button>`
+          : `<div class="w-full h-24 bg-farmy-canvas border-b border-farmy-subtle flex flex-col items-center justify-center gap-1 px-4 text-center">
+               <span class="text-[11px] font-bold text-farmy-muted">Sin foto cargada</span>
+               <button type="button" data-edit-id="${escapeHtml(item.id)}" class="inf-inv-edit text-[11px] font-bold text-farmy-teal hover:underline cursor-pointer no-print">+ Adjuntar foto del equipo</button>
+             </div>`;
+
+        return `
+          <article class="bg-white rounded-2xl border ${isIna ? 'border-slate-300 opacity-90' : 'border-farmy-subtle'} shadow-sm overflow-hidden flex flex-col justify-between">
+            <div>
+              ${photoBlock}
+              <div class="p-4 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-farmy-dark text-[#F6C401] tabular-nums">${escapeHtml(item.id)}</span>
+                  <button type="button" data-toggle-st="${escapeHtml(item.id)}" title="Clic para cambiar estatus" class="inf-inv-toggle-st text-[11px] font-bold px-2.5 py-0.5 rounded-full cursor-pointer ${stCls}">${escapeHtml(item.status)}</button>
+                </div>
+                <div>
+                  <div class="text-sm font-bold text-farmy-ink leading-snug">${escapeHtml(item.name)}</div>
+                  <div class="text-[11px] font-semibold text-farmy-teal mt-0.5">${escapeHtml(item.loc)} · ${escapeHtml(item.type)}</div>
+                </div>
+                <div class="text-xs text-farmy-secondary bg-farmy-canvas p-2.5 rounded-lg border border-farmy-subtle leading-relaxed">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-farmy-muted mb-0.5">Características</div>
+                  ${escapeHtml(item.specs)}
+                </div>
+                <div class="text-[11px] text-farmy-secondary space-y-0.5">
+                  <div><strong>Serial:</strong> ${escapeHtml(item.serial || 'N/D')} · <strong>Puesto:</strong> ${escapeHtml(item.owner || 'N/D')}</div>
+                  ${item.notes ? `<div class="text-farmy-muted">${escapeHtml(item.notes)}</div>` : ''}
+                </div>
+              </div>
+            </div>
+            <div class="px-4 py-2.5 bg-farmy-canvas/70 border-t border-farmy-subtle flex items-center justify-between gap-2 no-print">
+              <button type="button" data-edit-id="${escapeHtml(item.id)}" class="inf-inv-edit text-xs font-bold text-farmy-teal hover:underline cursor-pointer">Editar / Foto</button>
+              <button type="button" data-del-id="${escapeHtml(item.id)}" class="inf-inv-del text-xs font-semibold text-red-600 hover:underline cursor-pointer">Eliminar</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.inf-inv-zoom').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = infInv.find(x => x.id === btn.dataset.zoomId);
+          if (!item || !item.photo) return;
+          infPhotoModalTitle.textContent = `${item.id} · ${item.name} (${item.loc})`;
+          infPhotoModalImg.src = item.photo;
+          infPhotoModal.classList.remove('hidden');
+        });
+      });
+
+      document.querySelectorAll('.inf-inv-edit').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = infInv.find(x => x.id === btn.dataset.editId);
+          if (item) openInvForm(item);
+        });
+      });
+
+      document.querySelectorAll('.inf-inv-toggle-st').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = infInv.find(x => x.id === btn.dataset.toggleSt);
+          if (!item) return;
+          const order = ['Activo', 'Mantenimiento', 'Inactivo'];
+          item.status = order[(order.indexOf(item.status) + 1) % order.length];
+          saveInfData(INF_KEYS.inv, infInv);
+          renderInfraInventario();
+          showToast(`${item.id} ahora está ${item.status}`);
+        });
+      });
+
+      document.querySelectorAll('.inf-inv-del').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = infInv.find(x => x.id === btn.dataset.delId);
+          if (!item) return;
+          if (!window.confirm(`¿Eliminar ${item.id} (${item.name}) del inventario?`)) return;
+          infInv = infInv.filter(x => x.id !== item.id);
+          saveInfData(INF_KEYS.inv, infInv);
+          renderInfraInventario();
+          showToast(`Equipo ${item.id} eliminado`);
+        });
+      });
+    }
+
+    infInvForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('inf-inv-edit-id').value;
+      const payload = {
+        id: editId || nextInvId(),
+        loc: document.getElementById('inf-inv-loc').value,
+        type: document.getElementById('inf-inv-type').value,
+        status: document.getElementById('inf-inv-status').value,
+        name: document.getElementById('inf-inv-name').value.trim(),
+        serial: document.getElementById('inf-inv-serial').value.trim(),
+        owner: document.getElementById('inf-inv-owner').value.trim(),
+        specs: document.getElementById('inf-inv-specs').value.trim(),
+        notes: document.getElementById('inf-inv-notes').value.trim(),
+        photo: infPendingPhotoData || infInvPhotoUrl.value.trim()
+      };
+      if (!payload.name || !payload.specs) return;
+
+      if (editId) {
+        const idx = infInv.findIndex(x => x.id === editId);
+        if (idx >= 0) infInv[idx] = payload;
+      } else {
+        infInv.unshift(payload);
+      }
+      saveInfData(INF_KEYS.inv, infInv);
+      infInvFormWrap.classList.add('hidden');
+      renderInfraInventario();
+      showToast(editId ? `Equipo ${payload.id} actualizado` : `Equipo ${payload.id} registrado`);
+    });
+
+    document.querySelectorAll('.inf-inv-st-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        infInvStatusFilter = btn.dataset.status;
+        document.querySelectorAll('.inf-inv-st-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('filter-active', active);
+          b.classList.toggle('filter-inactive', !active);
+        });
+        renderInfraInventario();
+      });
+    });
+
+    document.getElementById('inf-inv-filter-loc').addEventListener('change', renderInfraInventario);
+    document.getElementById('inf-inv-filter-type').addEventListener('change', renderInfraInventario);
+    document.getElementById('inf-inv-search').addEventListener('input', renderInfraInventario);
+
+    document.getElementById('inf-inv-btn-csv').addEventListener('click', () => {
+      const headers = ['ID', 'Ubicación', 'Tipo', 'Estatus', 'Equipo', 'Serial', 'Responsable', 'Características', 'Observaciones', 'Tiene Foto'];
+      const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const rows = infInv.map(i => [i.id, i.loc, i.type, i.status, i.name, i.serial, i.owner, i.specs, i.notes, i.photo ? 'Sí' : 'No'].map(esc).join(','));
+      downloadCsv('\uFEFF' + [headers.map(esc).join(','), ...rows].join('\r\n'), 'farmy_inventario_equipos');
+    });
+
+    function downloadCsv(csvContent, baseName) {
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${baseName}_${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Archivo CSV exportado');
+    }
+
+    // ---- 2. SISTEMA DE CÁMARAS LOGIC ----
+    const infCamTbody = document.getElementById('inf-cam-tbody');
+    const infCamEditor = document.getElementById('inf-cam-editor');
+    const infCamForm = document.getElementById('inf-cam-form');
+
+    function renderInfraCamaras() {
+      updateInfraGlobalKpis();
+      const filtered = infCam.filter(c => infCamStatusFilter === 'all' || c.status === infCamStatusFilter);
+      infCamTbody.innerHTML = filtered.map(c => {
+        const stCls = c.status === 'Operando'
+          ? 'bg-farmy-tint text-farmy-teal border border-farmy-strong'
+          : c.status === 'Parcial'
+            ? 'bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow'
+            : 'bg-red-100 text-red-700 border border-red-200';
+
+        return `
+          <tr class="hover:bg-farmy-canvas/60 transition-colors">
+            <td class="py-3 px-4">
+              <div class="font-bold text-farmy-ink">${escapeHtml(c.sede)}</div>
+              <div class="text-[11px] text-farmy-muted">${escapeHtml(c.grupo)} · UPS: ${escapeHtml(c.ups)}</div>
+            </td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${stCls}">${escapeHtml(c.status)}</span>
+            </td>
+            <td class="py-3 px-4 text-xs text-farmy-ink font-medium">${escapeHtml(c.equipo)}</td>
+            <td class="py-3 px-4 whitespace-nowrap tabular-nums">
+              <span class="font-bold text-farmy-teal">${c.activas} act.</span>
+              ${Number(c.inactivas) > 0 ? `<span class="text-xs font-bold text-red-600 ml-1">/ ${c.inactivas} inact.</span>` : '<span class="text-[11px] text-farmy-muted ml-1">/ 0 inact.</span>'}
+            </td>
+            <td class="py-3 px-4 text-xs">
+              <div class="font-semibold text-farmy-ink">${escapeHtml(c.dias)}</div>
+              <div class="text-[11px] text-farmy-muted">${escapeHtml(c.app)}</div>
+            </td>
+            <td class="py-3 px-4 text-xs max-w-xs">
+              <div class="leading-snug">${escapeHtml(c.docs)}</div>
+              <div class="text-[10px] text-farmy-muted mt-0.5 tabular-nums">Rev.: ${escapeHtml(c.rev || '—')}</div>
+            </td>
+            <td class="py-3 px-4 text-right whitespace-nowrap no-print">
+              <button type="button" data-cam-edit="${escapeHtml(c.id)}" class="inf-cam-edit-btn text-xs font-bold text-farmy-teal hover:underline cursor-pointer">Editar</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.inf-cam-edit-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const c = infCam.find(x => x.id === btn.dataset.camEdit);
+          if (!c) return;
+          document.getElementById('inf-cam-ed-id').value = c.id;
+          document.getElementById('inf-cam-ed-title').textContent = `Editar CCTV · ${c.sede}`;
+          document.getElementById('inf-cam-status').value = c.status;
+          document.getElementById('inf-cam-equipo').value = c.equipo;
+          document.getElementById('inf-cam-activas').value = c.activas;
+          document.getElementById('inf-cam-inactivas').value = c.inactivas;
+          document.getElementById('inf-cam-dias').value = c.dias;
+          document.getElementById('inf-cam-app').value = c.app;
+          document.getElementById('inf-cam-ups').value = c.ups;
+          document.getElementById('inf-cam-rev').value = c.rev || '';
+          document.getElementById('inf-cam-docs').value = c.docs || '';
+          infCamEditor.classList.remove('hidden');
+          infCamEditor.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+    }
+
+    document.getElementById('inf-cam-ed-close').addEventListener('click', () => infCamEditor.classList.add('hidden'));
+    document.getElementById('inf-cam-ed-cancel').addEventListener('click', () => infCamEditor.classList.add('hidden'));
+
+    infCamForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = document.getElementById('inf-cam-ed-id').value;
+      const c = infCam.find(x => x.id === id);
+      if (!c) return;
+      c.status = document.getElementById('inf-cam-status').value;
+      c.equipo = document.getElementById('inf-cam-equipo').value.trim();
+      c.activas = Number(document.getElementById('inf-cam-activas').value) || 0;
+      c.inactivas = Number(document.getElementById('inf-cam-inactivas').value) || 0;
+      c.dias = document.getElementById('inf-cam-dias').value.trim();
+      c.app = document.getElementById('inf-cam-app').value.trim();
+      c.ups = document.getElementById('inf-cam-ups').value;
+      c.rev = document.getElementById('inf-cam-rev').value;
+      c.docs = document.getElementById('inf-cam-docs').value.trim();
+      saveInfData(INF_KEYS.cam, infCam);
+      infCamEditor.classList.add('hidden');
+      renderInfraCamaras();
+      showToast(`CCTV actualizado para ${c.sede}`);
+    });
+
+    document.querySelectorAll('.inf-cam-st-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        infCamStatusFilter = btn.dataset.status;
+        document.querySelectorAll('.inf-cam-st-btn').forEach(b => {
+          const active = b === btn;
+          b.classList.toggle('filter-active', active);
+          b.classList.toggle('filter-inactive', !active);
+        });
+        renderInfraCamaras();
+      });
+    });
+
+    document.getElementById('inf-cam-btn-csv').addEventListener('click', () => {
+      const headers = ['Sede', 'Grupo', 'Estatus', 'Equipamiento', 'Cámaras Activas', 'Cámaras Inactivas', 'Retención', 'App Remota', 'UPS', 'Última Revisión', 'Documentación'];
+      const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const rows = infCam.map(c => [c.sede, c.grupo, c.status, c.equipo, c.activas, c.inactivas, c.dias, c.app, c.ups, c.rev, c.docs].map(esc).join(','));
+      downloadCsv('\uFEFF' + [headers.map(esc).join(','), ...rows].join('\r\n'), 'farmy_camaras_cctv');
+    });
+
+    // ---- 3. SERVIDOR & SISTEMAS ALOJADOS LOGIC ----
+    const infSrvSelector = document.getElementById('inf-srv-selector');
+    const infSrvSysTbody = document.getElementById('inf-srv-sys-tbody');
+
+    function getSelectedServer() {
+      return infSrv.find(s => s.id === infSelectedSrvId) || infSrv[0];
+    }
+
+    function renderInfraServidor() {
+      updateInfraGlobalKpis();
+      const srv = getSelectedServer();
+      if (!srv) return;
+      infSelectedSrvId = srv.id;
+
+      infSrvSelector.innerHTML = infSrv.map(s => {
+        const active = s.id === srv.id;
+        return `<button type="button" data-srv-id="${escapeHtml(s.id)}" class="inf-srv-pick px-3.5 py-1.5 rounded-full border text-xs font-bold cursor-pointer transition-colors ${active ? 'filter-active' : 'filter-inactive'}">${escapeHtml(s.id)} · ${escapeHtml(s.name)}</button>`;
+      }).join('');
+
+      document.querySelectorAll('.inf-srv-pick').forEach(btn => {
+        btn.addEventListener('click', () => {
+          infSelectedSrvId = btn.dataset.srvId;
+          renderInfraServidor();
+        });
+      });
+
+      document.getElementById('inf-srv-code').textContent = srv.id;
+      document.getElementById('inf-srv-name').textContent = srv.name;
+      const stBadge = document.getElementById('inf-srv-status-badge');
+      stBadge.textContent = srv.status;
+      stBadge.className = srv.status === 'Operativo'
+        ? 'text-xs font-bold px-3 py-1 rounded-full bg-farmy-tint text-farmy-teal border border-farmy-strong'
+        : srv.status === 'Mantenimiento'
+          ? 'text-xs font-bold px-3 py-1 rounded-full bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow'
+          : 'text-xs font-bold px-3 py-1 rounded-full bg-red-100 text-red-700 border border-red-200';
+
+      document.getElementById('inf-srv-status').value = srv.status;
+      document.getElementById('inf-srv-provider').value = srv.provider || '';
+      document.getElementById('inf-srv-host').value = srv.host || '';
+      document.getElementById('inf-srv-os').value = srv.os || '';
+      document.getElementById('inf-srv-cpu').value = srv.cpu || '';
+      document.getElementById('inf-srv-ram').value = srv.ram || '';
+      document.getElementById('inf-srv-disk').value = srv.disk || '';
+
+      document.getElementById('inf-srv-bkp-badge').textContent = srv.bkpStatus || 'Verificado';
+      document.getElementById('inf-srv-bkp-freq').value = srv.bkpFreq || '';
+      document.getElementById('inf-srv-bkp-dest').value = srv.bkpDest || '';
+      document.getElementById('inf-srv-bkp-last').textContent = srv.bkpLast || '—';
+      document.getElementById('inf-srv-bkp-restore').textContent = srv.bkpRestore || '—';
+
+      const systems = Array.isArray(srv.systems) ? srv.systems : [];
+      document.getElementById('inf-srv-sys-count').textContent = `${systems.length} sistema${systems.length === 1 ? '' : 's'}`;
+
+      infSrvSysTbody.innerHTML = systems.map(sys => {
+        const cls = sys.status === 'Activo'
+          ? 'bg-farmy-tint text-farmy-teal border border-farmy-strong'
+          : sys.status === 'Mantenimiento'
+            ? 'bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow'
+            : 'bg-red-100 text-red-700 border border-red-200';
+        return `
+          <tr class="hover:bg-farmy-canvas/60">
+            <td class="py-2.5 px-4 font-bold text-farmy-ink">${escapeHtml(sys.name)}</td>
+            <td class="py-2.5 px-4 text-xs font-mono text-farmy-secondary">${escapeHtml(sys.url || '—')}</td>
+            <td class="py-2.5 px-4 text-xs">${escapeHtml(sys.owner || 'TI')}</td>
+            <td class="py-2.5 px-4 whitespace-nowrap">
+              <button type="button" data-sys-toggle="${escapeHtml(sys.id)}" class="inf-sys-toggle text-[11px] font-bold px-2.5 py-0.5 rounded-full cursor-pointer ${cls}">${escapeHtml(sys.status)}</button>
+            </td>
+            <td class="py-2.5 px-4 text-xs">${escapeHtml(sys.notes || '')}</td>
+            <td class="py-2.5 px-4 text-right no-print">
+              <button type="button" data-sys-del="${escapeHtml(sys.id)}" class="inf-sys-del text-xs text-slate-400 hover:text-red-600 cursor-pointer" title="Quitar sistema">✕</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.inf-sys-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const sys = srv.systems.find(x => x.id === btn.dataset.sysToggle);
+          if (!sys) return;
+          const seq = ['Activo', 'Mantenimiento', 'Detenido'];
+          sys.status = seq[(seq.indexOf(sys.status) + 1) % seq.length];
+          saveInfData(INF_KEYS.srv, infSrv);
+          renderInfraServidor();
+          showToast(`${sys.name}: ${sys.status}`);
+        });
+      });
+
+      document.querySelectorAll('.inf-sys-del').forEach(btn => {
+        btn.addEventListener('click', () => {
+          srv.systems = srv.systems.filter(x => x.id !== btn.dataset.sysDel);
+          saveInfData(INF_KEYS.srv, infSrv);
+          renderInfraServidor();
+          showToast('Sistema eliminado del servidor');
+        });
+      });
+    }
+
+    document.getElementById('inf-srv-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const srv = getSelectedServer();
+      if (!srv) return;
+      srv.status = document.getElementById('inf-srv-status').value;
+      srv.provider = document.getElementById('inf-srv-provider').value.trim();
+      srv.host = document.getElementById('inf-srv-host').value.trim();
+      srv.os = document.getElementById('inf-srv-os').value.trim();
+      srv.cpu = document.getElementById('inf-srv-cpu').value.trim();
+      srv.ram = document.getElementById('inf-srv-ram').value.trim();
+      srv.disk = document.getElementById('inf-srv-disk').value.trim();
+      saveInfData(INF_KEYS.srv, infSrv);
+      renderInfraServidor();
+      showToast(`Características de ${srv.id} guardadas`);
+    });
+
+    document.getElementById('inf-srv-btn-save-bkp').addEventListener('click', () => {
+      const srv = getSelectedServer();
+      if (!srv) return;
+      srv.bkpFreq = document.getElementById('inf-srv-bkp-freq').value.trim();
+      srv.bkpDest = document.getElementById('inf-srv-bkp-dest').value.trim();
+      saveInfData(INF_KEYS.srv, infSrv);
+      renderInfraServidor();
+      showToast(`Política de backups de ${srv.id} guardada`);
+    });
+
+    document.getElementById('inf-srv-btn-verify-bkp').addEventListener('click', () => {
+      const srv = getSelectedServer();
+      if (!srv) return;
+      srv.bkpFreq = document.getElementById('inf-srv-bkp-freq').value.trim();
+      srv.bkpDest = document.getElementById('inf-srv-bkp-dest').value.trim();
+      srv.bkpStatus = 'Verificado';
+      srv.bkpLast = formatSopDate();
+      saveInfData(INF_KEYS.srv, infSrv);
+      renderInfraServidor();
+      showToast(`Backup de ${srv.id} verificado hoy`);
+    });
+
+    document.getElementById('inf-srv-add-sys-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const srv = getSelectedServer();
+      const name = document.getElementById('inf-sys-name').value.trim();
+      if (!srv || !name) return;
+      srv.systems.push({
+        id: 'SYS-' + Date.now(),
+        name,
+        url: document.getElementById('inf-sys-url').value.trim(),
+        owner: document.getElementById('inf-sys-owner').value.trim() || 'TI',
+        status: 'Activo',
+        notes: document.getElementById('inf-sys-notes').value.trim()
+      });
+      saveInfData(INF_KEYS.srv, infSrv);
+      e.target.reset();
+      renderInfraServidor();
+      showToast(`Sistema "${name}" agregado a ${srv.id}`);
+    });
+
+    // ---- 4. ERP CORPORATIVO LOGIC ----
+    const infErpBranchesGrid = document.getElementById('inf-erp-branches-grid');
+    const infErpUsersTbody = document.getElementById('inf-erp-users-tbody');
+
+    function renderInfraErp() {
+      updateInfraGlobalKpis();
+      document.getElementById('inf-erp-nombre').value = infErp.nombre || '';
+      document.getElementById('inf-erp-ubicacion').value = infErp.ubicacion || '';
+      document.getElementById('inf-erp-estatus').value = infErp.estatus || 'Operativo';
+      document.getElementById('inf-erp-vencimiento').value = infErp.vencimiento || '';
+      document.getElementById('inf-erp-licencia-tipo').value = infErp.licenciaTipo || '';
+      document.getElementById('inf-erp-proveedor').value = infErp.proveedor || '';
+      document.getElementById('inf-erp-docs').value = infErp.docs || '';
+
+      const licInfo = computeErpLicenseInfo(infErp.vencimiento);
+      const licPill = document.getElementById('inf-erp-license-pill');
+      licPill.textContent = licInfo.text;
+      licPill.className = `px-3.5 py-1.5 rounded-full text-xs font-extrabold border ${licInfo.cls}`;
+
+      const actBr = infErp.branches.filter(b => b.status === 'Activa').length;
+      document.getElementById('inf-erp-branches-badge').textContent = `${actBr} / ${infErp.branches.length} activas`;
+
+      infErpBranchesGrid.innerHTML = infErp.branches.map(b => {
+        const isAct = b.status === 'Activa';
+        const isImp = b.status === 'En Implementación';
+        const badgeCls = isAct
+          ? 'bg-farmy-dark text-[#F6C401]'
+          : isImp
+            ? 'bg-farmy-yellow-soft text-farmy-ink border border-farmy-yellow'
+            : 'bg-slate-200 text-slate-700';
+        return `
+          <div class="p-3.5 rounded-xl border ${isAct ? 'bg-farmy-tint/40 border-farmy-strong' : 'bg-farmy-canvas border-farmy-subtle'} flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-farmy-ink truncate">${escapeHtml(b.name)}</div>
+              <div class="text-[11px] text-farmy-secondary mt-0.5">${escapeHtml(b.stations)} estaciones · ${escapeHtml(b.sync)}</div>
+            </div>
+            <button type="button" data-erp-br="${escapeHtml(b.id)}" class="inf-erp-br-btn shrink-0 text-[10px] font-extrabold px-2.5 py-1 rounded-full cursor-pointer ${badgeCls}">${escapeHtml(b.status)}</button>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.inf-erp-br-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const b = infErp.branches.find(x => x.id === btn.dataset.erpBr);
+          if (!b) return;
+          const seq = ['Activa', 'En Implementación', 'Inactiva'];
+          b.status = seq[(seq.indexOf(b.status) + 1) % seq.length];
+          saveInfData(INF_KEYS.erp, infErp);
+          renderInfraErp();
+          showToast(`${b.name}: ERP ${b.status}`);
+        });
+      });
+
+      const activeUsers = infErp.users.filter(u => u.status === 'Activo').length;
+      document.getElementById('inf-erp-users-count').textContent = `${activeUsers} activos / ${infErp.users.length} total`;
+
+      infErpUsersTbody.innerHTML = infErp.users.map(u => {
+        const isAct = u.status === 'Activo';
+        return `
+          <tr class="hover:bg-farmy-canvas/60">
+            <td class="py-2.5 px-4 font-bold text-farmy-ink">${escapeHtml(u.name)}</td>
+            <td class="py-2.5 px-4 text-xs font-semibold text-farmy-teal">${escapeHtml(u.role)}</td>
+            <td class="py-2.5 px-4 text-xs">${escapeHtml(u.sede)}</td>
+            <td class="py-2.5 px-4 text-xs">${escapeHtml(u.mods || '—')}</td>
+            <td class="py-2.5 px-4 whitespace-nowrap">
+              <button type="button" data-erp-utoggle="${escapeHtml(u.id)}" class="inf-erp-utoggle text-[11px] font-bold px-2.5 py-0.5 rounded-full cursor-pointer ${isAct ? 'bg-farmy-tint text-farmy-teal border border-farmy-strong' : 'bg-slate-200 text-slate-600'}">${escapeHtml(u.status)}</button>
+            </td>
+            <td class="py-2.5 px-4 text-right no-print">
+              <button type="button" data-erp-udel="${escapeHtml(u.id)}" class="inf-erp-udel text-xs text-slate-400 hover:text-red-600 cursor-pointer" title="Eliminar usuario">✕</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.inf-erp-utoggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const u = infErp.users.find(x => x.id === btn.dataset.erpUtoggle);
+          if (!u) return;
+          u.status = u.status === 'Activo' ? 'Inactivo' : 'Activo';
+          saveInfData(INF_KEYS.erp, infErp);
+          renderInfraErp();
+          showToast(`Usuario ${u.name}: ${u.status}`);
+        });
+      });
+
+      document.querySelectorAll('.inf-erp-udel').forEach(btn => {
+        btn.addEventListener('click', () => {
+          infErp.users = infErp.users.filter(x => x.id !== btn.dataset.erpUdel);
+          saveInfData(INF_KEYS.erp, infErp);
+          renderInfraErp();
+          showToast('Usuario eliminado del mapa ERP');
+        });
+      });
+    }
+
+    document.getElementById('inf-erp-profile-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      infErp.nombre = document.getElementById('inf-erp-nombre').value.trim();
+      infErp.ubicacion = document.getElementById('inf-erp-ubicacion').value.trim();
+      infErp.estatus = document.getElementById('inf-erp-estatus').value;
+      infErp.vencimiento = document.getElementById('inf-erp-vencimiento').value;
+      infErp.licenciaTipo = document.getElementById('inf-erp-licencia-tipo').value.trim();
+      infErp.proveedor = document.getElementById('inf-erp-proveedor').value.trim();
+      infErp.docs = document.getElementById('inf-erp-docs').value.trim();
+      saveInfData(INF_KEYS.erp, infErp);
+      renderInfraErp();
+      showToast('Ficha del ERP y vencimiento de licencia guardados');
+    });
+
+    document.getElementById('inf-erp-add-user-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('inf-erp-u-name').value.trim();
+      if (!name) return;
+      infErp.users.push({
+        id: 'EU-' + Date.now(),
+        name,
+        role: document.getElementById('inf-erp-u-role').value,
+        sede: document.getElementById('inf-erp-u-sede').value,
+        mods: document.getElementById('inf-erp-u-mods').value.trim() || 'Módulo estándar',
+        status: 'Activo'
+      });
+      saveInfData(INF_KEYS.erp, infErp);
+      e.target.reset();
+      renderInfraErp();
+      showToast(`Usuario "${name}" agregado al mapa ERP`);
+    });
+
+    document.getElementById('inf-btn-reset-all').addEventListener('click', () => {
+      if (!window.confirm('¿Restaurar los datos base de Inventario, Cámaras, Servidor y ERP?')) return;
+      infInv = JSON.parse(JSON.stringify(INF_SEED_INV));
+      infCam = JSON.parse(JSON.stringify(INF_SEED_CAM));
+      infSrv = JSON.parse(JSON.stringify(INF_SEED_SRV));
+      infErp = JSON.parse(JSON.stringify(INF_SEED_ERP));
+      infSelectedSrvId = infSrv[0].id;
+      saveInfData(INF_KEYS.inv, infInv);
+      saveInfData(INF_KEYS.cam, infCam);
+      saveInfData(INF_KEYS.srv, infSrv);
+      saveInfData(INF_KEYS.erp, infErp);
+      renderInfraInventario();
+      renderInfraCamaras();
+      renderInfraServidor();
+      renderInfraErp();
+      showToast('Datos base de Infraestructura restaurados');
+    });
+
+    renderInfraInventario();
+    renderInfraCamaras();
+    renderInfraServidor();
+    renderInfraErp();
 
     // Initialize router after all data & widgets are rendered
     renderRoute();
